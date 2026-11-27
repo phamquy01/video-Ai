@@ -1,0 +1,459 @@
+{
+  "version": "4.0",
+  "style": "Bright Editorial Museum Explainer",
+  "voiceDurationSec": 125.6134,
+  "outroStartSec": 125.6134,
+  "outroFrames": 75,
+  "totalFrames": 3843,
+  "shots": [
+    {
+      "id": "v4-01-hook-split",
+      "chapter": "Hook",
+      "startSec": 0.0,
+      "endSec": 4.211,
+      "template": "bright-hook-split",
+      "videoSrc": "b-roll/vid_01_hook_gold_ring.mp4",
+      "eraTag": "BÍ MẬT LỊCH SỬ",
+      "headline": "NHẪN QUÝ TỘC CHÂU ÂU",
+      "caption": "KHÔNG CHỈ LÀ MÓN ĐỒ TRANG SỨC..."
+    },
+    {
+      "id": "v4-02-hook-reveal",
+      "chapter": "Hook",
+      "startSec": 4.211,
+      "endSec": 10.108,
+      "template": "bright-before-after",
+      "eraTag": "BÊN TRONG CÓ GÌ?",
+      "headline": "NHÌN NGOÀI CHỈ LÀ ĐÁ QUÝ & KIM LOẠI",
+      "layout": "morph",
+      "revealDelaySec": 2.603,
+      "before": {
+        "src": "b-roll/01_hook_noble_ring_closed.png",
+        "badge": "BỀ NGOÀI",
+        "title": "NHẪN ĐÁ QUÝ BÌNH THƯỜNG",
+        "subtitle": "Vàng chạm khắc & hồng ngọc cabochon",
+        "tone": "charcoal"
+      },
+      "after": {
+        "src": "b-roll/02_hook_ring_opened_secret.png",
+        "badge": "MỞ NẮP RA",
+        "title": "CẤT GIẤU BÍ MẬT SINH TỬ!",
+        "subtitle": "Ngăn rỗng có bản lề bên dưới mặt nhẫn",
+        "tone": "burgundy"
+      },
+      "calloutDelaySec": 2.603,
+      "callout": {
+        "mode": "blinking-ellipse",
+        "targetX": 482,
+        "targetY": 755,
+        "rx": 145,
+        "ry": 110,
+        "arrowFromX": 265,
+        "arrowFromY": 555
+      }
+    },
+    {
+      "id": "v4-03-live-host-intro",
+      "chapter": "Intro",
+      "startSec": 10.108,
+      "endSec": 13.379,
+      "template": "live-fullscreen-host",
+      "hostPill": {
+        "eraTag": "GIẢI MÃ CÙNG HUYK",
+        "text": "VÉN MÀN SỰ THẬT TRANG SỨC ẨN"
+      }
+    },
+    {
+      "id": "v4-04-roman-poison-ring",
+      "chapter": "La Mã cổ đại",
+      "startSec": 13.379,
+      "endSec": 19.800,
+      "template": "bright-explainer-host",
+      "eraTag": "THỜI LA MÃ CỔ ĐẠI",
+      "headline": "NHẪN THUỐC ĐỘC ĐẦU TIÊN",
+      "tone": "burgundy",
+      "primarySrc": "b-roll/03_roman_poison_ring_pip.png",
+      "primaryCaption": "Mặt nhẫn đóng kín ngụy trang bên ngoài",
+      "secondarySrc": "b-roll/08_card_poison_isolated.png",
+      "secondaryCaption": "Theo truyền thuyết: giấu chất độc dưới mặt nhẫn",
+      "switchSec": 3.215,
+      "imageFit": "contain",
+      "imageBg": "#FFFFFF"
+    },
+    {
+      "id": "v4-05-roman-ring-to-container",
+      "chapter": "La Mã cổ đại",
+      "startSec": 19.800,
+      "endSec": 23.120,
+      "template": "bright-before-after",
+      "eraTag": "CƠ CHẾ ĐỘT PHÁ",
+      "headline": "BIẾN NHẪN THÀNH VẬT CHỨA ĐÓNG MỞ",
+      "layout": "stacked",
+      "revealDelaySec": 0.9,
+      "before": {
+        "src": "b-roll/03_roman_poison_ring_pip.png",
+        "badge": "TRƯỚC ĐÂY",
+        "title": "VÒNG TRÒN ĐƠN THUẦN",
+        "subtitle": "Chỉ để đeo trang trí cố định trên tay",
+        "tone": "charcoal"
+      },
+      "after": {
+        "src": "b-roll/09_card_perfume_locket_isolated.png",
+        "imageFit": "contain",
+        "imageBg": "#FFFFFF",
+        "badge": "TỪ ĐÓ VỀ SAU",
+        "title": "VẬT CHỨA CÓ THỂ ĐÓNG MỞ",
+        "subtitle": "Khởi đầu cho nghệ thuật giấu đồ trong trang sức",
+        "tone": "emerald"
+      }
+    },
+    {
+      "id": "v4-06-medieval-relic-ring",
+      "chapter": "Thời Trung cổ",
+      "startSec": 23.120,
+      "endSec": 29.605,
+      "template": "bright-before-after",
+      "eraTag": "THỜI TRUNG CỔ",
+      "headline": "GẮN THÊM Ý NGHĨA TÔN GIÁO",
+      "layout": "morph",
+      "revealDelaySec": 3.275,
+      "before": {
+        "src": "b-roll/05_medieval_reliquary_ring.png",
+        "badge": "TÔN GIÁO",
+        "title": "NHẪN THÁNH TÍCH THỜI TRUNG CỔ",
+        "subtitle": "Đeo bên mình để cầu mong sự bình an",
+        "tone": "gold"
+      },
+      "after": {
+        "src": "b-roll/06_medieval_relic_hair_macro.png",
+        "badge": "BÊN TRONG",
+        "title": "CẤT GIỮ LỌN TÓC CÁC VỊ THÁNH",
+        "subtitle": "Che chắn bằng mặt kính để cầu mong sự che chở",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v4-07-renaissance-georgian",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 29.605,
+      "endSec": 36.259,
+      "template": "bright-explainer-host",
+      "eraTag": "PHỤC HƯNG & THỜI GEORGIA",
+      "headline": "NGĂN ẨN MANG TÍNH RIÊNG TƯ HƠN",
+      "tone": "charcoal",
+      "primarySrc": "b-roll/07_renaissance_georgian_ring.png",
+      "primaryCaption": "Trang sức giữ bí mật tình cảm & vật kỷ niệm riêng",
+      "secondarySrc": "b-roll/08_card_poison_isolated.png",
+      "secondaryCaption": "Dù lời đồn về thuốc độc vẫn tiếp tục lưu truyền",
+      "switchSec": 4.39,
+      "imageFit": "contain",
+      "imageBg": "#FFFFFF"
+    },
+    {
+      "id": "v4-08-three-real-keepsakes",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 36.259,
+      "endSec": 43.258,
+      "template": "bright-three-keepsakes",
+      "eraTag": "THỰC TẾ LỊCH SỬ",
+      "headline": "KHÔNG ĐỰNG THUỐC ĐỘC • MÀ ĐỰNG:",
+      "dismissNote": "Mùi hương & liều lượng thuốc độc quá khó ổn định",
+      "rows": [
+        {
+          "src": "b-roll/10_secret_contents_perfume.png",
+          "tag": "01 • ĐỰNG NƯỚC HOA",
+          "title": "NƯỚC HOA & SÁP THƠM",
+          "desc": "Giữ hương thơm quý tộc bên người suốt cả ngày",
+          "delaySec": 2.4
+        },
+        {
+          "src": "b-roll/v4_secret_letter_still.png",
+          "tag": "02 • ĐỰNG MẬT THƯ",
+          "title": "MẬT THƯ VIẾT TAY GẤP NHỎ",
+          "desc": "Trao gửi tin nhắn bí mật chỉ hai người biết",
+          "delaySec": 4.0
+        },
+        {
+          "src": "b-roll/12_secret_contents_portrait.png",
+          "tag": "03 • ĐỰNG CHÂN DUNG",
+          "title": "CHÂN DUNG NGƯỜI THƯƠNG",
+          "desc": "Bức tiểu họa lưu giữ hình bóng người thân yêu",
+          "delaySec": 5.1
+        }
+      ]
+    },
+    {
+      "id": "v4-09-live-host-practical",
+      "chapter": "Thiết kế dự phòng",
+      "startSec": 43.258,
+      "endSec": 46.591,
+      "template": "live-fullscreen-host",
+      "hostPill": {
+        "eraTag": "BƯỚC NGOẶT THỰC DỤNG",
+        "text": "TRANG SỨC MANG TÍNH DỰ PHÒNG HƠN"
+      }
+    },
+    {
+      "id": "v4-10-emergency-cash-locket",
+      "chapter": "Thiết kế dự phòng",
+      "startSec": 46.591,
+      "endSec": 51.860,
+      "template": "bright-before-after",
+      "eraTag": "MẶT DÂY CHUYỀN RỖNG",
+      "headline": "GIẤU TIỀN LÀM LỘ PHÍ KHẨN CẤP",
+      "layout": "stacked",
+      "revealDelaySec": 1.1,
+      "before": {
+        "src": "b-roll/13_emergency_cash_locket_closed.png",
+        "badge": "ĐÓNG NẮP",
+        "title": "MẶT DÂY CHUYỀN VÀNG KÍN ĐÁO",
+        "subtitle": "Nhìn ngoài giống hoàn toàn mặt mề đay cổ điển",
+        "tone": "charcoal"
+      },
+      "after": {
+        "src": "b-roll/14_emergency_cash_locket_open.png",
+        "badge": "MỞ BÊN TRONG",
+        "title": "VỪA VẶN 1 TỜ TIỀN GIẤY GẤP GỌN",
+        "subtitle": "Khoản lộ phí cứu nguy trong những lúc khẩn cấp",
+        "tone": "emerald"
+      }
+    },
+    {
+      "id": "v4-11-victoria-intro",
+      "chapter": "Thời kỳ Victoria",
+      "startSec": 51.860,
+      "endSec": 55.692,
+      "template": "bright-explainer-host",
+      "eraTag": "CUỐI THỜI KỲ VICTORIA",
+      "headline": "TÌNH THẾ KHÓ XỬ CỦA KIM CƯƠNG",
+      "tone": "burgundy",
+      "primarySrc": "b-roll/15_victorian_carriage_scene.png",
+      "primaryCaption": "Quý bà thời Victoria khó xử khi mang kim cương ra ngoài"
+    },
+    {
+      "id": "v4-12-victorian-two-dilemmas",
+      "chapter": "Thời kỳ Victoria",
+      "startSec": 55.692,
+      "endSec": 64.181,
+      "template": "bright-before-after",
+      "eraTag": "2 RÀO CẢN THỰC TẾ",
+      "headline": "TẠI SAO KHÓ ĐEO KIM CƯƠNG LỘ LIỄU?",
+      "layout": "stacked",
+      "revealDelaySec": 4.599,
+      "before": {
+        "src": "b-roll/15_victorian_carriage_scene.png",
+        "badge": "RÀO CẢN 01 • XE NGỰA",
+        "title": "ĐEO QUÁ LỘ LIỄU DỄ GÂY CHÚ Ý",
+        "subtitle": "Rủi ro bị cướp giật khi đi xe ngựa trên phố đêm",
+        "tone": "burgundy"
+      },
+      "after": {
+        "src": "b-roll/v4_victorian_daytime_tea.png",
+        "objectPosition": "center 22%",
+        "badge": "RÀO CẢN 02 • BAN NGÀY",
+        "title": "TRÁI LỄ NGHI KHI ĐI THĂM HỎI",
+        "subtitle": "Ban ngày không được đeo viên kim cương cỡ lớn",
+        "tone": "burgundy"
+      }
+    },
+    {
+      "id": "v4-13-coach-covers-intro",
+      "chapter": "Coach Covers",
+      "startSec": 64.181,
+      "endSec": 70.457,
+      "template": "bright-explainer-host",
+      "eraTag": "GIẢI PHÁP: COACH COVERS",
+      "headline": "VỎ BỌC XE NGỰA RA ĐỜI",
+      "tone": "gold",
+      "primarySrc": "b-roll/16_victorian_parlor_diamonds.png",
+      "primaryCaption": "Quý bà đeo bên tai khi xuất hành hoặc tiếp khách",
+      "secondarySrc": "b-roll/17_coach_covers_closed_gold.png",
+      "secondaryCaption": "Chỉ là quả cầu vàng mộc mạc ➔ Bật mở 'CÁCH' một tiếng!",
+      "switchSec": 2.58,
+      "imageFit": "contain",
+      "imageBg": "#E4E5E9"
+    },
+    {
+      "id": "v4-14-coach-covers-open",
+      "chapter": "Coach Covers",
+      "startSec": 70.457,
+      "endSec": 73.627,
+      "template": "bright-full-artifact",
+      "eraTag": "BẤT NGỜ BÊN TRONG",
+      "headline": "HOA TAI KIM CƯƠNG LẤP LÁNH BÊN TRONG",
+      "tone": "emerald",
+      "primarySrc": "b-roll/18_coach_covers_open_diamonds.png",
+      "imageFit": "contain",
+      "imageBg": "#E6E7EB",
+      "caption": "2 trong 1: Quả cầu ngụy trang che trọn viên kim cương rực rỡ",
+      "chips": ["ĐÓNG: AN TOÀN TRÊN XE NGỰA", "MỞ: TỎA SÁNG DẠ TIỆC"],
+      "sparkleBurst": true
+    },
+    {
+      "id": "v4-15-coach-hinge-tolerance",
+      "chapter": "Coach Covers",
+      "startSec": 73.627,
+      "endSec": 79.260,
+      "template": "bright-3d-cutaway",
+      "eraTag": "CƠ KHÍ BẢN LỀ",
+      "headline": "KHỚP KHÓA PHẢI KHÍT KHAO TUYỆT ĐỐI",
+      "cutawayType": "coach",
+      "pills": [
+        { "text": "✕ LỎNG QUÁ: SỢ RƠI MẤT HOA TAI", "tone": "burgundy" },
+        { "text": "✕ CHẶT QUÁ: BẤT TIỆN KHI THÁO RA", "tone": "charcoal" }
+      ]
+    },
+    {
+      "id": "v4-16-royal-court-castle",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 79.260,
+      "endSec": 83.387,
+      "template": "bright-video-context",
+      "eraTag": "CUNG ĐÌNH CHÂU ÂU",
+      "headline": "KHỞI NGUỒN TRANG SỨC BIẾN HÓA",
+      "videoSrc": "b-roll/vid_07_castle_europe.mp4",
+      "caption": "Từ các buổi dạ tiệc & nghi lễ trong hoàng cung châu Âu"
+    },
+    {
+      "id": "v4-17-court-parure-modular",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 83.387,
+      "endSec": 90.875,
+      "template": "bright-full-artifact",
+      "eraTag": "BỘ TRANG SỨC PARURE",
+      "headline": "THÁO RỜI & LẮP GHÉP ĐA LỄ PHỤC",
+      "tone": "charcoal",
+      "primarySrc": "b-roll/20_court_parure_modular.png",
+      "secondarySrc": "b-roll/20_court_parure_convertible.png",
+      "switchSec": 3.0,
+      "caption": "Không chỉ để tiết kiệm — Mà biến hóa cho mọi bối cảnh lễ hội",
+      "chips": ["VƯƠNG MIỆN", "VÒNG CỔ", "VÒNG TAY", "TRÂM CÀI ÁO"]
+    },
+    {
+      "id": "v4-18-noble-status-asset",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 90.875,
+      "endSec": 94.569,
+      "template": "bright-explainer-host",
+      "eraTag": "GIÁ TRỊ BIỂU TƯỢNG",
+      "headline": "TÀI SẢN KHẲNG ĐỊNH THÂN PHẬN",
+      "tone": "gold",
+      "primarySrc": "b-roll/20_court_tiara.png",
+      "imageFit": "contain",
+      "imageBg": "#8D8E90",
+      "primaryCaption": "Cùng một bộ đá quý tháo lắp thành vương miện quyền uy"
+    },
+    {
+      "id": "v4-19-art-deco-peak",
+      "chapter": "Art Deco & Zip",
+      "startSec": 94.569,
+      "endSec": 98.816,
+      "template": "bright-full-artifact",
+      "eraTag": "THẾ KỶ 20 • ART DECO",
+      "headline": "ĐỈNH CAO TRANG SỨC BIẾN HÌNH",
+      "tone": "charcoal",
+      "primarySrc": "b-roll/21_art_deco_jewelry_macro.png",
+      "caption": "Hình khối kỷ hà sắc nét kết hợp cơ khí giấu chốt tinh vi",
+      "sparkleBurst": true
+    },
+    {
+      "id": "v4-20-artisan-torch-craft",
+      "chapter": "Art Deco & Zip",
+      "startSec": 98.816,
+      "endSec": 102.060,
+      "template": "bright-video-context",
+      "eraTag": "THỜI CHƯA CÓ MÁY TÍNH",
+      "headline": "CHẾ TÁC 100% BẰNG TAY NGHỆ NHÂN",
+      "videoSrc": "b-roll/vid_11_artisan_torch.mp4",
+      "caption": "Không có phần mềm 3D: hoàn toàn đo đạc & hàn gọt thủ công"
+    },
+    {
+      "id": "v4-21-art-deco-rails",
+      "chapter": "Art Deco & Zip",
+      "startSec": 102.060,
+      "endSec": 105.244,
+      "template": "bright-3d-cutaway",
+      "eraTag": "CƠ CHẾ ĐƯỜNG RAY ẨN",
+      "headline": "ĐƯỜNG RAY TRƯỢT & KHỚP KHÓA ẨN",
+      "cutawayType": "art-deco",
+      "pills": [
+        { "text": "RÃNH TRƯỢT CHÍNH XÁC TỪNG MILIMET", "tone": "emerald" }
+      ]
+    },
+    {
+      "id": "v4-22-zip-necklace-hero",
+      "chapter": "Art Deco & Zip",
+      "startSec": 105.244,
+      "endSec": 108.253,
+      "template": "bright-full-artifact",
+      "eraTag": "KIỆT TÁC TIÊU BIỂU",
+      "headline": "VÒNG CỔ ZIP • VAN CLEEF & ARPELS",
+      "tone": "gold",
+      "primarySrc": "b-roll/24_zip_necklace_teal.png",
+      "imageFit": "contain",
+      "imageBg": "#084C5E",
+      "caption": "Thiết kế lấy cảm hứng từ chiếc khóa kéo bằng vàng & kim cương"
+    },
+    {
+      "id": "v4-23-zip-bracelet-vs-necklace",
+      "chapter": "Art Deco & Zip",
+      "startSec": 108.253,
+      "endSec": 110.604,
+      "template": "bright-before-after",
+      "eraTag": "1 DÂY KÉO • 2 KIỂU ĐEO",
+      "headline": "BIẾN HÌNH TRONG MỘT ĐỘNG TÁC KÉO",
+      "layout": "stacked",
+      "revealDelaySec": 1.35,
+      "before": {
+        "customVisual": "zip-bracelet",
+        "badge": "KÉO KHÉP LẠI",
+        "title": "THÀNH VÒNG TAY",
+        "subtitle": "Khóa kéo đóng kín ôm gọn cổ tay thanh lịch",
+        "tone": "gold"
+      },
+      "after": {
+        "src": "b-roll/26_card_zip_necklace_isolated.png",
+        "badge": "KÉO MỞ RA",
+        "title": "THÀNH VÒNG CỔ",
+        "subtitle": "Trải dài chữ V khoe trọn đường nét kim cương",
+        "tone": "emerald"
+      }
+    },
+    {
+      "id": "v4-24-goldsmiths-100-years",
+      "chapter": "Triết lý chế tác",
+      "startSec": 110.604,
+      "endSec": 114.543,
+      "template": "bright-video-context",
+      "eraTag": "TỪ 100 NĂM TRƯỚC",
+      "headline": "KHÔNG CHỈ LÀM ĐỒ TRANG SỨC ĐẸP",
+      "videoSrc": "b-roll/vid_10_molten_gold.mp4",
+      "caption": "Ngành kim hoàn xưa đã vượt khỏi giới hạn của món đồ trang điểm"
+    },
+    {
+      "id": "v4-25-knowledge-recap",
+      "chapter": "Triết lý chế tác",
+      "startSec": 114.543,
+      "endSec": 121.884,
+      "template": "bright-knowledge-recap"
+    },
+    {
+      "id": "v4-26-closing-host",
+      "chapter": "Triết lý chế tác",
+      "startSec": 121.884,
+      "endSec": 125.600,
+      "template": "live-fullscreen-host",
+      "hostPill": {
+        "eraTag": "GIÁ TRỊ VƯỢT THỜI GIAN",
+        "text": "THIẾT KẾ THÔNG MINH & TRÍ TUỆ ĐI TRƯỚC THỜI ĐẠI"
+      }
+    },
+    {
+      "id": "v4-27-real-signature-outro",
+      "chapter": "Outro",
+      "startSec": 125.600,
+      "endSec": 128.100,
+      "template": "real-signature-outro"
+    }
+  ]
+}
