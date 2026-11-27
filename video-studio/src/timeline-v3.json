@@ -1,0 +1,350 @@
+{
+  "version": "3.0",
+  "voiceDurationSec": 125.6134,
+  "outroStartSec": 125.6134,
+  "outroFrames": 75,
+  "totalFrames": 3843,
+  "beatDropsSec": [6.814, 36.259, 79.260],
+  "sfxEvents": [
+    { "timeSec": 0.35, "type": "whoosh" },
+    { "timeSec": 6.814, "type": "alert" },
+    { "timeSec": 13.38, "type": "whoosh" },
+    { "timeSec": 29.61, "type": "whoosh" },
+    { "timeSec": 36.259, "type": "pop" },
+    { "timeSec": 51.86, "type": "whoosh" },
+    { "timeSec": 64.18, "type": "whoosh" },
+    { "timeSec": 69.905, "type": "pop" },
+    { "timeSec": 79.26, "type": "whoosh" },
+    { "timeSec": 94.57, "type": "whoosh" },
+    { "timeSec": 108.30, "type": "pop" }
+  ],
+  "shots": [
+    {
+      "id": "v3-01-hook-bookend",
+      "chapter": "Hook",
+      "startSec": 0.0,
+      "endSec": 6.814,
+      "template": "hook-split-bookend",
+      "bgSrc": "b-roll/vid_01_hook_gold_ring.mp4",
+      "playbackRate": 0.78,
+      "titleCard": {
+        "line1": "NHẪN QUÝ TỘC",
+        "line2": "BÍ MẬT GÌ?",
+        "position": "center"
+      }
+    },
+    {
+      "id": "v3-02-secret-open",
+      "chapter": "Hook",
+      "startSec": 6.814,
+      "endSec": 10.108,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/02_hook_ring_opened_secret.png",
+      "direction": "in",
+      "callout": {
+        "mode": "blinking-ellipse",
+        "targetX": 540,
+        "targetY": 860,
+        "rx": 165,
+        "ry": 135,
+        "arrowFromX": 300,
+        "arrowFromY": 620
+      },
+      "keyword": {
+        "text": "BÍ MẬT SINH TỬ",
+        "tone": "red"
+      }
+    },
+    {
+      "id": "v3-03-live-host-intro",
+      "chapter": "Intro",
+      "startSec": 10.108,
+      "endSec": 13.379,
+      "template": "live-fullscreen-host"
+    },
+    {
+      "id": "v3-04-roman-ring-video",
+      "chapter": "La Mã cổ đại",
+      "startSec": 13.379,
+      "endSec": 18.500,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_03_ring_on_stone.mp4",
+      "showLiveHostPip": true,
+      "keyword": {
+        "text": "NHẪN THUỐC ĐỘC • LA MÃ",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-05-roman-container-pip",
+      "chapter": "La Mã cổ đại",
+      "startSec": 18.500,
+      "endSec": 23.120,
+      "template": "video-with-pip",
+      "bgSrc": "b-roll/vid_02_diamond_ring_dark.mp4",
+      "pipSrc": "b-roll/04_roman_poison_ring_open_macro.png",
+      "pipDelaySec": 0.4,
+      "keyword": {
+        "text": "VẬT CHỨA ĐÓNG MỞ",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-06-medieval-candle-pip",
+      "chapter": "Thời Trung cổ",
+      "startSec": 23.120,
+      "endSec": 29.605,
+      "template": "video-with-pip",
+      "bgSrc": "b-roll/vid_14_candle_centered.mp4",
+      "pipSrc": "b-roll/06_medieval_relic_hair_macro.png",
+      "pipDelaySec": 2.6,
+      "keyword": {
+        "text": "THỜI TRUNG CỔ",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-07-renaissance-georgia",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 29.605,
+      "endSec": 36.259,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_05_antique_letter.mp4",
+      "showLiveHostPip": true,
+      "keyword": {
+        "text": "PHỤC HƯNG & GEORGIA",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-08-perfume-keepsakes",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 36.259,
+      "endSec": 43.258,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_06_luxury_perfume.mp4",
+      "playbackRate": 0.76,
+      "keyword": {
+        "text": "NƯỚC HOA • MẬT THƯ • CHÂN DUNG",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-09-live-host-bridge",
+      "chapter": "Thiết kế dự phòng",
+      "startSec": 43.258,
+      "endSec": 46.591,
+      "template": "live-fullscreen-host"
+    },
+    {
+      "id": "v3-10-emergency-cash-pip",
+      "chapter": "Thiết kế dự phòng",
+      "startSec": 46.591,
+      "endSec": 51.860,
+      "template": "video-with-pip",
+      "bgSrc": "b-roll/vid_15_gold_coins.mp4",
+      "pipSrc": "b-roll/14_emergency_cash_locket_open.png",
+      "pipDelaySec": 0.5,
+      "keyword": {
+        "text": "LỘ PHÍ KHẨN CẤP",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-11-victoria-facets",
+      "chapter": "Thời kỳ Victoria",
+      "startSec": 51.860,
+      "endSec": 58.500,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_16_diamond_facets.mp4",
+      "showLiveHostPip": true,
+      "keyword": {
+        "text": "THỜI KỲ VICTORIA",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-12-victoria-sparkle-clean",
+      "chapter": "Thời kỳ Victoria",
+      "startSec": 58.500,
+      "endSec": 64.181,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_08_sparkle_diamond.mp4",
+      "playbackRate": 0.78
+    },
+    {
+      "id": "v3-13-coach-covers-pip",
+      "chapter": "Coach Covers",
+      "startSec": 64.181,
+      "endSec": 70.457,
+      "template": "video-with-pip",
+      "bgSrc": "b-roll/vid_22_crystal_chandelier.mp4",
+      "pipSrc": "b-roll/17_coach_covers_closed_gold.png",
+      "pipDelaySec": 0.4,
+      "keyword": {
+        "text": "COACH COVERS",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-14-coach-open-diamonds",
+      "chapter": "Coach Covers",
+      "startSec": 70.457,
+      "endSec": 74.200,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/18_coach_covers_open_diamonds.png",
+      "direction": "in",
+      "sparkleBurst": true,
+      "keyword": {
+        "text": "HOA TAI KIM CƯƠNG",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-15-coach-3d-cutaway",
+      "chapter": "Coach Covers",
+      "startSec": 74.200,
+      "endSec": 79.260,
+      "template": "coach-3d-cutaway",
+      "callout": {
+        "mode": "blinking-ellipse",
+        "targetX": 540,
+        "targetY": 820,
+        "rx": 155,
+        "ry": 135,
+        "arrowFromX": 310,
+        "arrowFromY": 590
+      },
+      "keyword": {
+        "text": "KHỚP KHÓA BẢN LỀ",
+        "tone": "red"
+      }
+    },
+    {
+      "id": "v3-16-royal-court-castle",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 79.260,
+      "endSec": 84.800,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_07_castle_europe.mp4",
+      "showLiveHostPip": true,
+      "keyword": {
+        "text": "CUNG ĐÌNH CHÂU ÂU",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-17-luxury-necklaces-clean",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 84.800,
+      "endSec": 90.875,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_18_luxury_necklaces.mp4"
+    },
+    {
+      "id": "v3-18-gold-bullion-asset",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 90.875,
+      "endSec": 94.569,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_19_gold_bullion.mp4",
+      "keyword": {
+        "text": "TÀI SẢN LINH HOẠT",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-19-art-deco-prism",
+      "chapter": "Art Deco & Zip",
+      "startSec": 94.569,
+      "endSec": 98.816,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_09_prism_crystal.mp4",
+      "keyword": {
+        "text": "ART DECO • THẾ KỶ 20",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-20-artisan-torch-clean",
+      "chapter": "Art Deco & Zip",
+      "startSec": 98.816,
+      "endSec": 103.500,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_11_artisan_torch.mp4"
+    },
+    {
+      "id": "v3-21-art-deco-3d-rails",
+      "chapter": "Art Deco & Zip",
+      "startSec": 103.500,
+      "endSec": 106.500,
+      "template": "art-deco-3d-cutaway",
+      "callout": {
+        "mode": "arrow-circle",
+        "targetX": 540,
+        "targetY": 820,
+        "rx": 165,
+        "ry": 135,
+        "arrowFromX": 300,
+        "arrowFromY": 580,
+        "circleColor": "white"
+      },
+      "keyword": {
+        "text": "ĐƯỜNG RAY TRƯỢT ẨN",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-22-zip-paris-pip",
+      "chapter": "Art Deco & Zip",
+      "startSec": 106.500,
+      "endSec": 110.604,
+      "template": "video-with-pip",
+      "bgSrc": "b-roll/vid_20_paris_louvre.mp4",
+      "pipSrc": "b-roll/24_zip_necklace_hero_pip.png",
+      "pipDelaySec": 0.35,
+      "keyword": {
+        "text": "VÒNG TAY ⇄ VÒNG CỔ",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-23-molten-gold-artisan",
+      "chapter": "Triết lý chế tác",
+      "startSec": 110.604,
+      "endSec": 116.500,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_10_molten_gold.mp4",
+      "keyword": {
+        "text": "NGHỆ NHÂN 100 NĂM TRƯỚC",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-24-watch-precision-clean",
+      "chapter": "Triết lý chế tác",
+      "startSec": 116.500,
+      "endSec": 121.000,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_12_watch_precision.mp4"
+    },
+    {
+      "id": "v3-25-wisdom-closing-host",
+      "chapter": "Triết lý chế tác",
+      "startSec": 121.000,
+      "endSec": 125.600,
+      "template": "live-fullscreen-host",
+      "keyword": {
+        "text": "TRÍ TUỆ ĐI TRƯỚC THỜI ĐẠI",
+        "tone": "gold"
+      }
+    },
+    {
+      "id": "v3-26-real-signature-outro",
+      "chapter": "Outro",
+      "startSec": 125.600,
+      "endSec": 128.100,
+      "template": "real-signature-outro"
+    }
+  ]
+}

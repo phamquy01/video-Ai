@@ -8,10 +8,16 @@ video-studio/.remotion/
 exports/*.mp4
 exports/*.tmp.mp4
 
-# Regenerable large intermediate WAV audio files (~28 MB each)
+# Regenerable large intermediate audio/video assets (keep repo fast & <100 MB)
 assets/audio/voiceover_master.wav
 assets/audio/bgm_deep_tech_pulse.wav
 assets/audio/audio_mix_master.wav
+assets/audio/voiceover_paced_*
+assets/audio/audio_mix_v2.wav
+assets/audio/audio_mix_v3.wav
+assets/audio/bgm_selected_raw.mp3
+assets/b-roll/huyk_talking_raw*
+assets/b-roll/huyk_paced_*.mp4
 
 # OS & editor files
 .DS_Store

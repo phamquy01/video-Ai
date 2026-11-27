@@ -1,0 +1,785 @@
+{
+  "version": "2.0",
+  "voiceDurationSec": 125.6134,
+  "outroStartSec": 125.6134,
+  "outroFrames": 75,
+  "totalFrames": 3843,
+  "beatDropsSec": [6.814, 36.259, 79.260],
+  "sfxEvents": [
+    { "timeSec": 0.15, "type": "whoosh" },
+    { "timeSec": 0.60, "type": "pop" },
+    { "timeSec": 4.22, "type": "whoosh" },
+    { "timeSec": 6.814, "type": "alert" },
+    { "timeSec": 12.12, "type": "whoosh" },
+    { "timeSec": 13.40, "type": "typewriter" },
+    { "timeSec": 14.60, "type": "pop" },
+    { "timeSec": 16.60, "type": "alert" },
+    { "timeSec": 20.15, "type": "pop" },
+    { "timeSec": 21.25, "type": "pop" },
+    { "timeSec": 23.15, "type": "whoosh" },
+    { "timeSec": 26.42, "type": "pop" },
+    { "timeSec": 29.62, "type": "typewriter" },
+    { "timeSec": 30.80, "type": "pop" },
+    { "timeSec": 34.02, "type": "alert" },
+    { "timeSec": 36.259, "type": "pop" },
+    { "timeSec": 37.36, "type": "pop" },
+    { "timeSec": 38.94, "type": "whoosh" },
+    { "timeSec": 40.90, "type": "pop" },
+    { "timeSec": 41.15, "type": "pop" },
+    { "timeSec": 41.95, "type": "pop" },
+    { "timeSec": 43.28, "type": "whoosh" },
+    { "timeSec": 46.60, "type": "pop" },
+    { "timeSec": 49.58, "type": "alert" },
+    { "timeSec": 51.88, "type": "typewriter" },
+    { "timeSec": 53.00, "type": "pop" },
+    { "timeSec": 55.70, "type": "whoosh" },
+    { "timeSec": 58.02, "type": "alert" },
+    { "timeSec": 60.30, "type": "pop" },
+    { "timeSec": 61.40, "type": "pop" },
+    { "timeSec": 64.20, "type": "whoosh" },
+    { "timeSec": 66.78, "type": "whoosh" },
+    { "timeSec": 69.905, "type": "pop" },
+    { "timeSec": 70.48, "type": "whoosh" },
+    { "timeSec": 73.65, "type": "alert" },
+    { "timeSec": 76.48, "type": "pop" },
+    { "timeSec": 77.60, "type": "pop" },
+    { "timeSec": 79.260, "type": "alert" },
+    { "timeSec": 83.40, "type": "typewriter" },
+    { "timeSec": 84.40, "type": "pop" },
+    { "timeSec": 85.92, "type": "pop" },
+    { "timeSec": 86.57, "type": "pop" },
+    { "timeSec": 87.22, "type": "pop" },
+    { "timeSec": 88.48, "type": "whoosh" },
+    { "timeSec": 90.90, "type": "pop" },
+    { "timeSec": 92.00, "type": "pop" },
+    { "timeSec": 94.58, "type": "whoosh" },
+    { "timeSec": 98.83, "type": "whoosh" },
+    { "timeSec": 102.08, "type": "alert" },
+    { "timeSec": 105.26, "type": "typewriter" },
+    { "timeSec": 106.40, "type": "pop" },
+    { "timeSec": 108.30, "type": "pop" },
+    { "timeSec": 109.75, "type": "pop" },
+    { "timeSec": 110.62, "type": "whoosh" },
+    { "timeSec": 114.56, "type": "pop" },
+    { "timeSec": 118.20, "type": "pop" },
+    { "timeSec": 119.30, "type": "pop" },
+    { "timeSec": 121.90, "type": "whoosh" },
+    { "timeSec": 124.20, "type": "pop" }
+  ],
+  "shots": [
+    {
+      "id": "v2-01-hook-bookend",
+      "chapter": "Hook",
+      "startSec": 0.0,
+      "endSec": 4.211,
+      "template": "hook-split-bookend",
+      "bgSrc": "b-roll/vid_01_hook_gold_ring.mp4",
+      "titleCard": {
+        "line1": "NHẪN QUÝ TỘC CHÂU ÂU",
+        "line2": "KHÔNG CHỈ LÀ TRANG SỨC?",
+        "position": "center"
+      }
+    },
+    {
+      "id": "v2-02-surface-gem",
+      "chapter": "Hook",
+      "startSec": 4.211,
+      "endSec": 6.814,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_02_diamond_ring_dark.mp4",
+      "twoTierHeadline": {
+        "tier1": "NHÌN BỀ NGOÀI",
+        "segments": [
+          { "text": "CHỈ LÀ ĐÁ QUÝ & KIM LOẠI...", "delaySec": 0.0 }
+        ]
+      }
+    },
+    {
+      "id": "v2-03-hook-secret-open",
+      "chapter": "Hook",
+      "startSec": 6.814,
+      "endSec": 10.108,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/02_hook_ring_opened_secret.png",
+      "direction": "in",
+      "callout": {
+        "mode": "blinking-ellipse",
+        "targetX": 540,
+        "targetY": 860,
+        "rx": 165,
+        "ry": 135,
+        "arrowFromX": 300,
+        "arrowFromY": 620
+      },
+      "badge": {
+        "title": "BÍ MẬT SINH TỬ",
+        "subtitle": "CẤT GIẤU BÊN TRONG MẶT NHẪN",
+        "accent": "red",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-04-live-host-intro",
+      "chapter": "Intro",
+      "startSec": 10.108,
+      "endSec": 12.100,
+      "template": "live-fullscreen-host"
+    },
+    {
+      "id": "v2-05-title-anchor",
+      "chapter": "Intro",
+      "startSec": 12.100,
+      "endSec": 13.379,
+      "template": "title-card-video",
+      "bgSrc": "b-roll/vid_03_ring_on_stone.mp4",
+      "blurPx": 4,
+      "brightness": 0.65,
+      "titleCard": {
+        "line1": "BÍ MẬT TRANG SỨC ẨN",
+        "line2": "TỪ LA MÃ ĐẾN ART DECO",
+        "position": "center"
+      }
+    },
+    {
+      "id": "v2-06-roman-split",
+      "chapter": "La Mã cổ đại",
+      "startSec": 13.379,
+      "endSec": 16.594,
+      "template": "live-split-typewriter",
+      "bgSrc": "b-roll/vid_03_ring_on_stone.mp4",
+      "bgIsVideo": true,
+      "splitScreen": {
+        "pipSrc": "b-roll/03_roman_poison_ring_pip.png",
+        "line1": "NHẪN THUỐC ĐỘC",
+        "line2": "THỜI LA MÃ CỔ ĐẠI",
+        "highlightLine": 2
+      }
+    },
+    {
+      "id": "v2-07-roman-poison-macro",
+      "chapter": "La Mã cổ đại",
+      "startSec": 16.594,
+      "endSec": 20.131,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/04_roman_poison_ring_open_macro.png",
+      "direction": "in",
+      "callout": {
+        "mode": "arrow-circle",
+        "targetX": 545,
+        "targetY": 865,
+        "rx": 150,
+        "ry": 135,
+        "arrowFromX": 300,
+        "arrowFromY": 620,
+        "circleColor": "red"
+      },
+      "badge": {
+        "title": "GIẤU CHẤT ĐỘC",
+        "subtitle": "BÊN DƯỚI MẶT NHẪN",
+        "accent": "red",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-08-roman-container-split",
+      "chapter": "La Mã cổ đại",
+      "startSec": 20.131,
+      "endSec": 23.120,
+      "template": "center-banner-split",
+      "bgSrc": "b-roll/04_roman_poison_ring_open_macro.png",
+      "centerBanner": {
+        "topSrc": "b-roll/03_roman_poison_ring_pip.png",
+        "topLabel": "VÒNG TRÒN ĐƠN THUẦN",
+        "bottomSrc": "b-roll/04_roman_poison_ring_open_macro.png",
+        "bottomLabel": "VẬT CHỨA ĐÓNG MỞ",
+        "bannerText": "ĐÓNG MỞ BÍ MẬT",
+        "bannerTone": "gold"
+      }
+    },
+    {
+      "id": "v2-09-medieval-candle",
+      "chapter": "Thời Trung cổ",
+      "startSec": 23.120,
+      "endSec": 26.395,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_04_candle_medieval.mp4",
+      "twoTierHeadline": {
+        "tier1": "THỜI TRUNG CỔ",
+        "segments": [
+          { "text": "Ý NGHĨA TÔN GIÁO THIÊNG LIÊNG", "delaySec": 0.0 }
+        ]
+      },
+      "showLiveHostPip": true
+    },
+    {
+      "id": "v2-10-medieval-relic-hair",
+      "chapter": "Thời Trung cổ",
+      "startSec": 26.395,
+      "endSec": 29.605,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/06_medieval_relic_hair_macro.png",
+      "direction": "in",
+      "callout": {
+        "mode": "dashed-circle",
+        "targetX": 540,
+        "targetY": 845,
+        "rx": 150,
+        "ry": 140,
+        "circleColor": "white"
+      },
+      "badge": {
+        "title": "LỌN TÓC CÁC VỊ THÁNH",
+        "subtitle": "CẦU MONG SỰ CHE CHỞ",
+        "accent": "gold",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-11-renaissance-georgia-split",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 29.605,
+      "endSec": 33.998,
+      "template": "live-split-typewriter",
+      "bgSrc": "b-roll/vid_05_antique_letter.mp4",
+      "bgIsVideo": true,
+      "splitScreen": {
+        "pipSrc": "b-roll/07_renaissance_georgian_ring.png",
+        "line1": "PHỤC HƯNG & GEORGIA",
+        "line2": "NGĂN ẨN RIÊNG TƯ HƠN",
+        "highlightLine": 2
+      }
+    },
+    {
+      "id": "v2-12-poison-legend-remains",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 33.998,
+      "endSec": 36.259,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/02_hook_ring_opened_secret.png",
+      "direction": "pan-right",
+      "badge": {
+        "title": "TRUYỀN THUYẾT THUỐC ĐỘC",
+        "subtitle": "VẪN TIẾP TỤC LƯU TRUYỀN",
+        "accent": "red",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-13-legend-vs-reality",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 36.259,
+      "endSec": 38.920,
+      "template": "stacked-cards",
+      "bgSrc": "b-roll/07_renaissance_georgian_ring.png",
+      "stackedCards": {
+        "title": "TRUYỀN THUYẾT VS THỰC TẾ",
+        "secondCardDelaySec": 1.1,
+        "cards": [
+          {
+            "label": "THUỐC ĐỘC — KHÔNG ỔN ĐỊNH",
+            "tone": "red",
+            "src": "b-roll/08_card_poison_isolated.png",
+            "isolatedWhite": true
+          },
+          {
+            "label": "THỰC TẾ — ĐỰNG KỶ VẬT",
+            "tone": "green",
+            "src": "b-roll/09_card_perfume_locket_isolated.png",
+            "isolatedWhite": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2-14-luxury-perfume-video",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 38.920,
+      "endSec": 40.900,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_06_luxury_perfume.mp4",
+      "twoTierHeadline": {
+        "tier1": "CÔNG DỤNG THỰC TẾ",
+        "segments": [
+          { "text": "01 • NƯỚC HOA QUÝ TỘC", "delaySec": 0.0 }
+        ]
+      }
+    },
+    {
+      "id": "v2-15-three-keepsakes-grid",
+      "chapter": "Phục Hưng & Georgia",
+      "startSec": 40.900,
+      "endSec": 43.258,
+      "template": "three-item-grid",
+      "bgSrc": "b-roll/07_renaissance_georgian_ring.png",
+      "threeGrid": {
+        "title": "3 KỶ VẬT TRONG NGĂN ẨN",
+        "items": [
+          { "src": "b-roll/10_secret_contents_perfume.png", "label": "NƯỚC HOA", "delaySec": 0.0 },
+          { "src": "b-roll/11_secret_contents_letter.png", "label": "MẬT THƯ", "delaySec": 0.25 },
+          { "src": "b-roll/12_secret_contents_portrait.png", "label": "CHÂN DUNG", "delaySec": 1.05 }
+        ]
+      }
+    },
+    {
+      "id": "v2-16-practical-design-host",
+      "chapter": "Thiết kế dự phòng",
+      "startSec": 43.258,
+      "endSec": 46.591,
+      "template": "live-fullscreen-host",
+      "twoTierHeadline": {
+        "tier1": "THIẾT KẾ THỰC DỤNG",
+        "segments": [
+          { "text": "MANG TÍNH DỰ PHÒNG HƠN", "delaySec": 0.0 }
+        ]
+      }
+    },
+    {
+      "id": "v2-17-emergency-cash-open",
+      "chapter": "Thiết kế dự phòng",
+      "startSec": 46.591,
+      "endSec": 49.569,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/14_emergency_cash_locket_open.png",
+      "direction": "in",
+      "callout": {
+        "mode": "arrow-circle",
+        "targetX": 540,
+        "targetY": 860,
+        "rx": 150,
+        "ry": 140,
+        "arrowFromX": 300,
+        "arrowFromY": 620,
+        "circleColor": "white"
+      },
+      "badge": {
+        "title": "MẶT DÂY CHUYỀN RỖNG",
+        "subtitle": "NHÉT TIỀN GIẤY GẤP GỌN",
+        "accent": "gold",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-18-emergency-cash-closed",
+      "chapter": "Thiết kế dự phòng",
+      "startSec": 49.569,
+      "endSec": 51.860,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/13_emergency_cash_locket_closed.png",
+      "direction": "in",
+      "badge": {
+        "title": "LỘ PHÍ KHẨN CẤP",
+        "subtitle": "DỰ PHÒNG KHI CẦN",
+        "accent": "red",
+        "position": "top"
+      },
+      "showLiveHostPip": true
+    },
+    {
+      "id": "v2-19-victorian-split",
+      "chapter": "Thời kỳ Victoria",
+      "startSec": 51.860,
+      "endSec": 55.692,
+      "template": "live-split-typewriter",
+      "bgSrc": "b-roll/15_victorian_carriage_scene.png",
+      "bgIsVideo": false,
+      "splitScreen": {
+        "pipSrc": "b-roll/15_victorian_carriage_scene.png",
+        "line1": "CUỐI THỜI KỲ VICTORIA",
+        "line2": "TÌNH THẾ KHÓ XỬ THỰC TẾ",
+        "highlightLine": 2
+      }
+    },
+    {
+      "id": "v2-20-diamond-sparkle-risk",
+      "chapter": "Thời kỳ Victoria",
+      "startSec": 55.692,
+      "endSec": 58.000,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_08_sparkle_diamond.mp4",
+      "twoTierHeadline": {
+        "tier1": "KHI ĐI XE NGỰA",
+        "segments": [
+          { "text": "ĐEO KIM CƯƠNG QUÁ LỘ LIỄU", "delaySec": 0.0 }
+        ]
+      }
+    },
+    {
+      "id": "v2-21-carriage-attention",
+      "chapter": "Thời kỳ Victoria",
+      "startSec": 58.000,
+      "endSec": 60.291,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/15_victorian_carriage_scene.png",
+      "direction": "pan-left",
+      "callout": {
+        "mode": "dashed-circle",
+        "targetX": 560,
+        "targetY": 860,
+        "rx": 155,
+        "ry": 135,
+        "circleColor": "red"
+      },
+      "badge": {
+        "title": "DỄ THU HÚT SỰ CHÚ Ý",
+        "subtitle": "NGUY CƠ TRÊN XE NGỰA",
+        "accent": "red",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-22-victorian-dilemma-cards",
+      "chapter": "Thời kỳ Victoria",
+      "startSec": 60.291,
+      "endSec": 64.181,
+      "template": "stacked-cards",
+      "bgSrc": "b-roll/16_victorian_parlor_diamonds.png",
+      "stackedCards": {
+        "title": "2 RÀO CẢN THỜI VICTORIA",
+        "secondCardDelaySec": 1.1,
+        "cards": [
+          {
+            "label": "ĐI XE NGỰA • QUÁ LỘ LIỄU",
+            "tone": "red",
+            "src": "b-roll/15_victorian_carriage_scene.png"
+          },
+          {
+            "label": "BAN NGÀY • TRÁI LỄ NGHI",
+            "tone": "red",
+            "src": "b-roll/16_victorian_parlor_diamonds.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2-23-coach-covers-title",
+      "chapter": "Coach Covers",
+      "startSec": 64.181,
+      "endSec": 66.764,
+      "template": "title-card-overlay",
+      "bgSrc": "b-roll/17_coach_covers_closed_gold.png",
+      "direction": "in",
+      "blurPx": 3,
+      "brightness": 0.70,
+      "titleCard": {
+        "line1": "COACH COVERS",
+        "line2": "VỎ BỌC XE NGỰA RA ĐỜI",
+        "position": "center"
+      }
+    },
+    {
+      "id": "v2-24-coach-covers-click",
+      "chapter": "Coach Covers",
+      "startSec": 66.764,
+      "endSec": 70.457,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/17_coach_covers_closed_gold.png",
+      "direction": "in",
+      "twoTierHeadline": {
+        "tier1": "QUẢ CẦU VÀNG MỘC MẠC",
+        "segments": [
+          { "text": "TREO BÊN TAI CÁC QUÝ BÀ", "delaySec": 0.0 },
+          { "text": "BẬT MỞ 'CÁCH' MỘT TIẾNG...", "delaySec": 2.0 }
+        ]
+      }
+    },
+    {
+      "id": "v2-25-coach-covers-open",
+      "chapter": "Coach Covers",
+      "startSec": 70.457,
+      "endSec": 73.627,
+      "template": "fullscreen-broll",
+      "bgSrc": "b-roll/18_coach_covers_open_diamonds.png",
+      "direction": "in",
+      "sparkleBurst": true,
+      "callout": {
+        "mode": "arrow-circle",
+        "targetX": 540,
+        "targetY": 820,
+        "rx": 155,
+        "ry": 145,
+        "arrowFromX": 300,
+        "arrowFromY": 580,
+        "circleColor": "white"
+      },
+      "badge": {
+        "title": "HOA TAI KIM CƯƠNG",
+        "subtitle": "LẤP LÁNH RỰC RỠ BÊN TRONG",
+        "accent": "gold",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-26-coach-3d-cutaway",
+      "chapter": "Coach Covers",
+      "startSec": 73.627,
+      "endSec": 76.467,
+      "template": "coach-3d-cutaway",
+      "callout": {
+        "mode": "blinking-ellipse",
+        "targetX": 540,
+        "targetY": 820,
+        "rx": 155,
+        "ry": 135,
+        "arrowFromX": 310,
+        "arrowFromY": 590
+      },
+      "badge": {
+        "title": "KHỚP KHÓA BẢN LỀ",
+        "subtitle": "KHÍT KHAO TUYỆT ĐỐI",
+        "accent": "red",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-27-coach-tolerance-split",
+      "chapter": "Coach Covers",
+      "startSec": 76.467,
+      "endSec": 79.260,
+      "template": "center-banner-split",
+      "bgSrc": "b-roll/17_coach_covers_closed_gold.png",
+      "centerBanner": {
+        "topSrc": "b-roll/17_coach_covers_closed_gold.png",
+        "topLabel": "LỎNG QUÁ • SỢ RƠI MẤT",
+        "bottomSrc": "b-roll/18_coach_covers_open_diamonds.png",
+        "bottomLabel": "CHẶT QUÁ • KHÓ THÁO RA",
+        "bannerText": "CHUẨN XÁC TỪNG MILIMET",
+        "bannerTone": "red"
+      },
+      "showLiveHostPip": true
+    },
+    {
+      "id": "v2-28-royal-court-castle",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 79.260,
+      "endSec": 83.387,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_07_castle_europe.mp4",
+      "twoTierHeadline": {
+        "tier1": "TRANG SỨC CUNG ĐÌNH CHÂU ÂU",
+        "segments": [
+          { "text": "KHỞI NGUỒN SỰ BIẾN HÓA", "delaySec": 0.0 }
+        ]
+      },
+      "showLiveHostPip": true
+    },
+    {
+      "id": "v2-29-court-parure-split",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 83.387,
+      "endSec": 85.900,
+      "template": "live-split-typewriter",
+      "bgSrc": "b-roll/vid_07_castle_europe.mp4",
+      "bgIsVideo": true,
+      "splitScreen": {
+        "pipSrc": "b-roll/20_court_parure_convertible.png",
+        "line1": "THÁO RỜI & LẮP GHÉP",
+        "line2": "BIẾN HÓA ĐA LỄ PHỤC",
+        "highlightLine": 2
+      }
+    },
+    {
+      "id": "v2-30-court-parure-grid",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 85.900,
+      "endSec": 88.455,
+      "template": "three-item-grid",
+      "bgSrc": "b-roll/20_court_parure_convertible.png",
+      "threeGrid": {
+        "title": "1 BỘ • NHIỀU BỐI CẢNH",
+        "items": [
+          { "src": "b-roll/20_court_tiara.png", "label": "VƯƠNG MIỆN TIARA", "delaySec": 0.0 },
+          { "src": "b-roll/20_court_parure_modular.png", "label": "THÁO RỜI MÔ-ĐUN", "delaySec": 0.65 },
+          { "src": "b-roll/20_court_parure_convertible.png", "label": "ĐA LỄ PHỤC", "delaySec": 1.30 }
+        ]
+      }
+    },
+    {
+      "id": "v2-31-not-just-saving-host",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 88.455,
+      "endSec": 90.875,
+      "template": "live-fullscreen-host",
+      "badge": {
+        "title": "KHÔNG CHỈ LÀ TIẾT KIỆM",
+        "accent": "gold",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-32-status-asset-split",
+      "chapter": "Cung đình châu Âu",
+      "startSec": 90.875,
+      "endSec": 94.569,
+      "template": "center-banner-split",
+      "bgSrc": "b-roll/20_court_parure_convertible.png",
+      "centerBanner": {
+        "topSrc": "b-roll/20_court_tiara.png",
+        "topLabel": "TÀI SẢN LINH HOẠT",
+        "bottomSrc": "b-roll/20_court_parure_modular.png",
+        "bottomLabel": "KHẲNG ĐỊNH THÂN PHẬN",
+        "bannerText": "ĐẲNG CẤP QUÝ TỘC",
+        "bannerTone": "gold"
+      }
+    },
+    {
+      "id": "v2-33-art-deco-title",
+      "chapter": "Art Deco & Zip",
+      "startSec": 94.569,
+      "endSec": 98.816,
+      "template": "title-card-video",
+      "bgSrc": "b-roll/vid_09_prism_crystal.mp4",
+      "blurPx": 3,
+      "brightness": 0.72,
+      "titleCard": {
+        "line1": "THẾ KỶ 20 • ART DECO",
+        "line2": "ĐỈNH CAO TRANG SỨC BIẾN HÌNH",
+        "position": "center"
+      }
+    },
+    {
+      "id": "v2-34-artisan-torch-craft",
+      "chapter": "Art Deco & Zip",
+      "startSec": 98.816,
+      "endSec": 102.060,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_11_artisan_torch.mp4",
+      "twoTierHeadline": {
+        "tier1": "CHƯA CÓ PHẦN MỀM MÁY TÍNH",
+        "segments": [
+          { "text": "100% ĐÔI TAY NGHỆ NHÂN", "delaySec": 0.0 }
+        ]
+      },
+      "showLiveHostPip": true
+    },
+    {
+      "id": "v2-35-art-deco-3d-rails",
+      "chapter": "Art Deco & Zip",
+      "startSec": 102.060,
+      "endSec": 105.244,
+      "template": "art-deco-3d-cutaway",
+      "callout": {
+        "mode": "arrow-circle",
+        "targetX": 540,
+        "targetY": 820,
+        "rx": 165,
+        "ry": 135,
+        "arrowFromX": 300,
+        "arrowFromY": 580,
+        "circleColor": "white"
+      },
+      "badge": {
+        "title": "ĐƯỜNG RAY TRƯỢT ẨN",
+        "subtitle": "KHỚP KHÓA TINH XẢO",
+        "accent": "gold",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-36-zip-necklace-split",
+      "chapter": "Art Deco & Zip",
+      "startSec": 105.244,
+      "endSec": 108.253,
+      "template": "live-split-typewriter",
+      "bgSrc": "b-roll/24_zip_necklace_teal.png",
+      "bgIsVideo": false,
+      "splitScreen": {
+        "pipSrc": "b-roll/24_zip_necklace_hero_pip.png",
+        "line1": "VÒNG CỔ DÂY KÉO ZIP",
+        "line2": "VAN CLEEF & ARPELS",
+        "highlightLine": 2
+      }
+    },
+    {
+      "id": "v2-37-zip-cards-transform",
+      "chapter": "Art Deco & Zip",
+      "startSec": 108.253,
+      "endSec": 110.604,
+      "template": "stacked-cards",
+      "bgSrc": "b-roll/24_zip_necklace_teal.png",
+      "stackedCards": {
+        "title": "1 DÂY KÉO • 2 TRANG SỨC",
+        "secondCardDelaySec": 1.45,
+        "cards": [
+          {
+            "label": "KÉO KHÉP LẠI ➜ VÒNG TAY",
+            "tone": "gold",
+            "customVisual": "zip-bracelet",
+            "isolatedWhite": true
+          },
+          {
+            "label": "MỞ RA ➜ VÒNG CỔ",
+            "tone": "green",
+            "src": "b-roll/26_card_zip_necklace_isolated.png",
+            "isolatedWhite": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2-38-goldsmith-100-years",
+      "chapter": "Triết lý chế tác",
+      "startSec": 110.604,
+      "endSec": 114.543,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_10_molten_gold.mp4",
+      "twoTierHeadline": {
+        "tier1": "NGHỆ NHÂN 100 NĂM TRƯỚC",
+        "segments": [
+          { "text": "KHÔNG CHỈ LÀM ĐỒ ĐẸP MẮT", "delaySec": 0.0 }
+        ]
+      },
+      "showLiveHostPip": true
+    },
+    {
+      "id": "v2-39-mechanical-wisdom",
+      "chapter": "Triết lý chế tác",
+      "startSec": 114.543,
+      "endSec": 118.187,
+      "template": "fullscreen-video",
+      "bgSrc": "b-roll/vid_12_watch_precision.mp4",
+      "badge": {
+        "title": "CƠ KHÍ TINH XẢO",
+        "subtitle": "ĐỈNH CAO CHẾ TÁC KIM HOÀN",
+        "accent": "gold",
+        "position": "top"
+      }
+    },
+    {
+      "id": "v2-40-one-piece-many-ways",
+      "chapter": "Triết lý chế tác",
+      "startSec": 118.187,
+      "endSec": 121.884,
+      "template": "center-banner-split",
+      "bgSrc": "b-roll/18_coach_covers_open_diamonds.png",
+      "centerBanner": {
+        "topSrc": "b-roll/18_coach_covers_open_diamonds.png",
+        "topLabel": "COACH COVERS",
+        "bottomSrc": "b-roll/24_zip_necklace_teal.png",
+        "bottomLabel": "ZIP NECKLACE",
+        "bannerText": "MỘT MÓN • NHIỀU KIỂU ĐEO",
+        "bannerTone": "gold"
+      }
+    },
+    {
+      "id": "v2-41-wisdom-ahead-cta",
+      "chapter": "Triết lý chế tác",
+      "startSec": 121.884,
+      "endSec": 125.600,
+      "template": "live-fullscreen-host",
+      "twoTierHeadline": {
+        "tier1": "TRÍ TUỆ ĐI TRƯỚC THỜI ĐẠI",
+        "segments": [
+          { "text": "GỬI GẮM TRONG TỪNG TÁC PHẨM", "delaySec": 0.0 }
+        ]
+      },
+      "ctaPill": "BẠN ẤN TƯỢNG MÓN NÀO NHẤT? COMMENT NHÉ!"
+    },
+    {
+      "id": "v2-42-real-signature-outro",
+      "chapter": "Outro",
+      "startSec": 125.600,
+      "endSec": 128.100,
+      "template": "real-signature-outro"
+    }
+  ]
+}
