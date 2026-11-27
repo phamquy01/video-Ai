@@ -1,0 +1,291 @@
+# BỘ QUY TẮC SẢN XUẤT VIDEO CHUẨN KÊNH **HUYK VIỄN CHÍ BẢO**
+
+> **Mục đích tài liệu:** Quy chuẩn hóa toàn bộ quy trình sáng tạo và hậu kỳ video ngắn cho kênh **HuyK Viễn Chí Bảo**. Đây là tài liệu hướng dẫn thống nhất (Production Bible / SOP) áp dụng lâu dài cho mọi thành viên: Biên kịch (Scriptwriter), Host (HuyK), Quay phim (Cameraman), Dựng phim (Editor/Motion Designer) và Kiểm duyệt (QC).
+
+---
+
+## 1. DNA KÊNH, ĐỊNH DẠNG & THÔNG SỐ KỸ THUẬT
+
+### 1.1. Chân dung nhân vật (Persona) & Giọng điệu (Tone of Voice)
+- **Danh xưng & Vị thế:** **HuyK — Thợ kim hoàn / Chuyên gia thực chiến đến từ Viễn Chí Bảo**. Mọi lời khuyên đều xuất phát từ góc nhìn người làm nghề trực tiếp tại xưởng chế tác và quầy giao dịch, không nói lý thuyết suông.
+- **Giọng điệu (Tone of Voice):**
+  - **Thẳng thắn & Bảo vệ người mua:** Đi thẳng vào rủi ro mất tiền oan, vạch rõ mánh khóe hoặc điểm yếu kỹ thuật của sản phẩm nhưng giữ thái độ điềm tĩnh, chuyên nghiệp.
+  - **Khách quan & Công bằng:** Phân tích rõ cả mặt được và mặt hạn chế của từng loại sản phẩm/chất liệu (ví dụ: đồ mạ/bọc phù hợp đeo chơi thời trang kinh tế nhưng sẽ bay màu theo thời gian, còn hàng chuẩn tuổi giữ giá trị lâu dài).
+  - **Gần gũi, ngang hàng:** Xưng *"HuyK"* hoặc *"mình"*; gọi người xem là *"mọi người"* hoặc *"anh em"*.
+- **Triết lý nội dung cốt lõi:** **Show, don't tell** — Mọi nhận định chuyên môn đều phải có bằng chứng thị giác trực diện đi kèm (cận cảnh triện khắc, quy trình chế tác/xi mạ, thao tác kiểm chứng thực tế hoặc mô phỏng 3D giải phẫu cấu tạo ẩn).
+
+### 1.2. Phân biệt 3 định dạng (Format) chủ lực của kênh
+
+| Tiêu chí | Format A: Quick Tips / Mẹo nhanh (`25 – 35 giây`) | Format B: Deep-Dive / Cảnh báo – Giải mã (`60 – 90 giây`, mở rộng `>90s`) | Format C: Cultural / Aesthetic Storytelling (`30 – 45 giây`, mở rộng lịch sử `60 – 180 giây`) |
+| :--- | :--- | :--- | :--- |
+| **Mục tiêu thuật toán** | Tối đa tỷ lệ xem hết (Completion Rate) & xem lại (Re-watch) | Tối đa lượt Lưu video (Save/Bookmark), Chia sẻ (Share) & Bình luận (Comment) | Tối đa tỷ lệ xem hết (Completion Rate), Chia sẻ (Share) & Định vị Uy tín Thương hiệu |
+| **Đặc điểm kịch bản** | Tổng hợp nhanh `2–4` mẹo chọn/tránh ngắn gọn, đi thẳng vào kết luận hành động | Giải mã sâu ký hiệu, bản chất kỹ thuật, so sánh Thật/Giả và vạch trần rủi ro | Kể chuyện văn hóa, điển tích cổ thư, phong thủy hoặc triết lý nghệ nhân gắn với giá trị tinh thần |
+| **Kiểu Hook mở đầu** | **Hook 1 — Authority Direct Talking Head:** Lên hình trực diện khẳng định vị thế chuyên môn ngay giây `00:00` | **Hook 2 — Cheat Sheet + Early Save CTA:** Bật bảng tra cứu đối chiếu 2 cột + câu cảnh báo phủ định và kêu gọi lưu/chụp màn hình | **Hook 3 — Split-Screen Bookend + Phản trực giác:** Chia đôi màn hình (trên B-roll cận trang sức / dưới Host) + tiêu đề 2 màu ở ranh giới + phủ định bán hàng và dẫn chứng cổ thư |
+| **Bố cục hình ảnh chủ đạo** | Luân phiên nhanh giữa Infographic thẻ so sánh nền mờ và B-roll cận cảnh toàn màn hình | Luân phiên 4 lớp: Cheat Sheet → Split-Screen 2 tầng → Fullscreen B-roll chứng minh → Cutout Sticker góc dưới | Cấu trúc **Bookend đối xứng**: Split-Screen mở đầu → `100%` Fullscreen Aesthetic B-roll kết hợp chữ 2 tầng Top 1/3 → Split-Screen kết bài |
+| **Chất liệu nhạc nền (BGM)** | Nhạc **Upbeat / Funky-Pop / Corporate Energetic** tiết tấu nhanh, tươi sáng | Nhạc **Electronic / Deep-Tech Pulse** nhịp đều, sắc thái tập trung, có điểm nhấn Beat Drop | Nhạc **Cổ phong Á Đông / Cinematic Luxury** (sáo, đàn tranh/Guzheng, Piano nhẹ nhàng, sang trọng) |
+| **CTA cuối nội dung** | Không bắt buộc đặt câu hỏi dài; dứt ý cuối cắt thẳng vào Signature Outro | **Bắt buộc** có câu hỏi mở gợi trải nghiệm thực tế và kêu gọi *"Comment xuống bên dưới nhé"* | Đúc kết giá trị tinh thần/phong thái/trí tuệ chế tác ở bố cục Split-Screen rồi chuyển dứt khoát vào Outro |
+| **Signature Outro** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** |
+
+### 1.3. Thông số kỹ thuật xuất file
+| Thông số kỹ thuật | Giá trị chuẩn | Ghi chú thực thi |
+| :--- | :--- | :--- |
+| **Tỷ lệ khung hình & Độ phân giải** | `1080 × 1920` (Dọc `9:16`) | Tối ưu hiển thị toàn màn hình trên TikTok, Reels, YouTube Shorts |
+| **Tốc độ khung hình (FPS)** | `30.00 fps` | Giữ đồng nhất toàn bộ timeline từ lúc quay đến khi xuất |
+| **Codec Video** | H.264 High Profile hoặc AV1 | Xuất bản master H.264 bitrate cao để hạn chế nền tảng nén vỡ chi tiết kim loại |
+| **Âm thanh (Audio)** | AAC, `44,100 Hz` (Stereo/Mono đồng đều) | Giọng nói rõ nét, không rè đỉnh (clipping) |
+
+---
+
+## 2. QUY TẮC MỞ ĐẦU — THE HOOK PLAYBOOK (`00:00 – 00:09`)
+
+3 giây đầu tiên quyết định người xem ở lại hay lướt qua. Kênh áp dụng **3 công thức mở đầu chuẩn hóa** tương ứng với 3 định dạng video:
+
+### 2.1. Công thức Hook 1: Authority Direct Talking Head (Áp dụng cho Format A: `25–35 giây`)
+- **Thời lượng:** `3.0 – 4.0 giây`.
+- **Công thức lời thoại:** `[Xưng danh nghề nghiệp] + [Hành động chia sẻ nhanh] + [Lợi ích / Tránh rủi ro cho người xem]`.
+  - *Khung mẫu:* *"Là một người làm kim hoàn, HuyK chia sẻ nhanh với mọi người [số lượng/chủ đề] khi [hành động mua/chọn/sử dụng] để tránh bị thiệt."*
+- **Quy tắc hình ảnh:**
+  - Host lên hình trực diện ngay tại frame đầu tiên (`00:00`) ở quầy giao dịch hoặc bàn xưởng kim hoàn.
+  - Bắt buộc có **2–3 nhịp chuyển động tay rõ ràng** trước ngực trong 3 giây đầu để tạo năng lượng thị giác.
+  - Ngay sau câu Hook (`~00:03–00:04`), chèn ngay **Title Card Anchor (`1.0 – 1.2 giây`)**: một B-roll cận cảnh trang sức kèm hộp nền đen bo góc ghi ngắn gọn chủ đề bằng 2 dòng chữ tương phản (dòng trên vàng, dòng dưới trắng).
+
+### 2.2. Công thức Hook 2: Cheat Sheet + Cảnh báo phủ định + Early Save CTA (Áp dụng cho Format B: `60–90 giây`)
+- **Thời lượng:** `8.0 – 9.5 giây` (chia thành 2 nhịp hình ảnh liên hoàn).
+- **Cấu trúc hình ảnh:**
+  - **Nhịp 1 (`00:00 – 00:04`):** **Chưa hiện mặt Host**. Chiếm toàn khung hình là **Bảng tra cứu đối chiếu 2 cột** đặt trên nền B-roll chuyển động làm mờ:
+    - Tiêu đề 2 dòng nhấn mạnh từ khóa cảnh báo màu Đỏ (ví dụ: *"...THÌ CẨN THẬN"*).
+    - Cột trái: Icon tích xanh `✅` (Nhóm Nên chọn / Hàng thật / Chuẩn).
+    - Cột phải: Icon X đỏ `❌` (Nhóm Cần tránh / Hàng giả / Rủi ro).
+  - **Nhịp 2 (`00:04 – 00:09`):** Giữ nguyên bảng tra cứu ở nửa trên màn hình, **bật khung hình Host ở 1/3 dưới** để gia tăng uy tín cá nhân và chừa đủ thời gian cho người xem bấm chụp màn hình (Screenshot) hoặc lưu video.
+- **Công thức lời thoại:** `[Cảnh báo phủ định "Đừng mua/Đừng làm... nếu chưa biết..."] + [Kêu gọi lưu/chụp màn hình sớm] + [Hậu quả tránh được]`.
+  - *Khung mẫu:* *"Đừng [mua/chọn sản phẩm X] nếu bạn chưa biết [yếu tố cốt lõi] này là gì. Chụp lại màn hình hoặc lưu video này để khi mua đồ không bị mất tiền oan nhé."*
+
+### 2.3. Công thức Hook 3: Split-Screen Bookend + Phản trực giác (Áp dụng cho Format C: Văn hóa / Kể chuyện)
+- **Thời lượng:** `3.5 – 4.8 giây`.
+- **Cấu trúc hình ảnh:**
+  - Ngay từ frame `00:00`, chia màn hình theo bố cục **Split-Screen 60/40 với mặt nạ chuyển sắc mờ (Feathered Mask)**: nửa trên (`~60%`) là B-roll cận cảnh trang sức thẩm mỹ cao; nửa dưới (`~40%`) là Host HuyK lên hình trực diện với cử chỉ tay rõ ràng.
+  - Đặt **hộp nền đen mờ bo góc** nằm ngay ranh giới giao thoa giữa 2 tầng (tránh vùng chữ `Bottom 22%` và `Right 15%`), hiển thị tiêu đề 2 dòng tương phản: dòng trên **Trắng** (hành động/dẫn nhập), dòng dưới **Vàng Gold** (chủ đề cốt lõi).
+- **Công thức lời thoại:** `[Nhận định gây tò mò / phản trực giác] + [Phủ định mục đích bán hàng / tiêu xài] + [Dẫn nguồn cổ thư / lịch sử uy tín]`.
+  - *Khung mẫu:* *"Khuyên bạn [hành động tưởng như xa xỉ]. HuyK nói vậy không phải để bạn tiêu xài hoang phí, mà vì trong [tên cổ thư / ghi chép lịch sử] có ghi chép rằng..."*
+
+### 2.4. Những điều CẤM tuyệt đối trong 3 giây đầu
+- **CẤM** mở đầu bằng lời chào xã giao dài dòng (*"Xin chào mọi người đã quay trở lại với kênh của HuyK..."*).
+- **CẤM** để khoảng lặng (dead air), tiếng hít thở hay khoảng trống đầu clip trước âm tiết đầu tiên.
+- **CẤM** chèn logo xoay 3D, nhạc dạo hoặc hiệu ứng chuyển cảnh rườm rà trước khi đưa vào câu Hook.
+
+---
+
+## 3. CẤU TRÚC KỊCH BẢN, NHỊP ĐIỆU & KỸ THUẬT GIỮ CHÂN (PACING & RETENTION)
+
+### 3.1. Sơ đồ luồng cấu trúc tổng quát
+
+```mermaid
+flowchart LR
+    A["00:00 Hook<br/>(Authority / Cheat Sheet / Bookend)"] --> B["Neo chủ đề /<br/>Dẫn cổ thư hoặc Save CTA"]
+    B --> C["Luận điểm 1:<br/>Tên -> Bản chất -> Bằng chứng"]
+    C --> D["Luận điểm 2:<br/>Tên -> Bản chất -> Bằng chứng"]
+    D --> E["Luận điểm 3 /<br/>Đối chứng Hàng chuẩn / Thẩm mỹ"]
+    E --> F["Tổng kết giá trị /<br/>Bookend hoặc CTA Comment"]
+    F --> G["Signature Outro 2.5–2.8s<br/>(Zoom-Snap / Boing + Hard Stop)"]
+```
+
+### 3.2. Nhịp cắt chuẩn (Average Shot Length — ASL)
+- **Format A (`25–35 giây`):** Nhịp cắt nhanh và dứt khoát, trung bình **`1.8 – 2.5 giây/cảnh`**. Không có bất kỳ khung hình tĩnh nào đứng nguyên quá `3.5 – 4.0 giây`.
+- **Format B (`60–90 giây`, mở rộng `>90s`):** Nhịp cắt trung bình **`2.5 – 4.5 giây/cảnh`**. Khi một đoạn giải thích bằng lời kéo dài trên `4 giây`, **bắt buộc** phải tạo biến đổi thị giác trên màn hình (đổi video PiP, chạy chữ Typewriter, bật mũi tên/vòng tròn nhấp nháy hoặc chuyển góc cận cảnh).
+- **Format C (`30–45 giây` hoặc lịch sử `60–180 giây`):** Nhịp cắt mượt mà giàu tính điện ảnh, trung bình **`1.8 – 3.0 giây/cảnh`** (bản ngắn) hoặc **`2.5 – 4.5 giây/cảnh`** (bản lịch sử dài). Mỗi dòng chữ tiêu đề Top 1/3 phải giữ hiển thị tối thiểu **`1.2 – 1.5 giây/dòng`** và đồng bộ sát câu thoại để người xem kịp đọc trọn vẹn.
+
+### 3.3. Công thức triển khai 1 luận điểm (3 bước khép kín)
+Mỗi luận điểm kỹ thuật (một loại trang sức, một ký hiệu hoặc một chiêu trò) phải đi đủ 3 bước ngắn gọn:
+1. **Nêu tên / Ký hiệu (Identification):** Đọc rõ tên món/ký hiệu + hiển thị đồng thời thẻ chữ hoặc ảnh cận có mũi tên chỉ thẳng vào chi tiết.
+2. **Giải thích bản chất (Mechanism):** Trả lời thẳng trong `1–2` câu nguyên nhân kỹ thuật tại sao nên chọn hoặc phải tránh (cấu tạo lõi, hợp kim pha, độ bền, giá trị thật).
+3. **Bằng chứng thị giác (Visual Proof):** Cắt sang cảnh B-roll chứng minh không thể chối cãi (thao tác thợ tại xưởng, test kiểm chứng, bóc tách/lột vỏ hoặc 3D cutaway).
+
+### 3.4. Quy tắc luân phiên bố cục khung hình (Pattern Interrupt & Bookend)
+Tuyệt đối **không để Fullscreen Talking Head liên tục quá `4–5 giây`**. Editor luân phiên linh hoạt các bố cục sau:
+1. **Fullscreen Talking Head:** Dùng tại Hook (Format A), câu chuyển ý quan trọng (`1–3 giây`) và câu CTA cuối video (`4–5 giây`).
+2. **Split-Screen 2 tầng (60/40 hoặc 55/45):** Nửa dưới (`40–45%`) là Host nói giữ kết nối trực diện; nửa trên (`55–60%`) là nền mờ chứa hộp ảnh/video PiP bo góc và dòng chữ giải nghĩa — hoặc B-roll thẩm mỹ toàn phần (dùng cho bố cục **Bookend đối xứng đầu–cuối** trong Format C).
+3. **Fullscreen B-roll / Infographic:** Chiếm `100%` màn hình khi cần người xem quan sát rõ triện khắc siêu nhỏ, bảng đối chiếu, thao tác kim hoàn, cảnh test kiểm chứng hoặc thước phim Aesthetic cao cấp (Format C).
+4. **Cutout Sticker Overlay:** Ảnh vật chứng chiếm toàn màn hình, giữ hình ảnh Host đã tách nền có viền trắng dày đặt ở góc trái dưới để vừa chỉ trỏ vừa giải thích trực tiếp trên vật chứng.
+
+### 3.5. Nhịp thoại & CTA cuối video
+- **Nhấn từ khóa đối lập:** Khi đọc thoại, Host nhấn rõ âm lượng và cao độ ở các cặp từ điều hướng hành vi: *"NÊN chọn... ĐỪNG chọn...", "TRÁNH...", "NHƯNG...", "CHỈ khắc vu vơ..."*.
+- **Cắt sạch khoảng thở (Audio Jump-Cut):** Biên tập cắt bỏ hoàn toàn tiếng lấy hơi, khoảng ngắt nghỉ quá `0.2 giây` giữa các câu để giữ mạch thông tin liên tục.
+- **CTA tương tác cuối video:**
+  - *Format B (Bắt buộc):* Luôn kết phần nội dung bằng câu hỏi mở chạm vào trải nghiệm mua sắm của khán giả theo văn phong gần gũi: *"Anh em đi mua... thì đã bao giờ gặp tình huống/ký hiệu này chưa? Comment xuống bên dưới nhé."*
+  - *Format C:* Quay lại bố cục Split-Screen đối xứng (Bookend), Host chắp tay hoặc cử chỉ điềm tĩnh đúc kết giá trị tinh thần/phong thái trước khi snap-cut sang Outro.
+
+---
+
+## 4. QUY TẮC QUAY DỰNG, BỐI CẢNH, TRANG PHỤC & B-ROLL
+
+### 4.1. Đồng phục & Phụ kiện nhận diện nhân vật (Wardrobe)
+| Bối cảnh ghi hình | Trang phục chuẩn | Phụ kiện bắt buộc | Giá trị nhận diện |
+| :--- | :--- | :--- | :--- |
+| **Bàn xưởng chế tác (Chính & Outro)** | Áo sơ mi trơn (Trắng hoặc Xanh dương đậm; tay dài xắn gọn hoặc cộc tay gọn gàng) + **Tạp dề thợ kim hoàn màu nâu da bò/nâu đất, dây đeo da cúc đồng** | Mic không dây kẹp chính giữa ngực tạp dề; Đồng hồ đeo tay; Nhẫn kim hoàn | Khẳng định hình tượng người thợ làm nghề thật |
+| **Quầy kính cửa hàng (Mở đầu Format A)** | Áo polo hoặc sơ mi tối màu (Xanh navy, logo nhỏ gọn) | Đồng hồ & nhẫn trên tay lộ rõ khi cử chỉ | Tạo cảm giác chuyên nghiệp, tin cậy tại điểm bán |
+
+### 4.2. Thiết kế bối cảnh 3 lớp chiều sâu (3-Layer Depth)
+Khi quay Host tại xưởng, khung hình cần dàn dựng đủ 3 lớp tạo độ sâu điện ảnh:
+1. **Tiền cảnh (Foreground):** Mặt bàn gỗ xưởng chế tác có dấu vết lao động thật, đặt các dụng cụ kim hoàn (kìm, kéo, dũa, đe, thước...) ở rìa dưới khung hình.
+2. **Trung cảnh (Subject):** Host ở cỡ cảnh bán thân (Medium Close-Up — từ ngang ngực/khuỷu tay đến đỉnh đầu, chừa khoảng trống trên đầu vừa đủ).
+3. **Hậu cảnh (Background):** Kệ đồ xưởng tối màu (đen/xám) chứa hộp trang sức, dụng cụ được xóa phông mềm (bokeh), có thể chạy **dải đèn LED vàng ấm hắt ngang kệ** tạo chiều sâu sang trọng. Chiếu Key Light mềm chếch phía trước mặt kết hợp Rim Light nhẹ tách vai và tóc khỏi nền tối.
+
+### 4.3. Ngôn ngữ cơ thể & Góc máy
+- **Ánh mắt:** Nhìn thẳng trực diện vào ống kính trong suốt thời lượng lên hình.
+- **Cử chỉ tay:** Giữ hai bàn tay hoạt động trong khung trước ngực/bụng trên (vùng an toàn của khung `9:16`), phối hợp động tác chụm, mở, đếm ngón, dang tay hoặc giơ ngón cái khớp nhịp thoại.
+
+### 4.4. Nhóm B-roll "đắt giá" bắt buộc phải chuẩn bị & Quy tắc nguồn B-roll
+
+#### 5 nhóm B-roll "đắt giá" ưu tiên trong kịch bản
+Mỗi video cần lồng ghép ít nhất **2–3 nhóm B-roll** dưới đây để bảo chứng tính chuyên môn (hoặc ưu tiên nhóm 5 cho Format C):
+1. **Quy trình xưởng / Bàn thợ thật:** Thao tác gắp hạt kim loại bằng nhíp, đục chạm hoa văn thủ công, nhấc giàn sản phẩm tại xưởng xi mạ/đúc.
+2. **Cận cảnh Macro chi tiết & triện khắc:** Góc quay/chụp phóng đại rõ nét từng ký hiệu nhỏ bên trong lòng nhẫn/vòng, khớp móc cài, khóa dây chuyền.
+3. **Cảnh Test kiểm chứng / Phá hủy thực tế:** Thao tác dũa thử, ngâm dung dịch kiểm tra, hoặc cắt/lột lớp vỏ mạ bọc để phơi bày phần lõi kim loại thật bên trong.
+4. **3D Cutaway / Mô phỏng giải phẫu:** Video 3D xoay hoặc cắt lớp đối với các chi tiết cơ khí ẩn bên trong sản phẩm (lò xo, chốt rỗng...) mà camera thường không quay xuyên qua được.
+5. **Aesthetic Luxury / Editorial Storytelling (Chủ đạo cho Format C):** Thước phim điện ảnh Á Đông/cổ phục đội phượng quan, flatlay bộ trang sức vàng cổ pháp trên khay nhung, hoặc người mẫu đeo trang sức trong ánh sáng tự nhiên sang trọng.
+
+#### 2 lựa chọn nguồn cung cấp B-roll
+1. **Lựa chọn 1 — Nguồn có sẵn:** Sử dụng trực tiếp các file video/ảnh quay chụp thực tế do chủ kênh cung cấp và gửi sang.
+2. **Lựa chọn 2 — Tự khai thác trên mạng:** Chủ động tìm kiếm và tải video/ảnh từ các nền tảng **Douyin, Xiaohongshu, Instagram, TikTok, Pinterest** (hoặc ảnh hiện vật bảo tàng Open Access như *The Met, V&A, Wikimedia Commons*), sau đó tự cắt lọc các phân đoạn đắt giá hoặc trích ảnh đẹp để ghép vào video.
+
+#### Quy tắc BẮT BUỘC khi xử lý B-roll lấy từ mạng (Sạch chữ – Đẹp – An toàn bản quyền)
+- **Ưu tiên tuyệt đối footage không chứa text:** Khi tìm nguồn từ Douyin, Xiaohongshu, Instagram, TikTok, Pinterest, ưu tiên chọn các video/ảnh gốc **không chứa chữ** bên trong khung hình; tư liệu càng sạch chữ càng tốt.
+- **Xử lý triệt để khi nguồn dính chữ (kể cả chữ in trên hộp/khay):** Nếu video/ảnh lấy về có dính chữ (phụ đề tiếng Trung/Anh, caption, chữ quảng cáo, chữ của kênh khác hoặc **chữ Hán/thương hiệu in sẵn trên hộp nhung, nắp khay trang sức**), **bắt buộc phải bỏ không dùng** hoặc **phóng to / crop khung hình (scale & reframe)** để đẩy hoàn toàn phần chữ đó ra khỏi vùng hiển thị. **Tuyệt đối không để chữ của người khác hay từ video khác xuất hiện trong video của kênh.**
+- **Kiểm soát motif thương hiệu bên thứ ba:** Tránh chọn clip mở đầu/B-roll hiển thị cận cảnh quá lộ liễu các họa tiết dễ dính kiểm duyệt bản quyền (ví dụ motif logo LV, cỏ 4 lá nhận diện thương hiệu lớn...) nếu nội dung không trực tiếp phân tích về hãng đó.
+- **Ưu tiên thẩm mỹ & độ nét cao:** Chỉ chọn video/hình ảnh **đẹp, ánh sáng sang trọng, sắc nét**; trong trường hợp phải phóng to/crop để loại bỏ chữ thì vẫn phải giữ hình ảnh rõ nét, tuyệt đối không để bị mờ hay vỡ hạt khi xuất ở độ phân giải `1080×1920`.
+
+---
+
+## 5. QUY TẮC HIỆU ỨNG CHUYỂN CẢNH (TRANSITIONS PLAYBOOK)
+
+Triết lý dựng của kênh là **"Tối giản – Dứt khoát – Phục vụ nội dung"**: tuyệt đối không lạm dụng các hiệu ứng chuyển cảnh phô trương (xoay 3D, glitch, xé giấy, flash chớp lóa).
+
+| Kỹ thuật chuyển cảnh | Tỷ lệ sử dụng | Cách thực hiện & Quy tắc áp dụng |
+| :--- | :---: | :--- |
+| **1. Hard Cut / Jump Cut** | `75–80%` | Cắt thẳng dứt khoát giữa các góc máy, giữa Talking Head và B-roll. Điểm cắt bám sát nhịp dứt âm tiết hoặc ngay từ khóa mới. |
+| **2. Audio J-Cut / L-Cut** | Xuyên suốt | Cho âm thanh lời nói chạy nối liền mạch qua điểm cắt hình (`0.2–0.5s` trước hoặc sau khi đổi cảnh) để tạo cảm giác trôi chảy, không bị khựng nhịp. |
+| **3. Feathered Split-Screen Mask** | `10–15%` | Dùng mặt nạ chuyển sắc mờ (Feather/Gradient Mask) để chia ranh giới mềm giữa Host ở nửa dưới và nền mờ chứa hộp PiP ở nửa trên, tránh đường cắt cứng gắt. |
+| **4. Staggered Pop-In (Nảy/Trượt lệch nhịp)** | Khi lên thẻ Infographic | Các thẻ so sánh hoặc thẻ ảnh sản phẩm không hiện đồng loạt mà **bật lên lần lượt cách nhau `0.5–1.0s`**, đồng bộ chính xác với thời điểm Host gọi tên từng món. |
+| **5. Cutout Sticker Reveal** | Điểm nhấn cảnh báo cuối | Đẩy ảnh vật chứng lên full màn hình, đồng thời bật lớp Host tách nền viền trắng đứng tại góc trái dưới. |
+| **6. Signature Outro Snap-Cut / Radial Zoom-Blur** | `100%` cuối video | Cắt thẳng dứt khoát (hoặc dùng chuyển cảnh **Radial Zoom-Blur cực nhanh `3–4 frames`** ở Format C) từ cảnh cuối nội dung sang clip Outro chuẩn thương hiệu kèm SFX Boing và ngắt nhạc nền. |
+
+---
+
+## 6. HỆ THỐNG ĐỒ HỌA, MÀU SẮC, TYPOGRAPHY & SAFE ZONES
+
+### 6.1. Bảng mã màu quy ước (Color System)
+Hệ thống màu sắc phải nhất quán trên mọi video để người xem đọc hiểu ngay trong `0.5 giây`:
+
+| Màu sắc | Ý nghĩa quy ước | Phạm vi áp dụng |
+| :--- | :--- | :--- |
+| **Vàng Gold (`#FFD700` – `#FFC107`)** | Tiêu đề chính, Lựa chọn ĐÚNG/NÊN, Từ khóa định nghĩa trọng tâm, Hàng thật | Tiêu đề mục, tên phương án nên chọn, các từ khóa cần nhấn trong dòng Typewriter, tiêu đề cột Hàng chuẩn |
+| **Đỏ (`#FF1744` – `#E53935`)** | Cảnh báo, Lựa chọn TRÁNH/SAI, Hàng giả/kém chất lượng, Chỉ dẫn lỗi | Chữ cảnh báo (*CẨN THẬN*, *TRÁNH...*), phương án cần tránh, icon `❌`, mũi tên chỉ lỗi (viền trắng), vòng tròn nét đứt khoanh chi tiết lỗi |
+| **Xanh lá (`#00C853`)** | Xác nhận an toàn / Chuẩn xác | Icon tích xanh `✅` cột Hàng thật/Nên chọn trong bảng đối chiếu |
+| **Trắng (`#FFFFFF`)** | Nền thẻ sản phẩm, Phụ đề nhận diện Outro, Đường khoanh trung tính, Viền Sticker | Thẻ bo góc nền trắng đặt sản phẩm, chữ phụ đề Outro, vòng tròn nét đứt chỉ vị trí ký hiệu, viền stroke dày quanh Host Sticker |
+| **Đen bán trong suốt (`rgba(0,0,0,0.65–0.8)`)** | Nền hộp tăng độ tương phản | Box bo góc của Title Card Anchor và khung nền Bảng tra cứu 2 cột (Cheat Sheet) |
+
+### 6.2. Quy tắc Typography & Nguyên tắc hiển thị chữ
+- **Font chữ:** Sử dụng nhóm **Sans-serif Condensed Bold** (nét dày, gọn chiều ngang, hỗ trợ chuẩn dấu tiếng Việt như *Montserrat ExtraBold Condensed, Roboto Condensed Bold, Anton, Bebas Neue Việt hóa*).
+- **Định dạng chữ:** **100% IN HOA** cho toàn bộ tiêu đề mục, nội dung trong thẻ Infographic, nhãn Typewriter và chữ Outro.
+- **Độ tương phản:** Mọi dòng chữ đặt trực tiếp trên nền video/ảnh **bắt buộc có viền đen (`Stroke` `4–8px`) hoặc bóng đổ cứng (Drop Shadow)**.
+- **NGUYÊN TẮC KHÔNG CHẠY AUTO-CAPTION:** Kênh **KHÔNG** chạy phụ đề tự động từng chữ/câu ở phía dưới suốt video. Chỉ hiển thị **Keyword Text có chủ đích** (bảng tra cứu, thẻ đối chiếu, tên thuật ngữ/ký hiệu) và **1 dòng phụ đề định danh duy nhất ở Outro**.
+
+### 6.3. 6 Graphic Templates tái sử dụng của kênh
+1. **Template 1 — Hook Cheat Sheet:** Nền B-roll mờ chuyển động + Tiêu đề 2 dòng trên cùng + Hộp đen bán trong suốt bo góc chia 2 cột (`✅` bên trái / `❌` bên phải).
+2. **Template 2 — Stacked White Comparison Cards:** Nền làm mờ (Gaussian Blur) + Tiêu đề Vàng viền đen trên đỉnh + 2 thẻ nền trắng bo góc xếp dọc (mỗi thẻ gồm nhãn Đỏ/Vàng ở trên và ảnh sản phẩm tách nền sạch ở dưới).
+3. **Template 3 — Split-Screen PiP + Typewriter:** Nửa dưới là Host nói; nửa trên là nền mờ + 2 dòng giải nghĩa chạy hiệu ứng đánh máy **Typewriter kèm con trỏ `|`** (tô Vàng từ khóa chính) + hộp video/ảnh vuông bo góc (PiP) đặt ngay dưới dòng chữ.
+4. **Template 4 — Visual Callout (Chỉ dẫn trực quan):**
+   - **Mũi tên đỏ viền trắng** chỉ trực tiếp vào chi tiết/ký hiệu nhỏ.
+   - **Vòng tròn nét đứt** (màu trắng để khoanh nhận diện vị trí ký hiệu; màu đỏ để khoanh vùng lỗi/bộ phận cần tránh).
+   - **Vòng elip đổi màu nhấp nháy (hồng / xanh / đỏ)** dành cho điểm cảnh báo trọng yếu nhất.
+5. **Template 5 — Center Banner Split:** Dải băng trắng nằm ngang cắt giữa khung hình hiển thị quy chuẩn tóm tắt, đi kèm các hộp ảnh bo góc trượt/nảy ở phía trên và dưới dải băng.
+6. **Template 6 — Top 1/3 Two-Tier Headline Swipe (Format C):** Đặt gọn trong vùng `Top 1/3` (dưới `Top 15%` và né `Right 15%`), gồm **2 dòng chữ Condensed Bold IN HOA viền đen**: dòng trên màu **Trắng** giữ cố định làm tiêu đề ngữ cảnh (ví dụ: `MÀU SẮC CỦA VÀNG`); dòng dưới màu **Vàng nghiêng nhẹ** trượt quét từng ý chính khớp chính xác lời thoại (giữ tối thiểu `1.2 – 1.5s/dòng`, tuyệt đối không chạy auto-caption ở đáy màn hình).
+
+### 6.4. Vùng an toàn khung hình `9:16` (Safe Zones)
+- **Vùng trên (`Top 15%`):** Không đặt tiêu đề sát mép trên để tránh bị thanh trạng thái điện thoại che khuất.
+- **Vùng phải (`Right 15%`) & Vùng dưới (`Bottom 22%`):** Tuyệt đối không đặt chữ, thẻ thông tin hoặc khuôn mặt vào góc phải dưới và cạnh dưới cùng để tránh đè lên cụm nút tương tác (Tim, Comment, Share) và phần mô tả caption của TikTok/Reels/Shorts.
+- **Vị trí Sticker Host:** Đặt ở **góc trái dưới** nhưng nâng cao cách rìa đáy ít nhất `12–15%` chiều cao khung hình.
+
+---
+
+## 7. QUY TẮC ÂM THANH, NHẠC NỀN (BGM) & HIỆU ỨNG ÂM THANH (SFX)
+
+### 7.1. Tiêu chuẩn Giọng đọc (Voice Mix)
+- Ghi âm bằng micro cài áo không dây đặt cố định trước ngực để tiếng dày, rõ, hạn chế tiếng vang phòng.
+- Giọng thoại luôn giữ mức ưu tiên cao nhất (Peak khoảng `-3 dB` đến `-6 dB`, nén Compressor nhẹ để âm lượng đồng đều).
+- Cắt lọc sạch tiếng hít thở, tiếng tặc lưỡi và tạp âm va chạm kim loại quá lớn từ B-roll.
+
+### 7.2. Nhạc nền (BGM) & Kỹ thuật Audio Ducking
+- **Mức âm lượng (Ducking):** Hạ nhạc nền xuống **`-18 dB` đến `-24 dB`** dưới lớp giọng thoại để đảm bảo người xem nghe rõ `100%` thông tin kỹ thuật.
+- **Lựa chọn nhạc theo định dạng:**
+  - *Format A (Quick Tips):* Upbeat / Funky-Pop / Corporate Energetic tiết tấu nhanh, tích cực.
+  - *Format B (Deep-Dive Warning):* Electronic / Deep-Tech Pulse có bass nhịp đều, mang tính phân tích và cảnh báo.
+  - *Format C (Cultural / Aesthetic Storytelling):* Cổ phong Á Đông / Cinematic Luxury (sáo trúc, đàn tranh Guzheng, Piano ấm áp), tạo cảm giác thư thái, cao quý.
+- **Kỹ thuật Beat Drop:** Tại điểm lật vấn đề trong kịch bản (như từ *"Nhưng..."*, *"Tuy nhiên..."*), thả nhẹ nhịp trống (Beat Drop) khớp đúng từ khóa chuyển ý để kéo lại sự tập trung của khán giả.
+- **Kỹ thuật Hard Music Stop (Bắt buộc):** Khi cắt sang clip Outro cuối video, **ngắt 100% nhạc nền ngay lập tức** (không fade-out kéo dài) để làm nổi bật hoàn toàn câu định danh thương hiệu.
+
+### 7.3. Bộ 5 Sound Effects (SFX) chuẩn của kênh
+Chỉ sử dụng tiết chế đúng **5 nhóm SFX** có mục đích rõ ràng (mức âm lượng từ `-12 dB` đến `-15 dB`):
+
+| Nhóm SFX | Thời điểm kích hoạt | Vai trò |
+| :--- | :--- | :--- |
+| **1. Pop / Bubble Pop** | Khi từng thẻ Infographic, hộp PiP hoặc mũi tên đỏ bật ra | Xác nhận chuyển động đồ họa đồng bộ nhịp nói |
+| **2. Light Whoosh / Swoosh** | Khi bật Title Card Anchor hoặc trượt các thẻ ảnh lớn | Tạo cảm giác chuyển khối đồ họa gọn, mượt |
+| **3. Typewriter / Soft Click** | Khi chạy dòng chữ định nghĩa có con trỏ `|` | Tăng nhịp điệu đọc cho phần giải thích thuật ngữ |
+| **4. Subtle Alert / Ping** | Khi bật vòng tròn nét đứt cảnh báo lỗi hoặc elip nhấp nháy | Kích hoạt sự chú ý cảnh giác trực quan |
+| **5. Signature Boing / Cartoon Pop-Spring** | **Đúng frame đầu tiên của Signature Outro** | Âm thanh đóng dấu nhận diện thương hiệu ngay lúc ngắt BGM |
+
+---
+
+## 8. QUY CHUẨN OUTRO THƯƠNG HIỆU ĐỘC QUYỀN (SIGNATURE OUTRO TEMPLATE)
+
+Mọi video xuất bản trên kênh đều sử dụng chung **1 clip Outro chuẩn dựng sẵn dài `2.5 – 2.8 giây`** ghép tại cuối timeline:
+
+- **Thời lượng cố định:** `2.5 – 2.8 giây` (`~75 – 84 frames` tại `30 fps`, có thể kèm fade đen nhẹ `0.3 – 0.4s` ở cuối).
+- **Hình ảnh & Trang phục:** Host ngồi tại bàn xưởng kim hoàn (tiền cảnh bàn gỗ dụng cụ; hậu cảnh kệ tối xóa phông có dải đèn LED vàng ấm hắt ngang), mặc áo sơ mi trắng + tạp dề nâu da bò/nâu đất dây đeo da + micro đen kẹp chính giữa ngực.
+- **Động tác (Signature Pose):** Tay phải cầm điện thoại đặt tự nhiên ở ngực phải, tay trái giơ ngón cái **Like (👍)** hướng thẳng về ống kính kết hợp gật nhẹ đầu.
+- **Âm thanh:**
+  1. Ngay frame đầu tiên: **Hard Music Stop** (cắt đứt hoàn toàn BGM) + phát **SFX Boing/Pop**.
+  2. Câu thoại dõng dạc, dứt khoát: *"Mình là HuyK, đến từ Viễn Chí Bảo."*
+- **Hiển thị chữ:** 1 dòng duy nhất căn giữa ở 1/4 dưới màn hình (trên vùng safe zone), font Condensed Bold in hoa màu trắng viền đen:  
+  `MÌNH LÀ HUYK ĐẾN TỪ VIỄN CHÍ BẢO`
+
+---
+
+## 9. NGUYÊN TẮC KIỂM SOÁT LỖI & CHECKLIST QC TRƯỚC KHI XUẤT BẢN
+
+### 9.1. Các lỗi cấm kỵ tuyệt đối trong hậu kỳ
+1. **Sai chính tả tiếng Việt & thuật ngữ tiếng Anh chuyên ngành:** Biên kịch và Editor phải kiểm tra chéo `100%` lỗi chính tả dễ nhầm dấu/phụ âm tiếng Việt (ví dụ: phải viết đúng **`TRẤN TĨNH`**, tuyệt đối tránh gõ nhầm thành *`CHẤN TĨNH`* hay *`CHẤN TÍNH`*) và thuật ngữ chuyên ngành (`GOLD PLATED`, `GOLD FILLED`, `STERLING SILVER`, `AU750`, `AU999`...) trước khi xuất file.
+2. **Lọt chữ/phụ đề từ video nguồn bên ngoài (kể cả chữ in trên hộp/khay):** Không để phụ đề tiếng Trung/Anh, caption, chữ quảng cáo của video nguồn (Douyin, Xiaohongshu, Instagram, TikTok, Pinterest) hoặc **chữ Hán/logo in sẵn trên hộp nhung, nắp khay trang sức** lọt vào khung hình; hễ có chữ là phải loại bỏ clip đó hoặc phóng to/crop đẩy sạch ra ngoài.
+3. **Sót Watermark AI, Logo nền tảng hoặc Motif thương hiệu nhạy cảm:** Tuyệt đối không để dính watermark AI/ID người sáng tạo khác; đồng thời hạn chế dùng cảnh cận dày đặc motif thương hiệu xa xỉ dễ dính bản quyền (LV, cỏ 4 lá...) làm Hook mở đầu.
+4. **Chữ nhảy sai nhịp thoại hoặc quá nhanh:** Không để chữ tiêu đề Top 1/3 lệch nghĩa với câu thoại đang đọc (ví dụ: miệng đọc *"ngũ tạng"* nhưng chữ hiện *"sức khỏe"* rồi mới nhảy chữ) hoặc đổi dòng liên tục dưới `1.0s/dòng`.
+5. **Crop/Phóng to gây vỡ nét hoặc thiếu thẩm mỹ:** B-roll sau khi scale/crop bỏ chữ phải vẫn giữ được độ sắc nét, ánh sáng đẹp; loại bỏ ngay các clip mờ, rung lắc hoặc tối bẩn.
+6. **Lạm dụng Auto-caption hoặc hiệu ứng hoa mỹ:** Không chạy phụ đề tràn màn hình suốt video; không dùng hiệu ứng chuyển cảnh rườm rà làm giảm tính chuyên gia.
+
+### 9.2. Checklist QC 16 điểm trước khi Render & Phát hành
+
+#### A. Hook & Kịch bản
+- [ ] **0–3s đầu:** Đã áp dụng đúng Hook 1 (Format A), Hook 2 (Format B) hoặc Hook 3 (Format C Split-Screen Bookend) và cắt sạch lời chào xã giao/khoảng lặng thừa chưa?
+- [ ] **Chính xác ngôn ngữ & thuật ngữ:** Đã kiểm tra chính tả `100%` chữ tiếng Việt (chống lỗi *chấn/trấn*, *tính/tĩnh*) và thuật ngữ tiếng Anh chuyên ngành trên mọi khung hình chưa?
+- [ ] **Cấu trúc nội dung & đồng bộ chữ:** Mỗi luận điểm đã đi đủ *Nêu tên/Ký hiệu → Giải thích bản chất → Bằng chứng thị giác* (Format A/B) hoặc dẫn cổ thư/mạch kể chuyện (Format C), đồng bộ `100%` chữ hiện với lời đọc (tối thiểu `1.2–1.5s/dòng`) chưa?
+
+#### B. Hình ảnh, Nhịp cắt & B-roll sạch chữ
+- [ ] **Nhịp độ cắt:** Không để cảnh Talking Head đứng yên quá `4–5 giây` mà chưa chuyển góc, bật Split-Screen hoặc chèn B-roll.
+- [ ] **Đồng phục & Ngôn ngữ cơ thể:** Host đã mặc đúng trang phục/tạp dề, micro kẹp ngay ngắn và tay cử chỉ rõ trong khung hình chưa?
+- [ ] **Nguồn & Độ sạch B-roll:** Toàn bộ B-roll/ảnh (tự gửi hoặc lấy từ Douyin, Xiaohongshu, Instagram, TikTok, Pinterest, bảo tàng) đã **đẹp, sắc nét**, sạch `100%` **chữ/phụ đề của nguồn khác và chữ in trên hộp/khay** chưa?
+- [ ] **Sạch Watermark & An toàn bản quyền:** Đã rà soát sạch hoàn toàn watermark AI, logo nền tảng/ID kênh khác và motif thương hiệu nhạy cảm ở cảnh Hook chưa?
+
+#### C. Chữ, Màu sắc & Safe Zone
+- [ ] **Mã màu chuẩn:** Màu **Vàng** dùng cho tiêu đề/hàng chuẩn/lựa chọn nên dùng; màu **Đỏ** dùng cho cảnh báo/hàng giả/cần tránh chưa?
+- [ ] **Typography:** Chữ đã dùng font Condensed Bold `100%` IN HOA, có viền đen hoặc hộp nền tối tương phản cao và **không chạy auto-caption toàn video** chưa?
+- [ ] **Safe Zone `9:16`:** Toàn bộ bảng Cheat Sheet, thẻ so sánh, nhãn chữ và Cutout Sticker đã né sạch cụm nút bên phải và phần caption đáy chưa?
+
+#### D. Âm thanh, BGM & SFX
+- [ ] **Audio Ducking:** BGM đã hạ xuống `-18 dB` đến `-24 dB` để giọng Host nổi bật rõ ràng chưa?
+- [ ] **Cắt nhịp âm thanh:** Đã loại bỏ khoảng thở thừa `>0.2s` và nối mượt tiếng (J-Cut/L-Cut) qua các lần đổi cảnh chưa?
+- [ ] **SFX đúng chuẩn:** Chỉ dùng trong bộ 5 SFX quy chuẩn và khớp từng frame bật thẻ/mũi tên/chữ chưa?
+
+#### E. Outro & Thông số xuất file
+- [ ] **Signature Outro `2.8s`:** Đã ghép đúng clip Outro chuẩn (`MÌNH LÀ HUYK ĐẾN TỪ VIỄN CHÍ BẢO`, cầm điện thoại + 👍) ở cuối video chưa?
+- [ ] **Hard Music Stop + Boing:** Nhạc nền có ngắt đứt hoàn toàn ngay tại frame đầu Outro kèm SFX Boing không?
+- [ ] **Thông số kỹ thuật:** Đã xuất đúng `1080 × 1920` (`9:16`), `30 fps` và audio `44,100 Hz` chưa?

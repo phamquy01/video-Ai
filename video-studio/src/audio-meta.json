@@ -1,0 +1,36 @@
+{
+  "rawDurationSec": 164.3102,
+  "trimmedLeadingSec": 0.0584,
+  "trimEndSec": 164.310204,
+  "voiceDurationSec": 164.2398,
+  "outroDurationSec": 2.8,
+  "totalDurationSec": 167.0398,
+  "fps": 30,
+  "totalFrames": 5011,
+  "outroStartFrame": 4927,
+  "outroFrames": 84,
+  "meanVolumeDb": -13.2,
+  "maxVolumeDb": -3,
+  "pauses": [
+    {
+      "start": 13.406,
+      "end": 13.63,
+      "duration": 0.224
+    },
+    {
+      "start": 29.651,
+      "end": 29.877,
+      "duration": 0.226
+    },
+    {
+      "start": 77.582,
+      "end": 77.842,
+      "duration": 0.26
+    },
+    {
+      "start": 158.058,
+      "end": 158.303,
+      "duration": 0.245
+    }
+  ]
+}
