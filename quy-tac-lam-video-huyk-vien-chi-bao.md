@@ -14,17 +14,23 @@
   - **Gần gũi, ngang hàng:** Xưng *"HuyK"* hoặc *"mình"*; gọi người xem là *"mọi người"* hoặc *"anh em"*.
 - **Triết lý nội dung cốt lõi:** **Show, don't tell** — Mọi nhận định chuyên môn đều phải có bằng chứng thị giác trực diện đi kèm (cận cảnh triện khắc, quy trình chế tác/xi mạ, thao tác kiểm chứng thực tế hoặc mô phỏng 3D giải phẫu cấu tạo ẩn).
 
-### 1.2. Phân biệt 3 định dạng (Format) chủ lực của kênh
+### 1.2. Phân biệt 4 định dạng (Format) chủ lực & Hệ thống mã hóa nội dung kênh
 
-| Tiêu chí | Format A: Quick Tips / Mẹo nhanh (`25 – 35 giây`) | Format B: Deep-Dive / Cảnh báo – Giải mã (`60 – 90 giây`, mở rộng `>90s`) | Format C: Cultural / Aesthetic Storytelling (`30 – 45 giây`, mở rộng lịch sử `60 – 180 giây`) |
-| :--- | :--- | :--- | :--- |
-| **Mục tiêu thuật toán** | Tối đa tỷ lệ xem hết (Completion Rate) & xem lại (Re-watch) | Tối đa lượt Lưu video (Save/Bookmark), Chia sẻ (Share) & Bình luận (Comment) | Tối đa tỷ lệ xem hết (Completion Rate), Chia sẻ (Share) & Định vị Uy tín Thương hiệu |
-| **Đặc điểm kịch bản** | Tổng hợp nhanh `2–4` mẹo chọn/tránh ngắn gọn, đi thẳng vào kết luận hành động | Giải mã sâu ký hiệu, bản chất kỹ thuật, so sánh Thật/Giả và vạch trần rủi ro | Kể chuyện văn hóa, điển tích cổ thư, phong thủy hoặc triết lý nghệ nhân gắn với giá trị tinh thần |
-| **Kiểu Hook mở đầu** | **Hook 1 — Authority Direct Talking Head:** Lên hình trực diện khẳng định vị thế chuyên môn ngay giây `00:00` | **Hook 2 — Cheat Sheet + Early Save CTA:** Bật bảng tra cứu đối chiếu 2 cột + câu cảnh báo phủ định và kêu gọi lưu/chụp màn hình | **Hook 3 — Split-Screen Bookend + Phản trực giác:** Chia đôi màn hình (trên B-roll cận trang sức / dưới Host) + tiêu đề 2 màu ở ranh giới + phủ định bán hàng và dẫn chứng cổ thư |
-| **Bố cục hình ảnh chủ đạo** | Luân phiên nhanh giữa Infographic thẻ so sánh nền mờ và B-roll cận cảnh toàn màn hình | Luân phiên 4 lớp: Cheat Sheet → Split-Screen 2 tầng → Fullscreen B-roll chứng minh → Cutout Sticker góc dưới | Cấu trúc **Bookend đối xứng**: Split-Screen mở đầu → `100%` Fullscreen Aesthetic B-roll kết hợp chữ 2 tầng Top 1/3 → Split-Screen kết bài |
-| **Chất liệu nhạc nền (BGM)** | Nhạc **Upbeat / Funky-Pop / Corporate Energetic** tiết tấu nhanh, tươi sáng | Nhạc **Electronic / Deep-Tech Pulse** nhịp đều, sắc thái tập trung, có điểm nhấn Beat Drop | Nhạc **Cổ phong Á Đông / Cinematic Luxury** (sáo, đàn tranh/Guzheng, Piano nhẹ nhàng, sang trọng) |
-| **CTA cuối nội dung** | Không bắt buộc đặt câu hỏi dài; dứt ý cuối cắt thẳng vào Signature Outro | **Bắt buộc** có câu hỏi mở gợi trải nghiệm thực tế và kêu gọi *"Comment xuống bên dưới nhé"* | Đúc kết giá trị tinh thần/phong thái/trí tuệ chế tác ở bố cục Split-Screen rồi chuyển dứt khoát vào Outro |
-| **Signature Outro** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** |
+| Tiêu chí | Format A: Quick Tips / Mẹo nhanh (`25 – 35 giây`) | Format B: Deep-Dive / Cảnh báo – Giải mã (`60 – 90 giây`, mở rộng `>90s`) | Format C: Cultural / Aesthetic Storytelling (`30 – 45 giây`, mở rộng lịch sử `60 – 180 giây`) | Format D: Macro Market / Phân tích Vĩ mô Vàng (`#A2 / #M`, `45 – 90 giây`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Mục tiêu thuật toán** | Tối đa tỷ lệ xem hết (Completion Rate) & xem lại (Re-watch) | Tối đa lượt Lưu video (Save/Bookmark), Chia sẻ (Share) & Bình luận (Comment) | Tối đa tỷ lệ xem hết (Completion Rate), Chia sẻ (Share) & Định vị Uy tín Thương hiệu | Tối đa lượt Chia sẻ (Share), Thảo luận (Comment) & Định vị Chuyên gia Thị trường Vàng |
+| **Đặc điểm kịch bản** | Tổng hợp nhanh `2–4` mẹo chọn/tránh ngắn gọn, đi thẳng vào kết luận hành động | Giải mã sâu ký hiệu, bản chất kỹ thuật, so sánh Thật/Giả và vạch trần rủi ro | Kể chuyện văn hóa, điển tích cổ thư, phong thủy hoặc triết lý nghệ nhân gắn với giá trị tinh thần | Phân tích bối cảnh kinh tế vĩ mô, dự trữ ngoại hối/vàng quốc gia, dòng tiền trú ẩn và quy luật cung–cầu tác động đến giá vàng |
+| **Kiểu Hook mở đầu** | **Hook 1 — Authority Direct Talking Head:** Lên hình trực diện khẳng định vị thế chuyên môn ngay giây `00:00` | **Hook 2 — Cheat Sheet + Early Save CTA:** Bật bảng tra cứu đối chiếu 2 cột + câu cảnh báo phủ định và kêu gọi lưu/chụp màn hình | **Hook 3 — Split-Screen Bookend + Phản trực giác:** Chia đôi màn hình (trên B-roll cận trang sức / dưới Host) + tiêu đề 2 màu ở ranh giới + phủ định bán hàng và dẫn chứng cổ thư | Câu hỏi thời sự/vĩ mô trực diện (*"Tại sao trong bối cảnh giá vàng biến động..."*) hoặc số liệu kinh tế nổi bật kích thích tò mò tài chính |
+| **Bố cục hình ảnh chủ đạo** | Luân phiên nhanh giữa Infographic thẻ so sánh nền mờ và B-roll cận cảnh toàn màn hình | Luân phiên 4 lớp: Cheat Sheet → Split-Screen 2 tầng → Fullscreen B-roll chứng minh → Cutout Sticker góc dưới | Cấu trúc **Bookend đối xứng**: Split-Screen mở đầu → `100%` Fullscreen Aesthetic B-roll kết hợp chữ 2 tầng Top 1/3 → Split-Screen kết bài | `100%` **Fullscreen B-roll chuyển động** cắt cứng theo từng câu + **Template 7** phân tầng `3` lớp chữ (Số mục trên / KPI giữa / Phụ đề 1 dòng ngắn ở 1/3 dưới) |
+| **Chất liệu nhạc nền (BGM)** | Nhạc **Upbeat / Funky-Pop / Corporate Energetic** tiết tấu nhanh, tươi sáng | Nhạc **Electronic / Deep-Tech Pulse** nhịp đều, sắc thái tập trung, có điểm nhấn Beat Drop | Nhạc **Cổ phong Á Đông / Cinematic Luxury** (sáo, đàn tranh/Guzheng, Piano nhẹ nhàng, sang trọng) | Nhạc **Cinematic Pulse / Modern Documentary** tiết tấu chắc, nghiêm túc và giàu kịch tính thời sự |
+| **CTA cuối nội dung** | Không bắt buộc đặt câu hỏi dài; dứt ý cuối cắt thẳng vào Signature Outro | **Bắt buộc** có câu hỏi mở gợi trải nghiệm thực tế và kêu gọi *"Comment xuống bên dưới nhé"* | Đúc kết giá trị tinh thần/phong thái/trí tuệ chế tác ở bố cục Split-Screen rồi chuyển dứt khoát vào Outro | Tổng hợp nhận định xu hướng ngắn gọn hoặc câu hỏi góc nhìn đầu tư/tích trữ vàng |
+| **Signature Outro** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** | **Dùng chung 100% clip Outro chuẩn `2.5 – 2.8 giây`** |
+
+- **Quy chuẩn hệ thống hashtag nội bộ theo dõi tuyến nội dung (tham chiếu từ các tập đã phát hành):**
+  - `#Kxxx`: Mã định danh tập sản xuất (ví dụ `#K004`, `#K402`).
+  - `#A1` / `#A2`: Phân nhóm góc tiếp cận kịch bản (Angle 1 / Angle 2).
+  - `#C` (**Cultural / Craft**): Tuyến kể chuyện văn hóa, chế tác, lịch sử trang sức (`Format C`).
+  - `#M` (**Market / Macro**): Tuyến phân tích thị trường vàng, tài chính, kinh tế vĩ mô (`Format D`).
 
 ### 1.3. Thông số kỹ thuật xuất file
 | Thông số kỹ thuật | Giá trị chuẩn | Ghi chú thực thi |
@@ -93,6 +99,7 @@ flowchart LR
 - **Format A (`25–35 giây`):** Nhịp cắt nhanh và dứt khoát, trung bình **`1.8 – 2.5 giây/cảnh`**. Không có bất kỳ khung hình tĩnh nào đứng nguyên quá `3.5 – 4.0 giây`.
 - **Format B (`60–90 giây`, mở rộng `>90s`):** Nhịp cắt trung bình **`2.5 – 4.5 giây/cảnh`**. Khi một đoạn giải thích bằng lời kéo dài trên `4 giây`, **bắt buộc** phải tạo biến đổi thị giác trên màn hình (đổi video PiP, chạy chữ Typewriter, bật mũi tên/vòng tròn nhấp nháy hoặc chuyển góc cận cảnh).
 - **Format C (`30–45 giây` hoặc lịch sử `60–180 giây`):** Nhịp cắt mượt mà giàu tính điện ảnh, trung bình **`1.8 – 3.0 giây/cảnh`** (bản ngắn) hoặc **`2.5 – 4.5 giây/cảnh`** (bản lịch sử dài). Mỗi dòng chữ tiêu đề Top 1/3 phải giữ hiển thị tối thiểu **`1.2 – 1.5 giây/dòng`** và đồng bộ sát câu thoại để người xem kịp đọc trọn vẹn.
+- **Format D (`45–90 giây`, Macro Market `#M`):** Nhịp cắt dứt khoát từ **`2.0 – 5.0 giây/cảnh`**, dùng **100% Fullscreen B-roll cắt cứng (Hard Cut)** bám sát 1:1 theo từng câu thoại/con số dẫn chứng; tổ chức thông tin theo 3 tầng rõ rệt (*Số mục ở trên → Con số/Từ khóa chốt ở giữa → Phụ đề 1 dòng ngắn ở 1/3 dưới*), hạn chế hiệu ứng chuyển cảnh rườm rà.
 
 ### 3.3. Công thức triển khai 1 luận điểm (3 bước khép kín)
 Mỗi luận điểm kỹ thuật (một loại trang sức, một ký hiệu hoặc một chiêu trò) phải đi đủ 3 bước ngắn gọn:
@@ -136,13 +143,19 @@ Khi quay Host tại xưởng, khung hình cần dàn dựng đủ 3 lớp tạo 
 
 ### 4.4. Nhóm B-roll "đắt giá" bắt buộc phải chuẩn bị & Quy tắc nguồn B-roll
 
-#### 5 nhóm B-roll "đắt giá" ưu tiên trong kịch bản
-Mỗi video cần lồng ghép ít nhất **2–3 nhóm B-roll** dưới đây để bảo chứng tính chuyên môn (hoặc ưu tiên nhóm 5 cho Format C):
+#### 6 nhóm B-roll "đắt giá" ưu tiên trong kịch bản
+Mỗi video cần lồng ghép ít nhất **2–3 nhóm B-roll** dưới đây để bảo chứng tính chuyên môn (ưu tiên nhóm 5 cho Format C, nhóm 6 cho Format D):
 1. **Quy trình xưởng / Bàn thợ thật:** Thao tác gắp hạt kim loại bằng nhíp, đục chạm hoa văn thủ công, nhấc giàn sản phẩm tại xưởng xi mạ/đúc.
 2. **Cận cảnh Macro chi tiết & triện khắc:** Góc quay/chụp phóng đại rõ nét từng ký hiệu nhỏ bên trong lòng nhẫn/vòng, khớp móc cài, khóa dây chuyền.
 3. **Cảnh Test kiểm chứng / Phá hủy thực tế:** Thao tác dũa thử, ngâm dung dịch kiểm tra, hoặc cắt/lột lớp vỏ mạ bọc để phơi bày phần lõi kim loại thật bên trong.
 4. **3D Cutaway / Mô phỏng giải phẫu:** Video 3D xoay hoặc cắt lớp đối với các chi tiết cơ khí ẩn bên trong sản phẩm (lò xo, chốt rỗng...) mà camera thường không quay xuyên qua được.
 5. **Aesthetic Luxury / Editorial Storytelling (Chủ đạo cho Format C):** Thước phim điện ảnh Á Đông/cổ phục đội phượng quan, flatlay bộ trang sức vàng cổ pháp trên khay nhung, hoặc người mẫu đeo trang sức trong ánh sáng tự nhiên sang trọng.
+6. **Tài chính, Vĩ mô & Vàng đầu tư (Chủ đạo cho Format D — Ghép sát 1:1 theo dữ kiện):**
+   - *Tiền tệ & Dự trữ:* Xấp tiền USD / máy đếm tiền khi nêu con số ngoại hối (`158,8 TỶ USD`).
+   - *Bối cảnh kinh tế quốc gia:* Flycam đô thị biểu tượng ban đêm (như Thượng Hải / tháp Minh Châu Phương Đông khi nhắc đến nền kinh tế lớn / Trung Quốc).
+   - *Vàng miếng / Vàng thỏi đầu tư:* Cận cảnh thỏi vàng chuẩn quốc tế (`METALOR 1 Kilo Gold 999.9`) xếp lớp khi nhắc tích trữ vàng.
+   - *Biểu đồ tài chính thực tế (POV Screen):* Tay chỉ trực diện vào biểu đồ nến xanh/đỏ trên laptop hoặc điện thoại (dark-mode) khi nói về chứng khoán biến động hoặc lực cầu.
+   - **Quy tắc đối lập sắc độ (Color Contrast):** Chủ động chọn footage tài chính/đô thị có tông **lạnh – tối** (xanh xám, đêm thành phố, màn hình tối) làm nền để tôn bật hoàn toàn cảnh **vàng miếng/trang sức tông ấm** và **chữ số Vàng Gold**.
 
 #### 2 lựa chọn nguồn cung cấp B-roll
 1. **Lựa chọn 1 — Nguồn có sẵn:** Sử dụng trực tiếp các file video/ảnh quay chụp thực tế do chủ kênh cung cấp và gửi sang.
@@ -188,9 +201,11 @@ Hệ thống màu sắc phải nhất quán trên mọi video để người xem
 - **Font chữ:** Sử dụng nhóm **Sans-serif Condensed Bold** (nét dày, gọn chiều ngang, hỗ trợ chuẩn dấu tiếng Việt như *Montserrat ExtraBold Condensed, Roboto Condensed Bold, Anton, Bebas Neue Việt hóa*).
 - **Định dạng chữ:** **100% IN HOA** cho toàn bộ tiêu đề mục, nội dung trong thẻ Infographic, nhãn Typewriter và chữ Outro.
 - **Độ tương phản:** Mọi dòng chữ đặt trực tiếp trên nền video/ảnh **bắt buộc có viền đen (`Stroke` `4–8px`) hoặc bóng đổ cứng (Drop Shadow)**.
-- **NGUYÊN TẮC KHÔNG CHẠY AUTO-CAPTION:** Kênh **KHÔNG** chạy phụ đề tự động từng chữ/câu ở phía dưới suốt video. Chỉ hiển thị **Keyword Text có chủ đích** (bảng tra cứu, thẻ đối chiếu, tên thuật ngữ/ký hiệu) và **1 dòng phụ đề định danh duy nhất ở Outro**.
+- **NGUYÊN TẮC PHỤ ĐỀ (CHỐNG AUTO-CAPTION RỐI MẮT):**
+  - Kênh **CẤM** chạy phụ đề tự động nhiều dòng (`2–3` dòng), có hộp nền hoặc hiệu ứng nhảy màu lòe loẹt ở đáy màn hình cho **Format A, B, C**; chỉ hiển thị **Keyword Text có chủ đích** (bảng tra cứu, thẻ đối chiếu, tiêu đề mục, tên thuật ngữ) và **1 dòng phụ đề định danh duy nhất ở Outro**.
+  - **Ngoại lệ có quy chuẩn cho Format D (Phân tích Vĩ mô / Số liệu nhiều thuật ngữ):** Được phép dùng **Phụ đề 1 dòng ngắn duy nhất** đặt tại vùng **1/3 dưới** (`~70–75%` chiều cao khung hình, luôn nằm gọn phía trên vùng `Bottom 22%` để không bị caption nền tảng che). Tiêu chuẩn bắt buộc: **100% IN HOA**, font Condensed Bold màu **Trắng (`#FFFFFF`)** viền đen dày, **không dùng khung nền (no box)**, mỗi nhịp tối đa **`4–6` từ** (ví dụ: `BỞI ĐẰNG SAU VÀNG KHÔNG CHỈ`, `TRUNG QUỐC TĂNG NẮM GIỮ VÀNG`). Tuyệt đối **không tô đổi màu từ khóa bên trong dòng phụ đề dưới**, mà phải tách số liệu/từ khóa trọng tâm lên **giữa khung hình** theo Template 7.
 
-### 6.3. 6 Graphic Templates tái sử dụng của kênh
+### 6.3. 7 Graphic Templates tái sử dụng của kênh
 1. **Template 1 — Hook Cheat Sheet:** Nền B-roll mờ chuyển động + Tiêu đề 2 dòng trên cùng + Hộp đen bán trong suốt bo góc chia 2 cột (`✅` bên trái / `❌` bên phải).
 2. **Template 2 — Stacked White Comparison Cards:** Nền làm mờ (Gaussian Blur) + Tiêu đề Vàng viền đen trên đỉnh + 2 thẻ nền trắng bo góc xếp dọc (mỗi thẻ gồm nhãn Đỏ/Vàng ở trên và ảnh sản phẩm tách nền sạch ở dưới).
 3. **Template 3 — Split-Screen PiP + Typewriter:** Nửa dưới là Host nói; nửa trên là nền mờ + 2 dòng giải nghĩa chạy hiệu ứng đánh máy **Typewriter kèm con trỏ `|`** (tô Vàng từ khóa chính) + hộp video/ảnh vuông bo góc (PiP) đặt ngay dưới dòng chữ.
@@ -200,6 +215,9 @@ Hệ thống màu sắc phải nhất quán trên mọi video để người xem
    - **Vòng elip đổi màu nhấp nháy (hồng / xanh / đỏ)** dành cho điểm cảnh báo trọng yếu nhất.
 5. **Template 5 — Center Banner Split:** Dải băng trắng nằm ngang cắt giữa khung hình hiển thị quy chuẩn tóm tắt, đi kèm các hộp ảnh bo góc trượt/nảy ở phía trên và dưới dải băng.
 6. **Template 6 — Top 1/3 Two-Tier Headline Swipe (Format C):** Đặt gọn trong vùng `Top 1/3` (dưới `Top 15%` và né `Right 15%`), gồm **2 dòng chữ Condensed Bold IN HOA viền đen**: dòng trên màu **Trắng** giữ cố định làm tiêu đề ngữ cảnh (ví dụ: `MÀU SẮC CỦA VÀNG`); dòng dưới màu **Vàng nghiêng nhẹ** trượt quét từng ý chính khớp chính xác lời thoại (giữ tối thiểu `1.2 – 1.5s/dòng`, tuyệt đối không chạy auto-caption ở đáy màn hình).
+7. **Template 7 — Numbered Section Header + Center KPI/Bullet Callout (Format D):** Dùng nền video B-roll toàn màn hình không hộp che khuất, chia `2` tầng chữ trực diện ngay trên video:
+   - **Tầng đầu mục (Top-Center, dưới `Top 15%`):** Số thứ tự kích thước lớn màu **Vàng Gold** (`01`, `02`, `03`) viền đen dày, ngay bên dưới là tiêu đề mục **Trắng IN HOA** Condensed Bold viền đen (`NƠI LƯU GIỮ GIÁ TRỊ`, `TÁC ĐỘNG TỚI GIÁ VÀNG`).
+   - **Tầng chốt ý (Center Frame):** Đặt con số/từ khóa chốt kích thước lớn màu **Vàng Gold** viền đen kèm mũi tên xu hướng tối giản (`158,8 TỶ USD`, `LỰC CẦU ↑`), hoặc `1` dòng gạch đầu dòng ngắn màu **Trắng IN HOA** (`• CHỨNG KHOÁN THIẾU ỔN ĐỊNH`). Có thể đi kèm **Phụ đề 1 dòng ngắn (`4–6` từ)** màu Trắng tại vùng `70–75%` chiều cao khung hình.
 
 ### 6.4. Vùng an toàn khung hình `9:16` (Safe Zones)
 - **Vùng trên (`Top 15%`):** Không đặt tiêu đề sát mép trên để tránh bị thanh trạng thái điện thoại che khuất.
@@ -221,6 +239,7 @@ Hệ thống màu sắc phải nhất quán trên mọi video để người xem
   - *Format A (Quick Tips):* Upbeat / Funky-Pop / Corporate Energetic tiết tấu nhanh, tích cực.
   - *Format B (Deep-Dive Warning):* Electronic / Deep-Tech Pulse có bass nhịp đều, mang tính phân tích và cảnh báo.
   - *Format C (Cultural / Aesthetic Storytelling):* Cổ phong Á Đông / Cinematic Luxury (sáo trúc, đàn tranh Guzheng, Piano ấm áp), tạo cảm giác thư thái, cao quý.
+  - *Format D (Macro Market):* Cinematic Pulse / Modern Documentary tiết tấu chắc, giàu kịch tính thời sự (lưu ý: chọn sắc thái nghiêm túc, tôn độ rõ cho số liệu kinh tế).
 - **Kỹ thuật Beat Drop:** Tại điểm lật vấn đề trong kịch bản (như từ *"Nhưng..."*, *"Tuy nhiên..."*), thả nhẹ nhịp trống (Beat Drop) khớp đúng từ khóa chuyển ý để kéo lại sự tập trung của khán giả.
 - **Kỹ thuật Hard Music Stop (Bắt buộc):** Khi cắt sang clip Outro cuối video, **ngắt 100% nhạc nền ngay lập tức** (không fade-out kéo dài) để làm nổi bật hoàn toàn câu định danh thương hiệu.
 
@@ -260,25 +279,25 @@ Mọi video xuất bản trên kênh đều sử dụng chung **1 clip Outro chu
 3. **Sót Watermark AI, Logo nền tảng hoặc Motif thương hiệu nhạy cảm:** Tuyệt đối không để dính watermark AI/ID người sáng tạo khác; đồng thời hạn chế dùng cảnh cận dày đặc motif thương hiệu xa xỉ dễ dính bản quyền (LV, cỏ 4 lá...) làm Hook mở đầu.
 4. **Chữ nhảy sai nhịp thoại hoặc quá nhanh:** Không để chữ tiêu đề Top 1/3 lệch nghĩa với câu thoại đang đọc (ví dụ: miệng đọc *"ngũ tạng"* nhưng chữ hiện *"sức khỏe"* rồi mới nhảy chữ) hoặc đổi dòng liên tục dưới `1.0s/dòng`.
 5. **Crop/Phóng to gây vỡ nét hoặc thiếu thẩm mỹ:** B-roll sau khi scale/crop bỏ chữ phải vẫn giữ được độ sắc nét, ánh sáng đẹp; loại bỏ ngay các clip mờ, rung lắc hoặc tối bẩn.
-6. **Lạm dụng Auto-caption hoặc hiệu ứng hoa mỹ:** Không chạy phụ đề tràn màn hình suốt video; không dùng hiệu ứng chuyển cảnh rườm rà làm giảm tính chuyên gia.
+6. **Lạm dụng Auto-caption đa dòng hoặc hiệu ứng hoa mỹ:** Không chạy phụ đề auto-caption `2–3` dòng tràn màn hình hoặc che mất vùng `Bottom 22%` (chỉ Format D được dùng **phụ đề 1 dòng ngắn `4–6` từ**, chữ Trắng không nền đặt ở `70–75%` khung hình); không dùng hiệu ứng chuyển cảnh rườm rà làm giảm tính chuyên gia.
 
 ### 9.2. Checklist QC 16 điểm trước khi Render & Phát hành
 
 #### A. Hook & Kịch bản
-- [ ] **0–3s đầu:** Đã áp dụng đúng Hook 1 (Format A), Hook 2 (Format B) hoặc Hook 3 (Format C Split-Screen Bookend) và cắt sạch lời chào xã giao/khoảng lặng thừa chưa?
-- [ ] **Chính xác ngôn ngữ & thuật ngữ:** Đã kiểm tra chính tả `100%` chữ tiếng Việt (chống lỗi *chấn/trấn*, *tính/tĩnh*) và thuật ngữ tiếng Anh chuyên ngành trên mọi khung hình chưa?
-- [ ] **Cấu trúc nội dung & đồng bộ chữ:** Mỗi luận điểm đã đi đủ *Nêu tên/Ký hiệu → Giải thích bản chất → Bằng chứng thị giác* (Format A/B) hoặc dẫn cổ thư/mạch kể chuyện (Format C), đồng bộ `100%` chữ hiện với lời đọc (tối thiểu `1.2–1.5s/dòng`) chưa?
+- [ ] **0–3s đầu:** Đã áp dụng đúng Hook 1 (Format A), Hook 2 (Format B), Hook 3 (Format C Split-Screen Bookend) hoặc câu hỏi/số liệu vĩ mô trực diện (Format D) và cắt sạch lời chào xã giao/khoảng lặng thừa chưa?
+- [ ] **Chính xác ngôn ngữ & thuật ngữ:** Đã kiểm tra chính tả `100%` chữ tiếng Việt (chống lỗi *chấn/trấn*, *tính/tĩnh*) và thuật ngữ tiếng Anh chuyên ngành/số liệu vĩ mô trên mọi khung hình chưa?
+- [ ] **Cấu trúc nội dung & đồng bộ chữ:** Mỗi luận điểm đã đi đủ *Nêu tên/Ký hiệu → Giải thích bản chất → Bằng chứng thị giác* (Format A/B), mạch cổ thư/kể chuyện (Format C), hoặc cấu trúc **đánh số mục `01/02/03` + KPI trọng tâm** (Format D), đồng bộ `100%` chữ hiện với lời đọc chưa?
 
 #### B. Hình ảnh, Nhịp cắt & B-roll sạch chữ
 - [ ] **Nhịp độ cắt:** Không để cảnh Talking Head đứng yên quá `4–5 giây` mà chưa chuyển góc, bật Split-Screen hoặc chèn B-roll.
 - [ ] **Đồng phục & Ngôn ngữ cơ thể:** Host đã mặc đúng trang phục/tạp dề, micro kẹp ngay ngắn và tay cử chỉ rõ trong khung hình chưa?
-- [ ] **Nguồn & Độ sạch B-roll:** Toàn bộ B-roll/ảnh (tự gửi hoặc lấy từ Douyin, Xiaohongshu, Instagram, TikTok, Pinterest, bảo tàng) đã **đẹp, sắc nét**, sạch `100%` **chữ/phụ đề của nguồn khác và chữ in trên hộp/khay** chưa?
+- [ ] **Nguồn & Độ sạch B-roll:** Toàn bộ B-roll/ảnh (bao gồm cả **nhóm B-roll tài chính–vĩ mô/vàng đầu tư** đối với Format D) đã ghép **đúng nghĩa 1:1**, **đẹp, sắc nét**, sạch `100%` **chữ/phụ đề của nguồn khác và chữ in trên hộp/khay** chưa?
 - [ ] **Sạch Watermark & An toàn bản quyền:** Đã rà soát sạch hoàn toàn watermark AI, logo nền tảng/ID kênh khác và motif thương hiệu nhạy cảm ở cảnh Hook chưa?
 
 #### C. Chữ, Màu sắc & Safe Zone
-- [ ] **Mã màu chuẩn:** Màu **Vàng** dùng cho tiêu đề/hàng chuẩn/lựa chọn nên dùng; màu **Đỏ** dùng cho cảnh báo/hàng giả/cần tránh chưa?
-- [ ] **Typography:** Chữ đã dùng font Condensed Bold `100%` IN HOA, có viền đen hoặc hộp nền tối tương phản cao và **không chạy auto-caption toàn video** chưa?
-- [ ] **Safe Zone `9:16`:** Toàn bộ bảng Cheat Sheet, thẻ so sánh, nhãn chữ và Cutout Sticker đã né sạch cụm nút bên phải và phần caption đáy chưa?
+- [ ] **Mã màu chuẩn:** Màu **Vàng** dùng cho tiêu đề/số mục `01–03`/KPI trọng tâm/lựa chọn nên dùng; màu **Đỏ** dùng cho cảnh báo/hàng giả/cần tránh chưa?
+- [ ] **Typography:** Chữ đã dùng font Condensed Bold `100%` IN HOA, có viền đen hoặc hộp nền tối tương phản cao; **không chạy auto-caption 2–3 dòng** (nếu là Format D có dùng phụ đề thì phải đúng chuẩn **1 dòng `4–6` từ màu Trắng không hộp nền** trên `Bottom 22%`) chưa?
+- [ ] **Safe Zone `9:16`:** Toàn bộ bảng Cheat Sheet, thẻ so sánh, đầu mục `01–03`, phụ đề 1 dòng Format D và Cutout Sticker đã né sạch cụm nút bên phải (`Right 15%`) và phần caption đáy (`Bottom 22%`) chưa?
 
 #### D. Âm thanh, BGM & SFX
 - [ ] **Audio Ducking:** BGM đã hạ xuống `-18 dB` đến `-24 dB` để giọng Host nổi bật rõ ràng chưa?
