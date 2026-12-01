@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "title": "The 1974 Tiffany Teardrop Earrings — Elsa Peretti Heritage",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 48.6,
+    "safeZoneMode": "classic_12pct",
+    "sfxBasePath": "heritage-sfx",
+    "bgmVolumeDb": -22,
+    "channelWatermark": "HUYK · VIỄN CHÍ BẢO"
+  },
+  "audio": {
+    "bgmPath": "heritage-sfx/chamber_strings_bed.wav",
+    "stopBgmOnDisclaimer": true,
+    "bgmFadeOutSec": 0.35
+  },
+  "scenes": [
+    {
+      "id": "scene-01-split-1974",
+      "type": "split_horizon_hook",
+      "startSec": 0.0,
+      "endSec": 7.75,
+      "kicker": "DID YOU KNOW?",
+      "heroTitle": "TEARDROP",
+      "heroItalicSub": "earrings",
+      "straddleYear": "1974",
+      "straddleRevealSec": 5.8,
+      "splitRatioY": 0.445,
+      "topMedia": {
+        "captionHint": "Close-up editorial model wearing golden teardrop earrings",
+        "objectPosition": "50% 45%"
+      },
+      "bottomMedia": {
+        "captionHint": "Lip-synced narrator speaking at jeweler's workbench",
+        "objectPosition": "50% 24%"
+      }
+    },
+    {
+      "id": "scene-02-elsa-peretti-press",
+      "type": "archival_press_card",
+      "startSec": 7.75,
+      "endSec": 12.0,
+      "kicker": "THAT YEAR",
+      "cardMasthead": "TIFFANY & CO.",
+      "cardSubhead": "NEW YORK · 1974",
+      "cardHeadline": "ELSA PERETTI JOINS TIFFANY & CO.",
+      "cardColumns": [
+        "Florence-born sculptural designer Elsa Peretti brings radical sensual minimalism to Fifth Avenue.",
+        "Pure organic fluid contours in gold and sterling silver displace rigid 1970s formalism."
+      ],
+      "cardTiltDeg": 2.2,
+      "subjectName": "ELSA PERETTI",
+      "subjectItalicAction": "joins Tiffany & Co.",
+      "subjectRevealSec": 9.2
+    },
+    {
+      "id": "scene-03-svg-teardrop-outline",
+      "type": "svg_motif_outline_reveal",
+      "startSec": 12.0,
+      "endSec": 20.2,
+      "motifPreset": "teardrop",
+      "blendMode": "screen",
+      "traits": [
+        { "text": "NATURE", "highlight": false, "revealSec": 12.6 },
+        { "text": "MINIMAL", "highlight": true, "revealSec": 13.9 },
+        { "text": "REFINED", "highlight": false, "revealSec": 15.2 }
+      ],
+      "drawStartSec": 13.0,
+      "drawEndSec": 17.2,
+      "phaseSplitSec": 17.4,
+      "finalTitle": "THE TEARDROP",
+      "finalItalicSub": "motif"
+    },
+    {
+      "id": "scene-04-water-to-gold-morph",
+      "type": "element_to_gold_morph",
+      "startSec": 20.2,
+      "endSec": 25.6,
+      "backdropTone": "midnight_hydro",
+      "elementKind": "water_drop",
+      "blendMode": "screen",
+      "headline": "ONE SINGLE DROP",
+      "italicBefore": "of water",
+      "italicAfter": "became gold",
+      "morphStartSec": 24.25,
+      "morphDurationSec": 0.9
+    },
+    {
+      "id": "scene-05-four-traits",
+      "type": "quadrant_trait_showcase",
+      "startSec": 25.6,
+      "endSec": 28.6,
+      "blendMode": "screen",
+      "quadrants": [
+        { "position": "top_left", "text": "SIMPLE", "tone": "white", "revealSec": 25.7 },
+        { "position": "top_right", "text": "ELEGANT", "tone": "cream", "revealSec": 26.3 },
+        { "position": "bottom_left", "text": "FLUID", "tone": "white", "revealSec": 26.9 },
+        { "position": "bottom_right", "text": "GRACEFUL", "tone": "cream", "revealSec": 27.5 }
+      ]
+    },
+    {
+      "id": "scene-06-fifty-years-odometer",
+      "type": "framed_era_counter",
+      "startSec": 28.6,
+      "endSec": 32.8,
+      "entryFlash": true,
+      "originYear": 1974,
+      "targetYear": 2024,
+      "rollStartSec": 28.8,
+      "rollDurationSec": 2.0,
+      "kickerLabel": "50 YEARS LATER",
+      "italicComeback": "a striking comeback",
+      "frameMedia": {
+        "captionHint": "Contemporary portrait wearing vintage teardrop pair",
+        "objectPosition": "50% 35%"
+      }
+    },
+    {
+      "id": "scene-07-encore-lockup",
+      "type": "encore_hero_lockup",
+      "startSec": 32.8,
+      "endSec": 36.8,
+      "entryFlash": true,
+      "headlineTop": "MORE SOUGHT-AFTER",
+      "headlineBottom": "THAN EVER",
+      "blendMode": "screen",
+      "signatureText": "HUYK · VIỄN CHÍ BẢO"
+    },
+    {
+      "id": "scene-08-copyright-notice",
+      "type": "copyright_disclaimer_slate",
+      "startSec": 36.8,
+      "endSec": 48.6,
+      "muteBgm": true,
+      "badgeLabel": "COPYRIGHT NOTICE",
+      "hostMedia": {
+        "captionHint": "Calm spoken disclaimer in jewelry workshop",
+        "objectPosition": "50% 34%"
+      }
+    }
+  ],
+  "subtitles": [
+    {
+      "startSec": 0.1,
+      "endSec": 3.2,
+      "lines": ["Did you know that the teardrop", "earrings, which have become"]
+    },
+    {
+      "startSec": 3.2,
+      "endSec": 5.7,
+      "lines": ["incredibly popular over the past year,"]
+    },
+    {
+      "startSec": 5.7,
+      "endSec": 7.75,
+      "lines": ["were actually designed as far", "back as 1974?"]
+    },
+    {
+      "startSec": 7.75,
+      "endSec": 12.0,
+      "lines": ["That year, Italian designer Elsa", "Peretti joined Tiffany & Co.,"]
+    },
+    {
+      "startSec": 12.0,
+      "endSec": 16.5,
+      "lines": ["introducing pieces inspired by nature", "that featured minimalist, refined lines —"]
+    },
+    {
+      "startSec": 16.5,
+      "endSec": 20.2,
+      "lines": ["the most iconic of which was", "the 'teardrop' motif."]
+    },
+    {
+      "startSec": 20.2,
+      "endSec": 24.3,
+      "lines": ["Her vision was to use the form of a", "single drop of water to create a design"]
+    },
+    {
+      "startSec": 24.3,
+      "endSec": 25.6,
+      "lines": ["that was simultaneously"]
+    },
+    {
+      "startSec": 25.6,
+      "endSec": 28.6,
+      "lines": ["simple, elegant,", "fluid, and graceful."]
+    },
+    {
+      "startSec": 28.6,
+      "endSec": 32.8,
+      "lines": ["A creation born 50 years ago has", "now made a striking comeback,"]
+    },
+    {
+      "startSec": 32.8,
+      "endSec": 36.8,
+      "lines": ["proving to be more sought-after", "than ever."]
+    },
+    {
+      "startSec": 37.2,
+      "endSec": 41.5,
+      "lines": ["These are designs from world-renowned", "brands that are protected by copyright."]
+    },
+    {
+      "startSec": 41.5,
+      "endSec": 44.2,
+      "lines": ["HuyK does not produce or", "sell these items;"]
+    },
+    {
+      "startSec": 44.2,
+      "endSec": 48.4,
+      "lines": ["we recommend purchasing from authorized", "brand stores to avoid counterfeit products."]
+    }
+  ]
+}

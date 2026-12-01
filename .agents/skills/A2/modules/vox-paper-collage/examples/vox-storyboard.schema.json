@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huyk-vien-chi-bao.local/schemas/vox-storyboard.schema.json",
+  "title": "VoxPaperCollageStoryboard",
+  "description": "Timed storyboard schema for vertical 9:16 Vox-style investigative newspaper collage explainers.",
+  "type": "object",
+  "required": ["meta", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "width", "height", "fps", "durationSec", "masthead"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 360, "default": 1080 },
+        "height": { "type": "integer", "minimum": 640, "default": 1920 },
+        "fps": { "type": "integer", "minimum": 24, "maximum": 60, "default": 30 },
+        "durationSec": { "type": "number", "exclusiveMinimum": 0 },
+        "masthead": {
+          "type": "object",
+          "required": ["left", "center", "right"],
+          "additionalProperties": false,
+          "properties": {
+            "left": { "type": "string" },
+            "center": { "type": "string" },
+            "right": { "type": "string" }
+          }
+        },
+        "voiceoverPath": { "type": "string" },
+        "bgmPath": { "type": "string" },
+        "sfxBasePath": { "type": "string" },
+        "bgmVolumeDb": { "type": "number" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "template", "startSec", "endSec", "transitionIn"],
+        "properties": {
+          "id": { "type": "string" },
+          "template": {
+            "type": "string",
+            "enum": [
+              "hero_cutout_circle",
+              "big_stat_kinetic",
+              "money_stamp_stat",
+              "vintage_map_cutout",
+              "editorial_bar_chart",
+              "scrapbook_collage_split",
+              "dual_circle_compare",
+              "torn_newspaper_clipping",
+              "full_red_punch",
+              "editorial_quote_card",
+              "closing_thesis"
+            ]
+          },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "transitionIn": { "type": "string", "enum": ["slide_wipe", "hard_cut", "fade"] },
+          "transitionDurationSec": { "type": "number", "minimum": 0, "maximum": 2 },
+          "subtitleText": { "type": "string" },
+          "subtitleDelaySec": { "type": "number", "minimum": 0 },
+          "fallbackIcon": {
+            "type": "string",
+            "enum": [
+              "portrait",
+              "cash_stack",
+              "truck",
+              "landfill",
+              "trash_bag",
+              "monument_de",
+              "monument_us"
+            ]
+          },
+          "cutoutSrc": { "type": "string" }
+        }
+      }
+    },
+    "sfxCues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timeSec", "sfxId"],
+        "additionalProperties": false,
+        "properties": {
+          "timeSec": { "type": "number", "minimum": 0 },
+          "sfxId": {
+            "type": "string",
+            "enum": [
+              "paper_slide",
+              "stamp_thud",
+              "shutter_click",
+              "marker_swipe",
+              "coin_clink"
+            ]
+          },
+          "volumeDb": { "type": "number" }
+        }
+      }
+    }
+  }
+}

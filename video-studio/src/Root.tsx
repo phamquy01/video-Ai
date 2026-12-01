@@ -7,10 +7,50 @@ import { HuyKMainVideo, SignatureOutroComposition } from './HuyKVideo';
 import { HuyKVideoV2 } from './HuyKVideoV2';
 import { HuyKVideoV3 } from './HuyKVideoV3';
 import { HuyKVideoV4 } from './HuyKVideoV4';
+import { HuyKDiamondVideo } from './diamond-truth/HuyKDiamondVideo';
+import { TOTAL_FRAMES } from './diamond-truth/diamondData';
+import { HuyKJadeVideo } from './jade-stars/HuyKJadeVideo';
+import { JADE_TOTAL_FRAMES } from './jade-stars/jadeData';
+import { HuyKJadeMultiSkillVideo } from './jade-a2/HuyKJadeMultiSkillVideo';
+import { JADE_A2_FPS, JADE_A2_TOTAL_FRAMES } from './jade-a2/jadeA2Data';
+import { HuyKCartierA2Video } from './cartier-a2/HuyKCartierA2Video';
+import { CARTIER_A2_FPS, CARTIER_A2_TOTAL_FRAMES } from './cartier-a2/cartierA2Data';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="HuyKCartierA2"
+        component={HuyKCartierA2Video}
+        durationInFrames={CARTIER_A2_TOTAL_FRAMES}
+        fps={CARTIER_A2_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="HuyKJadeMultiSkill"
+        component={HuyKJadeMultiSkillVideo}
+        durationInFrames={JADE_A2_TOTAL_FRAMES}
+        fps={JADE_A2_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="HuyKJadeStars"
+        component={HuyKJadeVideo}
+        durationInFrames={JADE_TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="HuyKDiamondTruth"
+        component={HuyKDiamondVideo}
+        durationInFrames={TOTAL_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
       <Composition
         id="HuyKVideoV4"
         component={HuyKVideoV4}

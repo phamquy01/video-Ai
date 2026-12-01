@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "title": "Lý Tưởng Sống Tự Nhiên — Nghệ Sĩ Podcast",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 50.2,
+    "sfxBasePath": "podcast-sfx",
+    "bgmPath": "podcast-sfx/felt_piano_bed.wav",
+    "bgmVolumeDb": -20,
+    "fontFamily": "\"Montserrat\", \"Be Vietnam Pro\", sans-serif"
+  },
+  "shots": [
+    {
+      "id": "shot-01-mcu-ideal",
+      "role": "cam_a",
+      "mediaType": "solid",
+      "solidFallbackColor": "#1C1814",
+      "startSec": 0.0,
+      "endSec": 4.77,
+      "transitionIn": "hard_cut",
+      "transitionDurationSec": 0,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.025
+    },
+    {
+      "id": "shot-02-wide-childhood",
+      "role": "cam_b",
+      "mediaType": "solid",
+      "solidFallbackColor": "#27221B",
+      "startSec": 4.77,
+      "endSec": 7.5,
+      "transitionIn": "hard_cut",
+      "transitionDurationSec": 0,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.02
+    },
+    {
+      "id": "shot-03-broll-painting",
+      "role": "broll",
+      "mediaType": "solid",
+      "solidFallbackColor": "#243957",
+      "startSec": 7.5,
+      "endSec": 11.7,
+      "transitionIn": "hard_cut",
+      "transitionDurationSec": 0,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.04
+    },
+    {
+      "id": "shot-04-broll-calligraphy-light",
+      "role": "broll",
+      "mediaType": "solid",
+      "solidFallbackColor": "#EAE4D7",
+      "startSec": 11.7,
+      "endSec": 16.6,
+      "transitionIn": "hard_cut",
+      "transitionDurationSec": 0,
+      "bgLuminance": "light",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.035
+    },
+    {
+      "id": "shot-05-mcu-corner",
+      "role": "cam_a",
+      "mediaType": "solid",
+      "solidFallbackColor": "#1C1814",
+      "startSec": 16.6,
+      "endSec": 22.8,
+      "transitionIn": "hard_cut",
+      "transitionDurationSec": 0,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.025
+    },
+    {
+      "id": "shot-06-broll-park-dissolve",
+      "role": "broll",
+      "mediaType": "solid",
+      "solidFallbackColor": "#2E3B25",
+      "startSec": 22.8,
+      "endSec": 27.4,
+      "transitionIn": "cross_dissolve",
+      "transitionDurationSec": 1.05,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.045
+    },
+    {
+      "id": "shot-07-wide-chuckle-dissolve",
+      "role": "cam_b",
+      "mediaType": "solid",
+      "solidFallbackColor": "#27221B",
+      "startSec": 27.4,
+      "endSec": 31.6,
+      "transitionIn": "cross_dissolve",
+      "transitionDurationSec": 0.95,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.025
+    },
+    {
+      "id": "shot-08-broll-sunset-silhouettes",
+      "role": "broll",
+      "mediaType": "solid",
+      "solidFallbackColor": "#2B2825",
+      "startSec": 31.6,
+      "endSec": 40.1,
+      "transitionIn": "hard_cut",
+      "transitionDurationSec": 0,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.04
+    },
+    {
+      "id": "shot-09-mcu-nobody",
+      "role": "cam_a",
+      "mediaType": "solid",
+      "solidFallbackColor": "#1C1814",
+      "startSec": 40.1,
+      "endSec": 45.5,
+      "transitionIn": "hard_cut",
+      "transitionDurationSec": 0,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.025
+    },
+    {
+      "id": "shot-10-wide-natural-end",
+      "role": "cam_b",
+      "mediaType": "solid",
+      "solidFallbackColor": "#27221B",
+      "startSec": 45.5,
+      "endSec": 50.2,
+      "transitionIn": "hard_cut",
+      "transitionDurationSec": 0,
+      "bgLuminance": "dark",
+      "kenBurnsScaleFrom": 1.0,
+      "kenBurnsScaleTo": 1.02
+    }
+  ],
+  "textStacks": [
+    {
+      "id": "stack-01-ideal",
+      "startSec": 0.6,
+      "endSec": 4.7,
+      "zone": "lower_chest",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.28,
+      "rows": [
+        {
+          "segments": [
+            { "text": "lý tưởng", "tier": "hero", "appearSec": 0.65 }
+          ]
+        },
+        {
+          "marginTopPx": -6,
+          "segments": [
+            { "text": "chỉ là", "tier": "micro", "appearSec": 1.45 },
+            { "text": "làm việc", "tier": "micro", "appearSec": 2.15, "gapLeftPx": 10 }
+          ]
+        },
+        {
+          "marginTopPx": -8,
+          "segments": [
+            { "text": "mình thích", "tier": "hero", "appearSec": 2.9 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-02-childhood",
+      "startSec": 4.85,
+      "endSec": 7.45,
+      "zone": "lower_chest",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.25,
+      "rows": [
+        {
+          "segments": [
+            { "text": "từ lúc", "tier": "micro", "appearSec": 4.95 }
+          ]
+        },
+        {
+          "marginTopPx": -6,
+          "segments": [
+            { "text": "bé", "tier": "hero", "appearSec": 5.55 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-03-paint-write",
+      "startSec": 7.7,
+      "endSec": 11.6,
+      "zone": "upper_sky",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.26,
+      "rows": [
+        {
+          "segments": [
+            { "text": "vẽ", "tier": "hero", "appearSec": 7.85 }
+          ]
+        },
+        {
+          "marginTopPx": -10,
+          "segments": [
+            { "text": "viết", "tier": "hero", "appearSec": 9.15 },
+            { "text": "đọc", "tier": "micro", "appearSec": 9.85, "gapLeftPx": 8 }
+          ]
+        },
+        {
+          "marginTopPx": -10,
+          "segments": [
+            { "text": "viết chữ", "tier": "hero", "appearSec": 10.65 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-04-young-to-old",
+      "startSec": 12.1,
+      "endSec": 16.3,
+      "zone": "upper_sky",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.28,
+      "rows": [
+        {
+          "segments": [
+            { "text": "từ trẻ", "tier": "hero", "appearSec": 12.3 }
+          ]
+        },
+        {
+          "marginTopPx": -10,
+          "segments": [
+            { "text": "đến", "tier": "micro", "appearSec": 13.05 },
+            { "text": "già", "tier": "hero", "appearSec": 13.35, "gapLeftPx": 10 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-05-make-a-living",
+      "startSec": 17.2,
+      "endSec": 20.6,
+      "zone": "lower_chest",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.25,
+      "rows": [
+        {
+          "segments": [
+            { "text": "dù phải", "tier": "micro", "appearSec": 17.35 }
+          ]
+        },
+        {
+          "marginTopPx": -6,
+          "segments": [
+            { "text": "kiếm sống", "tier": "hero", "appearSec": 18.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-06-private-corner",
+      "startSec": 20.8,
+      "endSec": 24.4,
+      "zone": "lower_chest",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.28,
+      "rows": [
+        {
+          "segments": [
+            { "text": "một cái", "tier": "micro", "appearSec": 20.9 }
+          ]
+        },
+        {
+          "marginTopPx": -6,
+          "segments": [
+            { "text": "góc riêng", "tier": "hero", "appearSec": 21.45 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-07-just-that",
+      "startSec": 24.7,
+      "endSec": 28.4,
+      "zone": "lower_chest",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.3,
+      "rows": [
+        {
+          "segments": [
+            { "text": "lý tưởng", "tier": "hero", "appearSec": 24.9 }
+          ]
+        },
+        {
+          "marginTopPx": -8,
+          "segments": [
+            { "text": "chỉ có", "tier": "micro", "appearSec": 25.8 },
+            { "text": "thế thôi", "tier": "hero", "appearSec": 26.25, "gapLeftPx": 10 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-08-harmony-family",
+      "startSec": 32.3,
+      "endSec": 35.8,
+      "zone": "upper_sky",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.28,
+      "rows": [
+        {
+          "segments": [
+            { "text": "hài hoà", "tier": "hero", "appearSec": 32.5 }
+          ]
+        },
+        {
+          "marginTopPx": -6,
+          "segments": [
+            { "text": "người thân", "tier": "micro", "appearSec": 33.9 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-09-so-simple",
+      "startSec": 36.1,
+      "endSec": 39.6,
+      "zone": "upper_sky",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.28,
+      "rows": [
+        {
+          "segments": [
+            { "text": "đơn giản", "tier": "hero", "appearSec": 36.3 }
+          ]
+        },
+        {
+          "marginTopPx": -6,
+          "segments": [
+            { "text": "lắm", "tier": "micro", "appearSec": 37.3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-10-not-a-figure",
+      "startSec": 40.4,
+      "endSec": 45.2,
+      "zone": "lower_chest",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.28,
+      "rows": [
+        {
+          "segments": [
+            { "text": "không muốn", "tier": "micro", "appearSec": 40.55 },
+            { "text": "trở thành", "tier": "micro", "appearSec": 41.35, "gapLeftPx": 8 }
+          ]
+        },
+        {
+          "marginTopPx": -6,
+          "segments": [
+            { "text": "nhân vật", "tier": "hero", "appearSec": 42.1 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-11-just-natural",
+      "startSec": 46.2,
+      "endSec": 50.0,
+      "zone": "lower_chest",
+      "polarity": "auto",
+      "align": "center",
+      "fadeOutSec": 0.35,
+      "rows": [
+        {
+          "segments": [
+            { "text": "cứ", "tier": "micro", "appearSec": 46.5 }
+          ]
+        },
+        {
+          "marginTopPx": -6,
+          "segments": [
+            { "text": "tự nhiên", "tier": "hero", "appearSec": 47.4 }
+          ]
+        }
+      ]
+    }
+  ],
+  "audioCues": [
+    { "timeSec": 7.5, "sfxId": "page_breath", "volumeDb": -21 },
+    { "timeSec": 11.7, "sfxId": "page_breath", "volumeDb": -20 },
+    { "timeSec": 22.8, "sfxId": "warm_swell", "volumeDb": -19 },
+    { "timeSec": 27.4, "sfxId": "air_shimmer", "volumeDb": -20 },
+    { "timeSec": 32.5, "sfxId": "soft_chime", "volumeDb": -20 },
+    { "timeSec": 47.4, "sfxId": "soft_chime", "volumeDb": -21 }
+  ]
+}

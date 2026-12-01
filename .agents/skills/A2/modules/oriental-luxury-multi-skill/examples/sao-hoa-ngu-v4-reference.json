@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "title": "Tập 03 v4 — Tại Sao Sao Hoa Ngữ Chuộng Ngọc Phỉ Thúy?",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "totalFrames": 3221,
+    "durationSec": 107.367,
+    "totalVisualCuts": 46,
+    "voiceAlreadyHasBgm": true,
+    "masterAudioPath": "jade-a2/jade_a2_master_mix.wav"
+  },
+  "rules": {
+    "allowBottomSubtitles": false,
+    "requireMovingBackdrops": true,
+    "fullHostHeadroom": true,
+    "wrapMidSequenceVideosInLayoutNone": true
+  },
+  "sequences": [
+    {
+      "id": "act1-star-jade-montage",
+      "engine": "StarMontageOpener",
+      "from": 0,
+      "durationInFrames": 320,
+      "startSec": 0.0,
+      "endSec": 10.667,
+      "visualCuts": 10,
+      "bottomSubtitlesCount": 0,
+      "notes": "Zero diamonds; rapid 0.35s-2.05s jadeite & 3-star cuts synced to 1.75/2.95/3.90/4.60/6.60/8.65s + HuyK #1 triptych split"
+    },
+    {
+      "id": "act1-obsidian-pivot",
+      "engine": "ObsidianDebateComposition",
+      "from": 320,
+      "durationInFrames": 148,
+      "startSec": 10.667,
+      "endSec": 15.6,
+      "visualCuts": 3,
+      "bottomSubtitlesCount": 0,
+      "notes": "HuyK #2 split-speaker + moving jade suite video card over live water & candlelight backdrops"
+    },
+    {
+      "id": "act2-podcast-virtue",
+      "engine": "PodcastStackedComposition",
+      "from": 468,
+      "durationInFrames": 624,
+      "startSec": 15.6,
+      "endSec": 36.4,
+      "visualCuts": 8,
+      "bottomSubtitlesCount": 0,
+      "notes": "Live pagoda, bamboo, scholar Bi, ripples, mist, fullscreen HuyK #3 (top_shelf), tea pour, jade wrist bangle"
+    },
+    {
+      "id": "act3-obsidian-fengshui",
+      "engine": "ObsidianDebateComposition",
+      "from": 1092,
+      "durationInFrames": 729,
+      "startSec": 36.4,
+      "endSec": 60.7,
+      "visualCuts": 9,
+      "bottomSubtitlesCount": 0,
+      "notes": "HuyK #4 + Bình an/Hòa hợp/May mắn + Chạm khắc + 3 exact-syllable flow nodes + HuyK #5 compact quote split + Giá trị tinh thần + Phạm Băng Băng tuyên ngôn"
+    },
+    {
+      "id": "act4-heritage-glassy",
+      "engine": "LuxuryHeritageComposition",
+      "from": 1821,
+      "durationInFrames": 787,
+      "startSec": 60.7,
+      "endSec": 86.933,
+      "visualCuts": 9,
+      "bottomSubtitlesCount": 0,
+      "notes": "Thủy Tinh Chủng encore -> Trong suốt/Đều màu/Phản quang + SVG contour -> HuyK #6 Bản ngã -> Moving archival video card -> HuyK #7 Thẩm mỹ -> 4-quadrant DNA"
+    },
+    {
+      "id": "act5-obsidian-contrast",
+      "engine": "ObsidianDebateComposition",
+      "from": 2608,
+      "durationInFrames": 389,
+      "startSec": 86.933,
+      "endSec": 99.9,
+      "visualCuts": 4,
+      "bottomSubtitlesCount": 0,
+      "notes": "HuyK #8 -> Sức hút riêng moving card -> Vertical scale bars (Độ lấp lánh 93.8s vs Chất ngọc 96.6s)"
+    },
+    {
+      "id": "act5-finale-huyk9",
+      "engine": "LuxuryHeritageComposition",
+      "from": 2997,
+      "durationInFrames": 224,
+      "startSec": 99.9,
+      "endSec": 107.367,
+      "visualCuts": 3,
+      "bottomSubtitlesCount": 0,
+      "notes": "Continuous lip-synced HuyK #9 switching top panels on exact breath pauses: 99.90s Câu chuyện -> 102.27s Fan cứng? -> 104.90s Bình luận"
+    }
+  ],
+  "hostAppearances": [
+    { "id": "huyk-1", "clip": "huyk_ok_01.mp4", "fromFrame": 138, "toFrame": 198, "clipDurationSec": 2.02, "driftMs": 14 },
+    { "id": "huyk-2", "clip": "huyk_ok_02.mp4", "fromFrame": 320, "toFrame": 367, "clipDurationSec": 1.59, "driftMs": 7 },
+    { "id": "huyk-3", "clip": "huyk_ok_03.mp4", "fromFrame": 804, "toFrame": 916, "clipDurationSec": 3.77, "driftMs": 14 },
+    { "id": "huyk-4", "clip": "huyk_ok_04.mp4", "fromFrame": 1092, "toFrame": 1162, "clipDurationSec": 2.37, "driftMs": 0 },
+    { "id": "huyk-5", "clip": "huyk_ok_05.mp4", "fromFrame": 1507, "toFrame": 1659, "clipDurationSec": 5.12, "driftMs": 3 },
+    { "id": "huyk-6", "clip": "huyk_ok_06.mp4", "fromFrame": 2124, "toFrame": 2269, "clipDurationSec": 4.86, "driftMs": 3 },
+    { "id": "huyk-7", "clip": "huyk_ok_07.mp4", "fromFrame": 2380, "toFrame": 2451, "clipDurationSec": 2.4, "driftMs": 4 },
+    { "id": "huyk-8", "clip": "huyk_ok_08.mp4", "fromFrame": 2608, "toFrame": 2720, "clipDurationSec": 3.79, "driftMs": 1 },
+    { "id": "huyk-9", "clip": "huyk_ok_09.mp4", "fromFrame": 2997, "toFrame": 3221, "clipDurationSec": 7.49, "driftMs": 0 }
+  ]
+}

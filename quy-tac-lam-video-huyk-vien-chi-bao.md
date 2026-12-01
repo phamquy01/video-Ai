@@ -307,4 +307,59 @@ Mọi video xuất bản trên kênh đều sử dụng chung **1 clip Outro chu
 #### E. Outro & Thông số xuất file
 - [ ] **Signature Outro `2.8s`:** Đã ghép đúng clip Outro chuẩn (`MÌNH LÀ HUYK ĐẾN TỪ VIỄN CHÍ BẢO`, cầm điện thoại + 👍) ở cuối video chưa?
 - [ ] **Hard Music Stop + Boing:** Nhạc nền có ngắt đứt hoàn toàn ngay tại frame đầu Outro kèm SFX Boing không?
-- [ ] **Thông số kỹ thuật:** Đã xuất đúng `1080 × 1920` (`9:16`), `30 fps` và audio `44,100 Hz` chưa?
+- [ ] **Thông số kỹ thuật:** Đã xuất đúng `1080 × 1920` (`9:16`), `30 fps` và audio `48,000 Hz` (hoặc `44,100 Hz`) chưa?
+
+---
+
+## 10. QUY TẮC HỌC TÍCH LŨY & CẢI TIẾN LIÊN TỤC (LIVING PRODUCTION RULES)
+
+> **Nguyên tắc vận hành bắt buộc cho mọi dự án & mọi phiên làm việc:**
+> 1. **Mỗi lần người dùng góp ý hoặc yêu cầu chỉnh sửa video**, phải rút ra bài học kỹ thuật/thẩm mỹ cốt lõi và **cập nhật bổ sung ngay** vào Section 10 của bộ quy tắc này đồng thời đồng bộ vào [AGENTS.md](./AGENTS.md) để tuyệt đối không tái phạm ở các video sau.
+> 2. **Mỗi khi một video hoàn thiện được duyệt đạt ("ok") hoặc người dùng yêu cầu clone một video mẫu vào tên skill chỉ định (ví dụ `A2`, `A1`, `A3`...)**, phải đóng gói quy trình, bố cục, nhịp cắt, hệ màu và mã nguồn chuẩn của video đó thành một module dưới `.agents/skills/<TenSkill>/modules/<ten-phong-cach>/` (`MODULE.md`, `references/`, `scripts/`, `examples/`) và cập nhật đăng ký vào `.agents/skills/<TenSkill>/SKILL.md`.
+
+### 10.1. Bài học cốt lõi tích lũy từ Tập 03 (*Sao Hoa Ngữ chuộng Ngọc Phỉ Thúy*, v1 → v4)
+1. **Tuyệt đối tuân thủ danh sách tệp nguồn chỉ định:** Khi người dùng chỉ định rõ các tệp trong thư mục nguồn (ví dụ chỉ dùng `voice.MP3` và `huyk nói ok.mp4`), **cấm sử dụng bất kỳ tệp nào khác** trong thư mục đó (không lấy nhầm bản nháp cũ, clip tham khảo cũ hay bản cắt thừa).
+2. **Đo mốc thời gian từng câu thoại `±0.10s` trước khi xếp timeline (chống lỗi voice chạy nhanh hơn hình/chữ):**
+   - Trước khi dựng bất kỳ storyboard nào, bắt buộc chạy phân tích khoảng nghỉ lời nói (`bandpass 350–3200 Hz` RMS pause detection) kết hợp nghe trực tiếp từng đoạn audio `10–30s` để ghi mốc thời gian thực tế của **mọi câu thoại và từ khóa trọng tâm**.
+   - Không được ước lượng mốc chuyển cảnh bằng tay theo tổng thời lượng — mọi thẻ đồ họa, danh sách liệt kê (`3` lời chúc, `4` góc DNA, `2` cột so sánh) phải bật sáng khớp đúng âm tiết đang đọc.
+3. **Cắt khớp khẩu hình Host (`0ms` Lip-Sync) bằng tương quan sóng âm PCM + `trim` chính xác:**
+   - Khi tệp Host quay ghép nhiều đoạn nói (`huyk nói ok.mp4`), bắt buộc chạy tương quan chéo sóng âm (`bandpass PCM cross-correlation`) đối chiếu với `voice.MP3` để tìm trọn vẹn `100%` các đoạn khớp (`corr >= 0.85`), chừa lề an toàn `20ms` trong nội bộ từng take để sạch hoàn toàn jump-cut.
+   - Cắt clip bằng bộ lọc chính xác từng khung hình `-i <src> -vf "trim=start=...:end=...,setpts=PTS-STARTPTS,fps=30:round=near"` (không dùng fast input `-ss` trước `-i` vì dễ lệch keyframe).
+   - Trong Remotion, mọi `<OffthreadVideo>` nằm giữa một `<Sequence>` lớn **bắt buộc bọc trong `<Sequence from={clipStartFrame} layout="none">`** để đồng hồ khung hình luôn bắt đầu đúng `frame 0` của clip, tuyệt đối không bị đứng hình hoặc lệch khẩu hình.
+4. **Một điểm nhìn trọng tâm duy nhất — Bỏ phụ đề đáy thừa khi khung hình đã có chữ/đồ họa minh họa:**
+   - Người xem không thể cùng lúc đọc phụ đề đáy và nhìn chữ/biểu đồ minh họa ở giữa/trên màn hình.
+   - Ở mọi cảnh đã có tiêu đề trọng tâm, từ khóa phát sáng, thẻ Obsidian, chữ xếp tầng Podcast hoặc bố cục Luxury Heritage: **tắt hoàn toàn phụ đề đáy (`captions: []`, `subtitles: []`)**. Chỉ bật phụ đề ngắn khi có đoạn hình ảnh thuần không có chữ minh họa đi kèm.
+5. **B-roll động đúng chủ đề 100%, chuyển cảnh dày (`~2.0–3.2s`/cảnh) và xóa sạch cảnh tĩnh kéo dài:**
+   - **Cấm dùng cảnh lệch chủ đề** (ví dụ video về Ngọc Phỉ Thúy tuyệt đối không mở đầu hay chèn cảnh kim cương giác cắt).
+   - **Kiểm duyệt trực quan 100% ảnh/video ngoài trước khi dùng:** Xuất contact sheet và soi từng ô để loại sạch mọi ảnh thảm đỏ dính chữ nhãn hàng hậu cảnh (`CHANEL`, `ELLE`, tạp chí...) hoặc clip stock lạc đề (Giáng sinh, thuốc lá, yoga hiện đại...).
+   - **Không để nền đen tĩnh kéo dài** trong các cảnh đồ họa Obsidian hay Luxury Heritage: luôn lồng lớp video nền chuyển động tối màu (`backdropClips` với `opacity 0.34–0.50` + vignette) và thẻ video động (`photoVideoSrc`, `cardVideoSrc`), đổi cảnh nền mỗi `2.3–3.5s`.
+   - Với sản phẩm tách nền PNG (`cutout`), bắt buộc tạo kênh Alpha trong suốt thực (flood-fill khử cả nền ngoài và lỗ trong như vòng ngọc) với `blendMode: 'normal'`, tránh `mix-blend-mode: screen` gặp `transform`/`drop-shadow` tạo viền hộp vuông đen.
+6. **Bảo toàn 100% phần đầu & vầng trán Host (`Full Headroom`):**
+   - Trong `FeatheredSpeakerLayer` (Obsidian split): đặt `top: '40%'`, `objectPositionY: '54%'`, dải chuyển sắc mờ phía trên kết thúc hoàn toàn ở `26%` (phía trên đỉnh tóc HuyK).
+   - Trong `SplitHorizonHook`: dùng `objectPosition: '50% 56%'` cho khung Host phía dưới.
+   - Trong Podcast `cam_a`: đặt chữ ở `top_shelf` phía trên kệ đèn LED, tuyệt đối không đè lên đỉnh đầu Host.
+7. **Kiểm tra nền nhạc sẵn có trong `voice.MP3`:** Nếu tệp `voice.MP3` đầu vào đã trộn sẵn nhạc nền, **tuyệt đối không cộng thêm một lớp BGM thứ hai** — chỉ pha thêm micro-SFX chuyển cảnh ở mức `-16 dB` đến `-20 dB` với bộ giới hạn `alimiter` đảm bảo `max_volume <= -0.5 dB`.
+8. **Giữ nguyên chữ khi đổi nhiều góc ảnh của cùng 1 nhân vật/chủ thể (tích lũy bản v5):** Khi voice đang nhắc đến cùng một người (ví dụ cắt 2–3 góc máy liên tiếp của *Lưu Diệc Phi* hoặc *Dương Mịch*), **chỉ đổi hình ảnh/video nền, tuyệt đối giữ nguyên chữ tiêu đề & kicker đứng yên** (tách vòng đời `titleGroup` khỏi `videoSegment`, không đổi chữ phụ và không chạy lại hiệu ứng nảy spring khi đổi góc).
+9. **Ưu tiên hình ảnh động sáng rõ, tiết chế cảnh chạy chữ (Visual-First, tích lũy bản v5):**
+   - **Không chạy chữ tràn lan suốt cả video** hay phủ nền tối mịt che mất cảnh đẹp. Các khung đồ họa chữ/sơ đồ (Obsidian, Luxury Heritage) chỉ nên chiếm khoảng **`25–35%` thời lượng** tại các điểm nhấn cấu trúc thực sự cần sơ đồ (liệt kê `3` ý, phân tích `4` góc DNA, so sánh `2` cột).
+   - Phần còn lại (`65–75%`) ưu tiên **video B-roll động sáng đẹp, đúng sát nghĩa câu voice (`100%` độ sáng gốc, không phủ lớp tối dày)** và các cú máy Host toàn khung tự nhiên — để trống hoàn toàn chữ hoặc chỉ điểm xuyết `1–3` từ khóa tối giản trên nền sáng thoáng mắt.
+10. **Hình ảnh minh họa phải đúng trực diện chất liệu đang nói — Cấm chèn cảnh thiên nhiên chung chung & không đặt ảnh cắt giả chồng lên sản phẩm thật (tích lũy bản v6):**
+    - Nói về **ngọc (phỉ thúy)** phải tìm video thực tế về **ngọc** (vòng ngọc phỉ thúy xoay dưới ánh sáng, soi đèn *Thủy Tinh Chủng*, nghệ nhân chạm khắc ngọc thật, bộ trang sức phỉ thúy, sao đeo ngọc); nói về **vàng** phải tìm video về **vàng**; nói về **bạc** phải tìm video về **bạc**. **Tuyệt đối không lấy đại các clip thiên nhiên/hoa sen/thác nước/lá cây không liên quan** để lấp cảnh động.
+    - Ưu tiên nguồn video trang sức/ngọc thực tế (Douyin, Xiaohongshu hoặc nguồn video ngọc thật sạch bản quyền); bắt buộc lọc bỏ mọi chữ tiếng Trung, watermark ID nền tảng bằng cách chọn đoạn sạch hoặc phóng to/crop chuẩn nét và kiểm duyệt qua contact sheet trước khi dựng.
+    - Khi cảnh đồ họa (`encore_hero_lockup`, `svg_motif_outline_reveal`, `quadrant_trait_showcase`) đã có video quay thật món trang sức nằm sẵn ở trung tâm nền (`backdropClips`), **bắt buộc bật `hideCutout: true`** (không chèn thêm ảnh PNG cắt giả đè chồng lên món ngọc thật) và thêm bóng chữ sắc nét để chữ đọc rõ trên nền video sáng.
+11. **Chống lặp cảnh xuyên suốt video & bảo toàn phong cách gốc khi thay cảnh chọn lọc (tích lũy bản v7):**
+    - **Tuyệt đối tránh tình trạng 1 clip gốc (hoặc nhiều đoạn cắt từ cùng 1 góc quay/bối cảnh) xuất hiện lặp đi lặp lại 2–4 lần từ đầu đến cuối video.** Phải chuẩn bị đủ ngân sách clip độc bản (`<= 1` lần xuất hiện/clip nguồn) để mỗi điểm cắt B-roll và mỗi lớp video nền (`backdropClips`) đều mang lại hình ảnh mới mẻ (chỉ trừ ảnh của nhân vật nổi tiếng được voice gọi tên lại sau khoảng cách `>45s`).
+    - Khi người dùng yêu cầu **giữ phong cách của một bản đã ưng ý** (ví dụ cấu trúc 7 Sequence đa kỹ năng bản v4) và chỉ thay các cảnh phù hợp vào vài đoạn, phải giữ nguyên kiến trúc nhịp cắt, đồ họa, typography và split-screen của bản đó — chỉ thay có chọn lọc đúng những slot B-roll/backdrop chưa sát nghĩa hoặc bị lặp.
+12. **Nhật ký Skill đã Clone theo nhóm:**
+   - **Skill `A2`** (`.agents/skills/A2/SKILL.md`) — Quy tụ toàn bộ `6` phong cách video đã clone tính đến hiện tại tại `.agents/skills/A2/modules/`:
+     1. `oriental-luxury-multi-skill` (Approved Tập 03 v7 `huyk-sao-hoa-ngu-ngoc-phi-thuy.mp4` — kế thừa trọn phong cách đa kỹ năng v4 + 39/39 cảnh ngọc độc bản không lặp, đứng yên chữ khi đổi góc)
+     2. `luxury-motif-heritage` (*Bông tai giọt nước 1974*)
+     3. `obsidian-editorial-debate` (`nguoi-noi-tieng-2.mp4`)
+     4. `podcast-stacked-typo` (`chu-xep-tang-podcast.mp4`)
+     5. `vox-paper-collage` (`vox-bao-bill-gates.mp4`)
+     6. `geo-map-explainer` (`ban-do-panama.mp4`)
+13. **Quy chuẩn cỡ chữ lớn — Dễ đọc cho tệp khách nữ tài chính `25–44+` (Cấm tuyệt đối kiểu chữ nhỏ Obsidian pills / 3 hộp nhỏ / thẻ trích dẫn chữ bé):**
+    - Tệp khách xem chính là phụ nữ `25–44` tuổi, đặc biệt nhóm nữ lớn tuổi có tài chính xem trên điện thoại — **rất lười đọc chữ bé, thẻ nhiều chữ hay hiệu ứng chữ mờ nhạt**.
+    - **Cấm dùng** các mẫu `ObsidianDebate` chữ nhỏ (`pill 20–28px`, sơ đồ `3` ô khung viền mỏng `process_flow_nodes`, thẻ trích dẫn dài chữ nhỏ `dark_quote_card`, chữ mờ từng từ `opacity < 0.85`, hoặc nhãn phụ `< 38px`).
+    - Thay vào đó, ở các đoạn HuyK phân tích hoặc dẫn chuyện: dùng bố cục **Split-Screen `45/55` sáng rõ** (trên video động `100%` độ sáng, dưới HuyK nói) hoặc Fullscreen B-roll kèm **1 cụm chữ chính cỡ cực đại** (`Roboto Condensed 800` IN HOA, dòng chính `80–124px`, nhãn phụ `>= 44px`, độ rõ `100%` không làm mờ từ), tối đa `1–2` dòng ngắn (`2–4` từ/dòng), đổi nhịp theo từng câu thoại để lướt mắt `0.3s` là đọc trọn.
+14. **Quy tắc Git Push tự động (Tuyệt đối không đẩy thư mục `exports/`):** Sau mỗi đợt hoàn thiện và kiểm định mã nguồn, kịch bản, bộ quy tắc hoặc skill, tự động commit và `git push` toàn bộ thay đổi lên `origin/main`; **tuyệt đối không** đưa bất kỳ tệp nào trong `exports/` (`D:\video AI\huyk-vien-chi-bao\exports`) cũng như thư mục build/media nặng (`video-studio/build/`, `video-studio/public/`) vào commit hay push (khóa cứng qua `.gitignore`).

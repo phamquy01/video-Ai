@@ -1,0 +1,204 @@
+{
+  "meta": {
+    "title": "Cartier Expansion — Paris · London · New York",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 5.7,
+    "tileBasePath": "cartier-a2/geo-assets/tiles"
+  },
+  "cameraKeyframes": [
+    {
+      "timeSec": 0.0,
+      "lon": 2.35,
+      "lat": 48.86,
+      "zoom": 4.4,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 1.0,
+      "lon": 2.35,
+      "lat": 48.86,
+      "zoom": 5.8,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 2.05,
+      "lon": -0.12,
+      "lat": 51.51,
+      "zoom": 5.8,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 3.3,
+      "lon": -36.0,
+      "lat": 46.5,
+      "zoom": 2.7,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 4.55,
+      "lon": -73.98,
+      "lat": 40.76,
+      "zoom": 5.6,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 5.7,
+      "lon": -73.98,
+      "lat": 40.76,
+      "zoom": 6.4,
+      "easing": "easeInOut"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "poly-fra",
+      "isoA3": "FRA",
+      "startSec": 0.6,
+      "endSec": 5.7,
+      "fadeInSec": 0.35,
+      "color": "#FACC15",
+      "strokeColor": "#FDE047",
+      "fillOpacity": 0.24,
+      "strokeWidth": 3
+    },
+    {
+      "id": "poly-gbr",
+      "isoA3": "GBR",
+      "startSec": 1.65,
+      "endSec": 5.7,
+      "fadeInSec": 0.35,
+      "color": "#E5D09D",
+      "strokeColor": "#FEF3C7",
+      "fillOpacity": 0.24,
+      "strokeWidth": 3
+    },
+    {
+      "id": "poly-usa",
+      "isoA3": "USA",
+      "startSec": 3.2,
+      "endSec": 5.7,
+      "fadeInSec": 0.4,
+      "color": "#FACC15",
+      "strokeColor": "#FEF08A",
+      "fillOpacity": 0.22,
+      "strokeWidth": 3
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-paris-london",
+      "style": "glow_arc",
+      "waypoints": [
+        [2.35, 48.86],
+        [-0.12, 51.51]
+      ],
+      "startSec": 1.75,
+      "drawDurationSec": 0.65,
+      "endSec": 5.7,
+      "color": "#FACC15",
+      "strokeWidth": 5
+    },
+    {
+      "id": "route-london-ny",
+      "style": "glow_arc",
+      "waypoints": [
+        [-0.12, 51.51],
+        [-36.0, 49.0],
+        [-73.98, 40.76]
+      ],
+      "startSec": 2.8,
+      "drawDurationSec": 1.35,
+      "endSec": 5.7,
+      "color": "#FACC15",
+      "strokeWidth": 6
+    }
+  ],
+  "radars": [
+    {
+      "id": "radar-paris",
+      "lon": 2.35,
+      "lat": 48.86,
+      "startSec": 0.85,
+      "endSec": 5.7,
+      "color": "#FACC15",
+      "maxRadiusPx": 68,
+      "ringCount": 3,
+      "periodSec": 1.6
+    },
+    {
+      "id": "radar-london",
+      "lon": -0.12,
+      "lat": 51.51,
+      "startSec": 1.95,
+      "endSec": 5.7,
+      "color": "#E5D09D",
+      "maxRadiusPx": 68,
+      "ringCount": 3,
+      "periodSec": 1.6
+    },
+    {
+      "id": "radar-ny",
+      "lon": -73.98,
+      "lat": 40.76,
+      "startSec": 3.6,
+      "endSec": 5.7,
+      "color": "#FACC15",
+      "maxRadiusPx": 86,
+      "ringCount": 3,
+      "periodSec": 1.4
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl-paris",
+      "text": "LOUIS · PARIS",
+      "lon": 2.35,
+      "lat": 48.86,
+      "startSec": 0.85,
+      "endSec": 5.7,
+      "color": "#FFFBEB",
+      "fontSizePx": 46,
+      "offsetPx": [0, -54]
+    },
+    {
+      "id": "lbl-london",
+      "text": "JACQUES · LONDON",
+      "lon": -0.12,
+      "lat": 51.51,
+      "startSec": 1.95,
+      "endSec": 5.7,
+      "color": "#FEF3C7",
+      "fontSizePx": 44,
+      "offsetPx": [0, -96]
+    },
+    {
+      "id": "lbl-ny",
+      "text": "PIERRE · NEW YORK",
+      "lon": -73.98,
+      "lat": 40.76,
+      "startSec": 3.6,
+      "endSec": 5.7,
+      "color": "#FACC15",
+      "fontSizePx": 50,
+      "pulse": true,
+      "offsetPx": [0, -64]
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-ny-1917",
+      "type": "kpi_countup",
+      "startSec": 4.45,
+      "endSec": 5.7,
+      "topPercent": 21,
+      "title": "THƯƠNG VỤ ĐỂ ĐỜI",
+      "subtitle": "NEW YORK · 1917",
+      "fromValue": 1847,
+      "toValue": 1917,
+      "decimals": 0,
+      "countDurationSec": 0.8
+    }
+  ]
+}

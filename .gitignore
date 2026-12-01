@@ -2,11 +2,11 @@
 video-studio/node_modules/
 video-studio/public/
 video-studio/dist/
+video-studio/build/
 video-studio/.remotion/
 
-# Rendered final exports (>100 MB, rebuild locally via Remotion)
-exports/*.mp4
-exports/*.tmp.mp4
+# Rendered final exports (never commit or push anything in exports/)
+exports/
 
 # Regenerable large intermediate audio/video assets (keep repo fast & <100 MB)
 assets/audio/voiceover_master.wav

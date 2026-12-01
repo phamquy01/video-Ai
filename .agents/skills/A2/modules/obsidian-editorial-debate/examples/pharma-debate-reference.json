@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "title": "Big Pharma vs Regulatory Capture — Obsidian Editorial Debate",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 48.0,
+    "sfxBasePath": "obsidian-sfx",
+    "bgmPath": "obsidian-sfx/obsidian_bed.wav",
+    "bgmVolumeDb": -28
+  },
+  "speakerClips": [
+    {
+      "id": "clip-01-challenger",
+      "mediaType": "solid",
+      "solidFallbackColor": "#272C36",
+      "startSec": 0.0,
+      "endSec": 4.2,
+      "objectPositionY": "35%"
+    },
+    {
+      "id": "clip-05-doctor-answer",
+      "mediaType": "solid",
+      "solidFallbackColor": "#1C3537",
+      "startSec": 16.5,
+      "endSec": 21.0,
+      "objectPositionY": "30%"
+    },
+    {
+      "id": "clip-07-timeline-doctor",
+      "mediaType": "solid",
+      "solidFallbackColor": "#1C3537",
+      "startSec": 25.5,
+      "endSec": 30.2,
+      "objectPositionY": "30%"
+    },
+    {
+      "id": "clip-09-wide-debate",
+      "mediaType": "solid",
+      "solidFallbackColor": "#272C36",
+      "startSec": 34.5,
+      "endSec": 38.5,
+      "objectPositionY": "35%"
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-01-hook",
+      "beatNumber": "01",
+      "kickerLabel": "THE OPIOID QUESTION",
+      "stageMode": "split_speaker",
+      "template": "editorial_statement_pills",
+      "startSec": 0.0,
+      "endSec": 4.2,
+      "headlineTokens": [
+        { "text": "WHO CREATED THE", "style": "caps_sans" },
+        { "text": "epidemic?", "style": "italic_serif" }
+      ],
+      "pills": [
+        { "label": "Big Pharma", "active": true },
+        { "label": "Big Wellness", "active": false }
+      ]
+    },
+    {
+      "id": "beat-02-price-7b",
+      "beatNumber": "02",
+      "kickerLabel": "THE PRICE",
+      "stageMode": "full_dark",
+      "template": "photo_stat_split",
+      "startSec": 4.2,
+      "endSec": 8.4,
+      "subtitleAbove": "Hundreds of thousands dead.",
+      "heroText": "$7",
+      "heroSuffix": "B",
+      "photoCaptionTop": "PRESCRIPTION PILLS",
+      "photoCaptionBottom": "Opioid crisis",
+      "photoIcon": "pill"
+    },
+    {
+      "id": "beat-04-scale-of-harm",
+      "beatNumber": "04",
+      "kickerLabel": "SCALE OF HARM",
+      "stageMode": "full_dark",
+      "template": "vertical_scale_bars",
+      "startSec": 8.4,
+      "endSec": 12.6,
+      "bars": [
+        {
+          "label": "ONE DEALER",
+          "heightRatio": 0.14,
+          "tone": "muted",
+          "delaySec": 0.15
+        },
+        {
+          "label": "THE INDUSTRY",
+          "badgeInside": "PHARMA",
+          "heightRatio": 0.86,
+          "tone": "coral_warning",
+          "delaySec": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat-07-equal-energy",
+      "beatNumber": "07",
+      "kickerLabel": "EQUAL ENERGY?",
+      "stageMode": "full_dark",
+      "template": "icon_pills_focus",
+      "startSec": 12.6,
+      "endSec": 16.5,
+      "icon": "scales",
+      "pills": [
+        { "label": "Supplements", "icon": "pill", "active": false },
+        { "label": "Big Pharma", "icon": "pill", "active": true }
+      ]
+    },
+    {
+      "id": "beat-08-his-answer",
+      "beatNumber": "08",
+      "kickerLabel": "HIS ANSWER",
+      "stageMode": "split_speaker",
+      "template": "editorial_statement_pills",
+      "startSec": 16.5,
+      "endSec": 21.0,
+      "headlineTokens": [
+        { "text": "In ", "style": "caps_sans" },
+        { "text": "every", "style": "italic_serif" },
+        { "text": " way.", "style": "caps_sans" }
+      ],
+      "pills": [
+        { "label": "Balls", "active": false },
+        { "label": "Strikes", "active": true }
+      ]
+    },
+    {
+      "id": "beat-20-how-it-worked",
+      "beatNumber": "20",
+      "kickerLabel": "HOW IT WORKED",
+      "stageMode": "full_dark",
+      "template": "process_flow_nodes",
+      "startSec": 21.0,
+      "endSec": 25.5,
+      "nodes": [
+        { "label": "New policy", "icon": "document", "active": false },
+        { "label": "Public comment", "icon": "megaphone", "active": true },
+        { "label": "Stakeholders", "icon": "user", "active": false }
+      ]
+    },
+    {
+      "id": "beat-21-ended-timeline",
+      "beatNumber": "21",
+      "kickerLabel": "ENDED",
+      "stageMode": "split_speaker",
+      "template": "horizontal_year_timeline",
+      "startSec": 25.5,
+      "endSec": 30.2,
+      "startYear": "1946",
+      "endYear": "2025",
+      "subLabel": "PUBLIC COMMENT"
+    },
+    {
+      "id": "beat-23-quote-stage",
+      "beatNumber": "23",
+      "kickerLabel": "ON PUBLIC RECORD",
+      "stageMode": "full_dark",
+      "template": "dark_quote_card",
+      "startSec": 30.2,
+      "endSec": 34.5,
+      "quoteParts": [
+        { "text": "It's not ", "highlight": false },
+        { "text": "needed", "highlight": true },
+        { "text": "\nand it's not very ", "highlight": false },
+        { "text": "effective.", "highlight": true }
+      ],
+      "quoteText": "It's not needed and it's not very effective.",
+      "attribution": "QUOTE READ ON STAGE · ATTRIBUTED TO RFK JR."
+    },
+    {
+      "id": "beat-27-revolving-door",
+      "beatNumber": "27",
+      "kickerLabel": "REVOLVING DOOR",
+      "stageMode": "split_speaker",
+      "template": "revolving_door_cycle",
+      "startSec": 34.5,
+      "endSec": 38.5,
+      "leftNode": { "label": "Gov't", "icon": "courthouse" },
+      "rightNode": { "label": "Industry", "icon": "factory" }
+    },
+    {
+      "id": "beat-30-cut-38b",
+      "beatNumber": "30",
+      "kickerLabel": "AS STATED ON STAGE",
+      "stageMode": "full_dark",
+      "template": "hero_metric_pills",
+      "startSec": 38.5,
+      "endSec": 43.2,
+      "metricText": "$3.8",
+      "metricSuffix": "B",
+      "pills": [
+        { "label": "HIV", "active": true },
+        { "label": "Maternal health", "active": false }
+      ]
+    },
+    {
+      "id": "beat-31-future-mrna",
+      "beatNumber": "31",
+      "kickerLabel": "THE FUTURE",
+      "stageMode": "full_dark",
+      "template": "photo_stat_split",
+      "startSec": 43.2,
+      "endSec": 48.0,
+      "heroText": "Future",
+      "heroItalicWord": "treatments",
+      "photoCaptionTop": "VACCINE LAB",
+      "photoCaptionBottom": "mRNA research",
+      "photoIcon": "stethoscope"
+    }
+  ],
+  "captions": [
+    {
+      "id": "cap-01",
+      "startSec": 0.2,
+      "endSec": 4.0,
+      "tokens": [
+        { "text": "BIG PHARMA OR BIG", "style": "caps_sans" },
+        { "text": "wellness?", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "startSec": 4.4,
+      "endSec": 8.2,
+      "tokens": [
+        { "text": "GIVE UP", "style": "caps_sans" },
+        { "text": "$7 billion", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "startSec": 8.6,
+      "endSec": 12.4,
+      "tokens": [
+        { "text": "COMPARED TO", "style": "caps_sans" },
+        { "text": "what they did", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "startSec": 12.8,
+      "endSec": 16.3,
+      "tokens": [
+        { "text": "equal", "style": "italic_serif" },
+        { "text": "ENERGY?", "style": "caps_sans" }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "startSec": 16.7,
+      "endSec": 20.8,
+      "tokens": [
+        { "text": "I CALL BALLS AND", "style": "caps_sans" },
+        { "text": "strikes", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "startSec": 21.2,
+      "endSec": 25.3,
+      "tokens": [
+        { "text": "A PERIOD FOR", "style": "caps_sans" },
+        { "text": "public comment", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "startSec": 25.7,
+      "endSec": 30.0,
+      "tokens": [
+        { "text": "ENDED FOR THE", "style": "caps_sans" },
+        { "text": "first time", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "startSec": 30.4,
+      "endSec": 34.3,
+      "tokens": [
+        { "text": "NOT", "style": "caps_sans" },
+        { "text": "needed", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "startSec": 34.7,
+      "endSec": 38.3,
+      "tokens": [
+        { "text": "THE", "style": "caps_sans" },
+        { "text": "revolving door", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "startSec": 38.7,
+      "endSec": 43.0,
+      "tokens": [
+        { "text": "CUT", "style": "caps_sans" },
+        { "text": "$3.8 billion", "style": "italic_serif" }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "startSec": 43.4,
+      "endSec": 47.8,
+      "tokens": [
+        { "text": "mRNA", "style": "italic_serif" },
+        { "text": "VACCINES", "style": "caps_sans" }
+      ]
+    }
+  ],
+  "sfxCues": [
+    { "timeSec": 4.2, "sfxId": "deep_pulse", "volumeDb": -15 },
+    { "timeSec": 8.4, "sfxId": "silky_whoosh", "volumeDb": -16 },
+    { "timeSec": 12.6, "sfxId": "node_ping", "volumeDb": -17 },
+    { "timeSec": 16.5, "sfxId": "silky_whoosh", "volumeDb": -16 },
+    { "timeSec": 21.0, "sfxId": "node_ping", "volumeDb": -17 },
+    { "timeSec": 22.8, "sfxId": "glass_tick", "volumeDb": -17 },
+    { "timeSec": 25.5, "sfxId": "silky_whoosh", "volumeDb": -16 },
+    { "timeSec": 30.2, "sfxId": "node_ping", "volumeDb": -17 },
+    { "timeSec": 34.5, "sfxId": "silky_whoosh", "volumeDb": -16 },
+    { "timeSec": 38.5, "sfxId": "deep_pulse", "volumeDb": -15 },
+    { "timeSec": 43.2, "sfxId": "silky_whoosh", "volumeDb": -16 }
+  ]
+}

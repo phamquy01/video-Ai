@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huyk-vien-chi-bao.local/schemas/obsidian-storyboard.schema.json",
+  "title": "ObsidianEditorialDebateStoryboard",
+  "description": "Timed storyboard schema for dark-luxury vertical 9:16 editorial debate & interview motion explainers.",
+  "type": "object",
+  "required": ["meta", "beats", "captions"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "width", "height", "fps", "durationSec"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 360, "default": 1080 },
+        "height": { "type": "integer", "minimum": 640, "default": 1920 },
+        "fps": { "type": "integer", "minimum": 24, "maximum": 60, "default": 30 },
+        "durationSec": { "type": "number", "exclusiveMinimum": 0 },
+        "voiceoverPath": { "type": "string" },
+        "bgmPath": { "type": "string" },
+        "sfxBasePath": { "type": "string" },
+        "bgmVolumeDb": { "type": "number" }
+      }
+    },
+    "speakerClips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "mediaType", "startSec", "endSec"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "mediaType": { "type": "string", "enum": ["video", "image", "solid"] },
+          "src": { "type": "string" },
+          "mediaStartSec": { "type": "number", "minimum": 0 },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "objectPositionY": { "type": "string" },
+          "solidFallbackColor": { "type": "string" }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "beatNumber", "kickerLabel", "stageMode", "template", "startSec", "endSec"],
+        "properties": {
+          "id": { "type": "string" },
+          "beatNumber": { "type": "string" },
+          "kickerLabel": { "type": "string" },
+          "stageMode": { "type": "string", "enum": ["full_dark", "split_speaker"] },
+          "template": {
+            "type": "string",
+            "enum": [
+              "photo_stat_split",
+              "vertical_scale_bars",
+              "icon_pills_focus",
+              "editorial_statement_pills",
+              "process_flow_nodes",
+              "horizontal_year_timeline",
+              "dark_quote_card",
+              "revolving_door_cycle",
+              "hero_metric_pills"
+            ]
+          },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "captions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "tokens"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "tokens": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["text", "style"],
+              "additionalProperties": false,
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "style": { "type": "string", "enum": ["caps_sans", "italic_serif"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sfxCues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timeSec", "sfxId"],
+        "additionalProperties": false,
+        "properties": {
+          "timeSec": { "type": "number", "minimum": 0 },
+          "sfxId": {
+            "type": "string",
+            "enum": ["silky_whoosh", "glass_tick", "node_ping", "deep_pulse"]
+          },
+          "volumeDb": { "type": "number" }
+        }
+      }
+    }
+  }
+}

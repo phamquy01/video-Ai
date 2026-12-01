@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huyk-vien-chi-bao.local/schemas/podcast-storyboard.schema.json",
+  "title": "PodcastStackedTypographyStoryboard",
+  "description": "Timed storyboard schema for 9:16 editorial podcast videos with multi-cam A/B, double-exposure B-roll, and stacked kinetic typography.",
+  "type": "object",
+  "required": ["meta", "shots", "textStacks"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "width", "height", "fps", "durationSec"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 360, "default": 1080 },
+        "height": { "type": "integer", "minimum": 640, "default": 1920 },
+        "fps": { "type": "integer", "minimum": 24, "maximum": 60, "default": 30 },
+        "durationSec": { "type": "number", "exclusiveMinimum": 0 },
+        "voiceoverPath": { "type": "string" },
+        "bgmPath": { "type": "string" },
+        "sfxBasePath": { "type": "string" },
+        "bgmVolumeDb": { "type": "number" },
+        "fontFamily": { "type": "string" }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "mediaType", "startSec", "endSec", "transitionIn", "bgLuminance"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string", "enum": ["cam_a", "cam_b", "broll"] },
+          "mediaType": { "type": "string", "enum": ["video", "image", "solid"] },
+          "src": { "type": "string" },
+          "mediaStartSec": { "type": "number", "minimum": 0 },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "transitionIn": { "type": "string", "enum": ["hard_cut", "cross_dissolve"] },
+          "transitionDurationSec": { "type": "number", "minimum": 0, "maximum": 3 },
+          "bgLuminance": { "type": "string", "enum": ["dark", "light"] },
+          "kenBurnsScaleFrom": { "type": "number", "minimum": 0.9, "maximum": 1.4 },
+          "kenBurnsScaleTo": { "type": "number", "minimum": 0.9, "maximum": 1.4 },
+          "solidFallbackColor": { "type": "string" }
+        }
+      }
+    },
+    "textStacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "zone", "polarity", "rows"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "zone": { "type": "string", "enum": ["upper_sky", "mid_focus", "lower_chest"] },
+          "polarity": { "type": "string", "enum": ["auto", "light_on_dark", "dark_on_light"] },
+          "align": { "type": "string", "enum": ["center", "left"] },
+          "fadeOutSec": { "type": "number", "minimum": 0 },
+          "rows": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["segments"],
+              "additionalProperties": false,
+              "properties": {
+                "marginTopPx": { "type": "number" },
+                "segments": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["text", "tier", "appearSec"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": { "type": "string", "minLength": 1 },
+                      "tier": { "type": "string", "enum": ["hero", "micro"] },
+                      "appearSec": { "type": "number", "minimum": 0 },
+                      "gapLeftPx": { "type": "number", "minimum": 0 }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "audioCues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timeSec", "sfxId"],
+        "additionalProperties": false,
+        "properties": {
+          "timeSec": { "type": "number", "minimum": 0 },
+          "sfxId": {
+            "type": "string",
+            "enum": ["soft_chime", "warm_swell", "air_shimmer", "page_breath"]
+          },
+          "volumeDb": { "type": "number" }
+        }
+      }
+    }
+  }
+}

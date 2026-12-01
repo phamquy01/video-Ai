@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huyk-vien-chi-bao.local/schemas/geo-storyboard.schema.json",
+  "title": "GeoMapExplainerStoryboard",
+  "description": "Timed storyboard schema for continuous Web Mercator satellite-map documentary explainers.",
+  "type": "object",
+  "required": ["meta", "cameraKeyframes"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "width", "height", "fps", "durationSec"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 360, "default": 1080 },
+        "height": { "type": "integer", "minimum": 640, "default": 1920 },
+        "fps": { "type": "integer", "minimum": 24, "maximum": 60, "default": 30 },
+        "durationSec": { "type": "number", "exclusiveMinimum": 0 },
+        "tileBasePath": { "type": "string" },
+        "voiceoverPath": { "type": "string" },
+        "bgmPath": { "type": "string" },
+        "sfxBasePath": { "type": "string" },
+        "bgmVolumeDb": { "type": "number" }
+      }
+    },
+    "cameraKeyframes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["timeSec", "lon", "lat", "zoom"],
+        "additionalProperties": false,
+        "properties": {
+          "timeSec": { "type": "number", "minimum": 0 },
+          "lon": { "type": "number", "minimum": -540, "maximum": 540 },
+          "lat": { "type": "number", "minimum": -85, "maximum": 85 },
+          "zoom": { "type": "number", "minimum": 1, "maximum": 12 },
+          "easing": { "type": "string", "enum": ["easeInOut", "linear"] }
+        }
+      }
+    },
+    "polygons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "startSec", "endSec", "color"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "isoA3": { "type": "string", "minLength": 3, "maxLength": 3 },
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "number" }
+              }
+            }
+          },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "fadeInSec": { "type": "number", "minimum": 0 },
+          "fadeOutSec": { "type": "number", "minimum": 0 },
+          "color": { "type": "string" },
+          "strokeColor": { "type": "string" },
+          "fillOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+          "strokeWidth": { "type": "number", "minimum": 0 },
+          "morphToColor": { "type": "string" },
+          "morphStartSec": { "type": "number", "minimum": 0 },
+          "morphEndSec": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "style", "waypoints", "startSec", "drawDurationSec", "endSec", "color"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "style": { "type": "string", "enum": ["glow_arc", "dashed_measure"] },
+          "waypoints": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          },
+          "startSec": { "type": "number", "minimum": 0 },
+          "drawDurationSec": { "type": "number", "exclusiveMinimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "fadeOutSec": { "type": "number", "minimum": 0 },
+          "color": { "type": "string" },
+          "strokeWidth": { "type": "number", "exclusiveMinimum": 0 },
+          "label": { "type": "string" },
+          "labelOffsetPx": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          }
+        }
+      }
+    },
+    "radars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "lon", "lat", "startSec", "endSec", "color"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "lon": { "type": "number" },
+          "lat": { "type": "number" },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "color": { "type": "string" },
+          "maxRadiusPx": { "type": "number", "exclusiveMinimum": 0 },
+          "ringCount": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "periodSec": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "queues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "count", "startSec", "intervalSec", "endSec"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "from": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          },
+          "to": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          },
+          "count": { "type": "integer", "minimum": 2, "maximum": 40 },
+          "startSec": { "type": "number", "minimum": 0 },
+          "intervalSec": { "type": "number", "exclusiveMinimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "primaryColor": { "type": "string" },
+          "alternateColor": { "type": "string" },
+          "dotRadiusPx": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "lon", "lat", "startSec", "endSec"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "lon": { "type": "number" },
+          "lat": { "type": "number" },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "color": { "type": "string" },
+          "fontSizePx": { "type": "number", "exclusiveMinimum": 0 },
+          "pulse": { "type": "boolean" },
+          "offsetPx": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          }
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "startSec", "endSec"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["hero_number", "kpi_countup", "comparison_bar", "line_chart"]
+          },
+          "startSec": { "type": "number", "minimum": 0 },
+          "endSec": { "type": "number", "exclusiveMinimum": 0 },
+          "topPercent": { "type": "number", "minimum": 5, "maximum": 85 },
+          "text": { "type": "string" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "fromValue": { "type": "number" },
+          "toValue": { "type": "number" },
+          "decimals": { "type": "integer", "minimum": 0, "maximum": 4 },
+          "suffix": { "type": "string" },
+          "prefix": { "type": "string" },
+          "countDurationSec": { "type": "number", "exclusiveMinimum": 0 },
+          "bars": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "valueText", "ratio", "color"],
+              "properties": {
+                "label": { "type": "string" },
+                "valueText": { "type": "string" },
+                "ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+                "color": { "type": "string" },
+                "delaySec": { "type": "number", "minimum": 0 }
+              }
+            }
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["xRatio", "yRatio", "label"],
+              "properties": {
+                "xRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+                "yRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+                "label": { "type": "string" },
+                "isClimax": { "type": "boolean" },
+                "revealDelaySec": { "type": "number", "minimum": 0 }
+              }
+            }
+          },
+          "lineColor": { "type": "string" }
+        }
+      }
+    },
+    "sfxCues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timeSec", "sfxId"],
+        "additionalProperties": false,
+        "properties": {
+          "timeSec": { "type": "number", "minimum": 0 },
+          "sfxId": {
+            "type": "string",
+            "enum": [
+              "sub_boom",
+              "whoosh",
+              "cash_chime",
+              "soft_tick",
+              "pop",
+              "radar_ping",
+              "foghorn_swell"
+            ]
+          },
+          "volumeDb": { "type": "number" }
+        }
+      }
+    }
+  }
+}

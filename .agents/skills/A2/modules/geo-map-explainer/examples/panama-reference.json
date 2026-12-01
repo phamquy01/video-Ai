@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "title": "Kênh Đào Panama — Bí Mật 5 Triệu Đô",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 43.8,
+    "tileBasePath": "geo-assets/tiles",
+    "sfxBasePath": "sfx",
+    "bgmPath": "sfx/tension_bed.wav",
+    "bgmVolumeDb": -24
+  },
+  "cameraKeyframes": [
+    { "timeSec": 0.0, "lon": -78.0, "lat": 8.0, "zoom": 2.0, "easing": "easeInOut" },
+    { "timeSec": 2.5, "lon": -79.85, "lat": 9.1, "zoom": 7.6, "easing": "easeInOut" },
+    { "timeSec": 5.2, "lon": -79.9, "lat": 9.05, "zoom": 6.8, "easing": "easeInOut" },
+    { "timeSec": 7.2, "lon": -80.05, "lat": 8.75, "zoom": 5.9, "easing": "easeInOut" },
+    { "timeSec": 12.2, "lon": -80.1, "lat": 8.7, "zoom": 5.7, "easing": "easeInOut" },
+    { "timeSec": 15.0, "lon": -160.0, "lat": 22.0, "zoom": 2.05, "easing": "easeInOut" },
+    { "timeSec": 19.6, "lon": -172.0, "lat": 20.0, "zoom": 1.85, "easing": "easeInOut" },
+    { "timeSec": 21.5, "lon": -79.82, "lat": 9.12, "zoom": 8.35, "easing": "easeInOut" },
+    { "timeSec": 37.4, "lon": -79.75, "lat": 9.1, "zoom": 8.5, "easing": "easeInOut" },
+    { "timeSec": 39.2, "lon": -80.0, "lat": 8.65, "zoom": 5.3, "easing": "easeInOut" },
+    { "timeSec": 43.8, "lon": -81.0, "lat": 7.5, "zoom": 2.3, "easing": "easeInOut" }
+  ],
+  "polygons": [
+    {
+      "id": "panama-body",
+      "isoA3": "PAN",
+      "startSec": 5.2,
+      "endSec": 13.0,
+      "fadeInSec": 0.6,
+      "fadeOutSec": 0.5,
+      "color": "#FACC15",
+      "strokeColor": "#FFFFFF",
+      "fillOpacity": 0.34,
+      "strokeWidth": 2.5
+    },
+    {
+      "id": "usa-highlight",
+      "isoA3": "USA",
+      "startSec": 12.6,
+      "endSec": 19.8,
+      "fadeInSec": 0.5,
+      "fadeOutSec": 0.4,
+      "color": "#60A5FA",
+      "strokeColor": "#E0F2FE",
+      "fillOpacity": 0.34,
+      "strokeWidth": 2.5
+    },
+    {
+      "id": "china-highlight",
+      "isoA3": "CHN",
+      "startSec": 14.3,
+      "endSec": 19.8,
+      "fadeInSec": 0.5,
+      "fadeOutSec": 0.4,
+      "color": "#FACC15",
+      "strokeColor": "#FEF08A",
+      "fillOpacity": 0.36,
+      "strokeWidth": 2.5
+    },
+    {
+      "id": "lake-gatun-water",
+      "coordinates": [
+        [
+          [-80.04, 9.16],
+          [-80.01, 9.21],
+          [-79.95, 9.23],
+          [-79.89, 9.24],
+          [-79.84, 9.20],
+          [-79.79, 9.18],
+          [-79.78, 9.13],
+          [-79.83, 9.10],
+          [-79.88, 9.07],
+          [-79.93, 9.09],
+          [-79.98, 9.11],
+          [-80.03, 9.13],
+          [-80.04, 9.16]
+        ]
+      ],
+      "startSec": 21.8,
+      "endSec": 37.8,
+      "fadeInSec": 0.4,
+      "fadeOutSec": 0.5,
+      "color": "#38BDF8",
+      "strokeColor": "#7DD3FC",
+      "fillOpacity": 0.45,
+      "strokeWidth": 3,
+      "morphToColor": "#EF4444",
+      "morphStartSec": 23.8,
+      "morphEndSec": 26.2
+    },
+    {
+      "id": "panama-bookend",
+      "isoA3": "PAN",
+      "startSec": 38.2,
+      "endSec": 43.8,
+      "fadeInSec": 0.5,
+      "fadeOutSec": 0.1,
+      "color": "#FACC15",
+      "strokeColor": "#FFFFFF",
+      "fillOpacity": 0.38,
+      "strokeWidth": 2.5
+    }
+  ],
+  "routes": [
+    {
+      "id": "canal-length-80km",
+      "style": "dashed_measure",
+      "waypoints": [
+        [-79.92, 9.35],
+        [-79.56, 8.92]
+      ],
+      "startSec": 2.4,
+      "drawDurationSec": 1.1,
+      "endSec": 5.5,
+      "fadeOutSec": 0.4,
+      "color": "#FACC15",
+      "strokeWidth": 4,
+      "label": "80 KM",
+      "labelOffsetPx": [58, -16]
+    },
+    {
+      "id": "canal-spine-glow",
+      "style": "glow_arc",
+      "waypoints": [
+        [-79.92, 9.35],
+        [-79.80, 9.12],
+        [-79.56, 8.92]
+      ],
+      "startSec": 5.4,
+      "drawDurationSec": 1.4,
+      "endSec": 12.8,
+      "fadeOutSec": 0.5,
+      "color": "#FACC15",
+      "strokeWidth": 6
+    },
+    {
+      "id": "gulf-to-asia-lng",
+      "style": "glow_arc",
+      "waypoints": [
+        [-91.0, 27.5],
+        [-84.5, 20.5],
+        [-79.8, 9.1],
+        [-142.0, 6.0],
+        [-195.0, 14.0],
+        [-238.0, 29.0]
+      ],
+      "startSec": 15.6,
+      "drawDurationSec": 2.6,
+      "endSec": 19.8,
+      "fadeOutSec": 0.4,
+      "color": "#FACC15",
+      "strokeWidth": 5
+    }
+  ],
+  "radars": [
+    {
+      "id": "el-nino-drought-radar",
+      "lon": -79.88,
+      "lat": 9.14,
+      "startSec": 23.6,
+      "endSec": 27.2,
+      "color": "#EF4444",
+      "maxRadiusPx": 165,
+      "ringCount": 3,
+      "periodSec": 1.15
+    }
+  ],
+  "queues": [
+    {
+      "id": "atlantic-queue",
+      "from": [-79.92, 9.39],
+      "to": [-79.86, 9.57],
+      "count": 6,
+      "startSec": 30.2,
+      "intervalSec": 0.12,
+      "endSec": 37.6,
+      "primaryColor": "#FACC15",
+      "alternateColor": "#FFFFFF",
+      "dotRadiusPx": 8
+    },
+    {
+      "id": "pacific-queue",
+      "from": [-79.53, 8.89],
+      "to": [-79.42, 8.68],
+      "count": 7,
+      "startSec": 30.4,
+      "intervalSec": 0.12,
+      "endSec": 37.6,
+      "primaryColor": "#FACC15",
+      "alternateColor": "#FFFFFF",
+      "dotRadiusPx": 8
+    }
+  ],
+  "labels": [
+    {
+      "id": "ocean-atlantic",
+      "text": "ĐẠI TÂY DƯƠNG",
+      "lon": -79.85,
+      "lat": 10.65,
+      "startSec": 5.5,
+      "endSec": 8.0,
+      "color": "#FFFFFF",
+      "fontSizePx": 30
+    },
+    {
+      "id": "ocean-pacific",
+      "text": "THÁI BÌNH DƯƠNG",
+      "lon": -79.85,
+      "lat": 7.45,
+      "startSec": 6.4,
+      "endSec": 12.5,
+      "color": "#FFFFFF",
+      "fontSizePx": 30
+    },
+    {
+      "id": "country-us",
+      "text": "MỸ",
+      "lon": -99.0,
+      "lat": 39.0,
+      "startSec": 12.8,
+      "endSec": 19.6,
+      "color": "#FFFFFF",
+      "fontSizePx": 32
+    },
+    {
+      "id": "country-china",
+      "text": "TRUNG QUỐC",
+      "lon": -256.0,
+      "lat": 35.0,
+      "startSec": 14.5,
+      "endSec": 19.6,
+      "color": "#FFFFFF",
+      "fontSizePx": 30
+    },
+    {
+      "id": "region-asia",
+      "text": "CHÂU Á",
+      "lon": -242.0,
+      "lat": 25.0,
+      "startSec": 17.5,
+      "endSec": 19.6,
+      "color": "#FACC15",
+      "fontSizePx": 26
+    },
+    {
+      "id": "lock-gatun",
+      "text": "ÂU GATUN",
+      "lon": -79.92,
+      "lat": 9.27,
+      "startSec": 21.4,
+      "endSec": 37.6,
+      "color": "#FFFFFF",
+      "fontSizePx": 24
+    },
+    {
+      "id": "lock-miraflores",
+      "text": "ÂU MIRAFLORES",
+      "lon": -79.59,
+      "lat": 8.99,
+      "startSec": 21.6,
+      "endSec": 37.6,
+      "color": "#FFFFFF",
+      "fontSizePx": 24
+    },
+    {
+      "id": "lake-gatun",
+      "text": "HỒ GATUN",
+      "lon": -79.90,
+      "lat": 9.14,
+      "startSec": 22.8,
+      "endSec": 37.6,
+      "color": "#FACC15",
+      "fontSizePx": 28
+    },
+    {
+      "id": "el-nino-alert",
+      "text": "EL NIÑO",
+      "lon": -79.68,
+      "lat": 9.48,
+      "startSec": 23.6,
+      "endSec": 27.2,
+      "color": "#EF4444",
+      "fontSizePx": 30,
+      "pulse": true
+    },
+    {
+      "id": "wait-3-weeks",
+      "text": "CHỜ 3 TUẦN",
+      "lon": -79.72,
+      "lat": 9.31,
+      "startSec": 30.8,
+      "endSec": 33.8,
+      "color": "#EF4444",
+      "fontSizePx": 28,
+      "pulse": true
+    }
+  ],
+  "cards": [
+    {
+      "id": "hook-5m",
+      "type": "hero_number",
+      "text": "$5.000.000",
+      "startSec": 0.15,
+      "endSec": 2.15,
+      "topPercent": 24
+    },
+    {
+      "id": "global-trade-kpi",
+      "type": "kpi_countup",
+      "title": "KÊNH ĐÀO PANAMA GÁNH",
+      "subtitle": "THƯƠNG MẠI TOÀN CẦU",
+      "fromValue": 0,
+      "toValue": 6,
+      "decimals": 0,
+      "suffix": "%",
+      "countDurationSec": 1.4,
+      "startSec": 7.6,
+      "endSec": 12.4,
+      "topPercent": 21
+    },
+    {
+      "id": "ships-per-day-bar",
+      "type": "comparison_bar",
+      "title": "LƯỢT TÀU QUA KÊNH MỖI NGÀY",
+      "bars": [
+        {
+          "label": "Đầu năm",
+          "valueText": "~40",
+          "ratio": 0.92,
+          "color": "#FACC15",
+          "delaySec": 0.15
+        },
+        {
+          "label": "Bây giờ",
+          "valueText": "32",
+          "ratio": 0.72,
+          "color": "#EF4444",
+          "delaySec": 0.65
+        }
+      ],
+      "startSec": 26.9,
+      "endSec": 30.1,
+      "topPercent": 22
+    },
+    {
+      "id": "auction-price-line",
+      "type": "line_chart",
+      "title": "GIÁ ĐẤU MỘT SUẤT QUA KÊNH",
+      "lineColor": "#EF4444",
+      "points": [
+        { "xRatio": 0.12, "yRatio": 0.84, "label": "150K $", "revealDelaySec": 0.1 },
+        { "xRatio": 0.48, "yRatio": 0.72, "label": "1 TRIỆU $", "revealDelaySec": 0.8 },
+        { "xRatio": 0.86, "yRatio": 0.24, "label": "5 TRIỆU $", "isClimax": true, "revealDelaySec": 1.6 }
+      ],
+      "startSec": 33.7,
+      "endSec": 37.7,
+      "topPercent": 21
+    },
+    {
+      "id": "budget-share-kpi",
+      "type": "kpi_countup",
+      "title": "MỖI 1$ NGÂN SÁCH PANAMA",
+      "subtitle": "ĐẾN TỪ CON KÊNH",
+      "fromValue": 0,
+      "toValue": 20,
+      "decimals": 0,
+      "suffix": "¢",
+      "countDurationSec": 1.4,
+      "startSec": 38.6,
+      "endSec": 42.4,
+      "topPercent": 22
+    }
+  ],
+  "sfxCues": [
+    { "timeSec": 0.15, "sfxId": "sub_boom", "volumeDb": -11 },
+    { "timeSec": 0.85, "sfxId": "whoosh", "volumeDb": -12 },
+    { "timeSec": 2.45, "sfxId": "soft_tick", "volumeDb": -14 },
+    { "timeSec": 5.20, "sfxId": "pop", "volumeDb": -14 },
+    { "timeSec": 7.60, "sfxId": "cash_chime", "volumeDb": -13 },
+    { "timeSec": 12.60, "sfxId": "whoosh", "volumeDb": -12 },
+    { "timeSec": 15.60, "sfxId": "soft_tick", "volumeDb": -14 },
+    { "timeSec": 19.60, "sfxId": "whoosh", "volumeDb": -12 },
+    { "timeSec": 23.60, "sfxId": "radar_ping", "volumeDb": -13 },
+    { "timeSec": 26.90, "sfxId": "pop", "volumeDb": -13 },
+    { "timeSec": 30.20, "sfxId": "foghorn_swell", "volumeDb": -12 },
+    { "timeSec": 33.80, "sfxId": "soft_tick", "volumeDb": -14 },
+    { "timeSec": 35.30, "sfxId": "cash_chime", "volumeDb": -12 },
+    { "timeSec": 38.60, "sfxId": "sub_boom", "volumeDb": -12 }
+  ]
+}
