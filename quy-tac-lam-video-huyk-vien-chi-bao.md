@@ -358,6 +358,8 @@ Mọi video xuất bản trên kênh đều sử dụng chung **1 clip Outro chu
      4. `podcast-stacked-typo` (`chu-xep-tang-podcast.mp4`)
      5. `vox-paper-collage` (`vox-bao-bill-gates.mp4`)
      6. `geo-map-explainer` (`ban-do-panama.mp4`)
+   - **Skill `A4`** (`.agents/skills/A4/SKILL.md`) — Bộ skill sản xuất trực tiếp trên CapCut Desktop v9.9.0 (`1080×1920 @ 30fps`) cho video A4 sản phẩm vàng/bạc/đá chế tác & showroom HuyK:
+     1. `moissanite-craft-showcase` (Approved `2 - bông tai moissanite`, `26.23s`, `20` cut @ `1.20s` ASL — nhịp 4 hồi Product Trio → Chế tác tốc độ cao → Sản phẩm xen kẽ HuyK tư vấn → Outro `Kéo vào` + `WhooshCartoon`, Thumbnail 4 lớp `Tách` + chữ xanh `#00ff18` `UTM Bebas` + CLI `build_a4_moissanite_draft.mjs` & `validate_a4_capcut_draft.mjs`)
 13. **Quy chuẩn cỡ chữ lớn — Dễ đọc cho tệp khách nữ tài chính `25–44+` (Cấm tuyệt đối kiểu chữ nhỏ Obsidian pills / 3 hộp nhỏ / thẻ trích dẫn chữ bé):**
     - Tệp khách xem chính là phụ nữ `25–44` tuổi, đặc biệt nhóm nữ lớn tuổi có tài chính xem trên điện thoại — **rất lười đọc chữ bé, thẻ nhiều chữ hay hiệu ứng chữ mờ nhạt**.
     - **Cấm dùng** các mẫu `ObsidianDebate` chữ nhỏ (`pill 20–28px`, sơ đồ `3` ô khung viền mỏng `process_flow_nodes`, thẻ trích dẫn dài chữ nhỏ `dark_quote_card`, chữ mờ từng từ `opacity < 0.85`, hoặc nhãn phụ `< 38px`).

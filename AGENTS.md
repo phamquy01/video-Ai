@@ -52,3 +52,5 @@ Always follow these workspace rules for every video production, editing, and Rem
   4. `podcast-stacked-typo` — Cloned from `chu-xep-tang-podcast.mp4` reflective stacked-typography podcast short.
   5. `vox-paper-collage` — Cloned from `vox-bao-bill-gates.mp4` Vox investigative newspaper collage explainer.
   6. `geo-map-explainer` — Cloned from `ban-do-panama.mp4` Web Mercator satellite map documentary short.
+- **`A4`** (`.agents/skills/A4/SKILL.md`) — CapCut Desktop v9.9.0 production suite (`1080×1920 @ 30fps`) for HuyK gold/silver & craft showcase shorts edited directly inside CapCut drafts:
+  1. `moissanite-craft-showcase` — Cloned from approved `2 - bông tai moissanite` (`26.23s`, `20` body cuts @ `1.20s` ASL): 4-Act Product Hook Trio → Rapid Craft Montage (`STOCK ALL` / `ONLY HUYK`) → Sparkle ↔ HuyK Showroom Consultation → Finale, 4-layer Thumbnail (`Tách` linear mask + HuyK cutout underneath orange `@ Huyk` sidebar + green `#00ff18` `UTM Bebas` title), `"Kéo vào"` Outro transition + dual SFX, continuous original VO offset, plus `build_a4_moissanite_draft.mjs` and `validate_a4_capcut_draft.mjs`.
