@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0.0",
+  "style": "knowledge-step-hook",
+  "description": "Reference A1 Knowledge/Authority blueprint (1080x1920 @ 30fps, 1-frame thumb, 5s pure B-roll opener, 1.1x host +10% zoom, stepped 3-tier Text Hook, UTM Bebas 5.0pt subtitles).",
+  "project": {
+    "draftName": "1 - kiến thức vàng bạc mẫu",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "thumbDurationUs": 33333
+  },
+  "thumbnail": {
+    "baseLayer": {
+      "key": "B1",
+      "srcStartUs": 0,
+      "scale": 1.0,
+      "transform": { "x": 0.0, "y": 0.0 }
+    },
+    "overlays": [
+      {
+        "path": "E:/Khung/HUYK - Mê Kim Hoàn (1).png",
+        "name": "HUYK - Mê Kim Hoàn (1).png",
+        "type": "photo",
+        "width": 1080,
+        "height": 1920,
+        "scale": 1.0,
+        "transform": { "x": 0.0, "y": -0.32 }
+      }
+    ],
+    "title": {
+      "text": "ĐỪNG NHẦM BẠC S925",
+      "fontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM Bebas.ttf",
+      "fontSize": 12.5,
+      "colorHex": "#FFE629",
+      "transform": { "x": 0.0, "y": -0.35 }
+    }
+  },
+  "mediaCatalog": {
+    "HOST": {
+      "path": "D:/K4/T12/1/sample_host_1080x1920.mp4",
+      "name": "sample_host_1080x1920.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 25000000,
+      "hasAudio": true,
+      "type": "video"
+    },
+    "B1": {
+      "path": "D:/K4/T12/1/broll_silver_hallmark.mp4",
+      "name": "broll_silver_hallmark.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 8000000,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "B2": {
+      "path": "D:/K4/T12/1/broll_silver_smelt.mp4",
+      "name": "broll_silver_smelt.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 9000000,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "B3": {
+      "path": "D:/K4/T12/1/broll_silver_polish.mp4",
+      "name": "broll_silver_polish.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 7500000,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "B4": {
+      "path": "D:/K4/T12/1/broll_silver_acid_test.mp4",
+      "name": "broll_silver_acid_test.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 8500000,
+      "hasAudio": false,
+      "type": "video"
+    }
+  },
+  "bodySegments": [
+    { "role": "broll", "key": "B1", "srcStartUs": 200000, "srcDurUs": 2500000, "tgtDurUs": 2500000 },
+    { "role": "broll", "key": "B2", "srcStartUs": 500000, "srcDurUs": 2600000, "tgtDurUs": 2600000 },
+    { "role": "host", "key": "HOST", "srcStartUs": 5610000, "srcDurUs": 3300000, "tgtDurUs": 3000000, "speed": 1.1, "scale": 1.1 },
+    { "role": "broll", "key": "B3", "srcStartUs": 0, "srcDurUs": 2400000, "tgtDurUs": 2400000 },
+    { "role": "broll", "key": "B4", "srcStartUs": 1000000, "srcDurUs": 2800000, "tgtDurUs": 2800000 },
+    { "role": "host", "key": "HOST", "srcStartUs": 14630000, "srcDurUs": 2750000, "tgtDurUs": 2500000, "speed": 1.1, "scale": 1.1 }
+  ],
+  "voiceSegments": [
+    {
+      "key": "HOST",
+      "srcStartUs": 0,
+      "srcDurUs": 16830000,
+      "tgtStartUs": 33333,
+      "tgtDurUs": 15300000,
+      "speed": 1.1,
+      "volume": 1.0
+    }
+  ],
+  "bgm": {
+    "path": "C:/Users/dochu/Desktop/nhạc nền/Little Things  (Adrián Berenguer)  Sheet music- link in bio.mp4",
+    "name": "Little Things BGM",
+    "durUs": 60000000,
+    "srcStartUs": 0,
+    "tgtStartUs": 33333,
+    "volume": 0.14
+  },
+  "subtitleStyle": {
+    "fontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM Bebas.ttf",
+    "fontSize": 5.0,
+    "y": -0.48
+  },
+  "textHookStyle": {
+    "leadFontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/SVN-Qalisha Signature Serif.otf",
+    "keywordFontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/DTPhudu-Black.otf"
+  },
+  "textHooks": [
+    {
+      "endUs": 2533333,
+      "tiers": [
+        {
+          "role": "lead",
+          "text": "Đừng nhìn mỗi triện",
+          "startUs": 33333,
+          "fontSize": 10.2,
+          "colorHex": "#FFFFFF",
+          "transform": { "x": 0.0, "y": 0.34 },
+          "animation": { "name": "Chữ rõ dần" }
+        },
+        {
+          "role": "keyword",
+          "text": "S925 MÀ TIN",
+          "startUs": 766666,
+          "fontSize": 16.0,
+          "colorHex": "#FFE629",
+          "transform": { "x": 0.0, "y": 0.19 },
+          "animation": { "name": "Trượt lên" }
+        },
+        {
+          "role": "keyword",
+          "text": "NẾU CHƯA BIẾT LÕI",
+          "startUs": 1433333,
+          "fontSize": 14.8,
+          "colorHex": "#E085D4",
+          "transform": { "x": 0.0, "y": 0.04 },
+          "animation": { "name": "Thu phóng mờ" }
+        }
+      ]
+    }
+  ],
+  "subtitles": [
+    { "startUs": 33333, "durUs": 2500000, "text": "ĐỪNG NHÌN TRIỆN S925 MÀ TIN" },
+    { "startUs": 2533333, "durUs": 2600000, "text": "NHIỀU MÓN CHỈ MẠ BẠC NGOÀI" },
+    { "startUs": 5133333, "durUs": 3000000, "text": "HUYK CHỈ CÁCH KIỂM TRA LÕI" },
+    { "startUs": 8133333, "durUs": 2400000, "text": "SOI VẾT CẮT VÀ ĐỘ ĐẶC" },
+    { "startUs": 10533333, "durUs": 2800000, "text": "BẠC THẬT KHÔNG BONG LỚP MẠ" },
+    { "startUs": 13333333, "durUs": 2500000, "text": "LƯU LẠI ĐỂ MUA KHÔNG THIỆT" }
+  ]
+}
