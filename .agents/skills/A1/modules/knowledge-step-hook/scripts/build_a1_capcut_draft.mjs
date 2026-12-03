@@ -1131,37 +1131,40 @@ export function buildA1DraftPackage(config, options = {}) {
     return localId;
   };
 
-  const thumbDurUs = config.project?.thumbDurationUs ?? FRAME_US;
-  if (thumbDurUs !== FRAME_US) {
+  const skipThumb = config.thumbnail === null || Boolean(config.project?.skipThumbnail);
+  const thumbDurUs = skipThumb ? 0 : (config.project?.thumbDurationUs ?? FRAME_US);
+  if (!skipThumb && thumbDurUs !== FRAME_US) {
     warnings.push(`A1 expects 1-frame thumbnail (${FRAME_US} us), got ${thumbDurUs} us.`);
   }
 
   const tracks = [];
   let trackIdx = 0;
 
-  // Track 0: 1-frame Thumb BG + straight-cut B-roll & 1.1x Talking Head
+  // Track 0: Optional 1-frame Thumb BG + straight-cut B-roll & 1.1x Talking Head
   const track0Segments = [];
-  const thumbBase = resolveMediaSpec(config, config.thumbnail.baseLayer);
-  const thumbBaseLocalId = ensureMetaVideoEntry(thumbBase);
-  const thumbBaseMat = createVideoMaterialObj(nextUuid, { ...thumbBase, localMaterialId: thumbBaseLocalId });
-  materials.videos.push(thumbBaseMat);
-  const thumbCover = calcCoverScale(thumbBase.width, thumbBase.height);
-  track0Segments.push(
-    makeVideoSegment(materials, nextUuid, {
-      materialId: thumbBaseMat.id,
-      srcStartUs: config.thumbnail.baseLayer.srcStartUs ?? 0,
-      srcDurUs: thumbDurUs,
-      tgtStartUs: 0,
-      tgtDurUs: thumbDurUs,
-      volume: 0.0,
-      speed: 1.0,
-      scale: config.thumbnail.baseLayer.scale ?? thumbCover,
-      transform: config.thumbnail.baseLayer.transform || { x: 0.0, y: 0.0 },
-      renderIndex: 0,
-      trackRenderIndex: trackIdx,
-      desc: 'A1-Thumb-Base',
-    })
-  );
+  if (!skipThumb) {
+    const thumbBase = resolveMediaSpec(config, config.thumbnail.baseLayer);
+    const thumbBaseLocalId = ensureMetaVideoEntry(thumbBase);
+    const thumbBaseMat = createVideoMaterialObj(nextUuid, { ...thumbBase, localMaterialId: thumbBaseLocalId });
+    materials.videos.push(thumbBaseMat);
+    const thumbCover = calcCoverScale(thumbBase.width, thumbBase.height);
+    track0Segments.push(
+      makeVideoSegment(materials, nextUuid, {
+        materialId: thumbBaseMat.id,
+        srcStartUs: config.thumbnail.baseLayer.srcStartUs ?? 0,
+        srcDurUs: thumbDurUs,
+        tgtStartUs: 0,
+        tgtDurUs: thumbDurUs,
+        volume: 0.0,
+        speed: 1.0,
+        scale: config.thumbnail.baseLayer.scale ?? thumbCover,
+        transform: config.thumbnail.baseLayer.transform || { x: 0.0, y: 0.0 },
+        renderIndex: 0,
+        trackRenderIndex: trackIdx,
+        desc: 'A1-Thumb-Base',
+      })
+    );
+  }
 
   let cursorUs = thumbDurUs;
   let totalBrollUs = 0;
@@ -1540,12 +1543,15 @@ export function buildA1DraftPackage(config, options = {}) {
     if (vSpeed > 1.1001 && !config.project?.allowCustomSpeedOver11) {
       throw new Error(`A1 Rule 5 violation: voice segment #${vi + 1} speed ${vSpeed} exceeds 1.1x`);
     }
-    const vLocalId = ensureMetaVideoEntry(vSpec);
+    const isAudioOnly = (vSpec.type || '').toLowerCase() === 'audio';
+    const vLocalId = isAudioOnly
+      ? ensureMetaAudioEntry(vSpec, 'music')
+      : ensureMetaVideoEntry(vSpec);
     voiceAudioSegs.push(
       addAudioMaterialAndSegment(materials, nextUuid, {
         uniqueId: vCfg.uniqueId || md5Hex(vSpec.path),
-        type: 'video_original_sound',
-        name: (vSpec.name || path.basename(vSpec.path)).replace(/\.[^.]+$/, ''),
+        type: isAudioOnly ? 'extract_music' : 'video_original_sound',
+        name: vSpec.name || path.basename(vSpec.path),
         durUs: vSpec.durUs,
         path: vSpec.path,
         localMaterialId: vLocalId,

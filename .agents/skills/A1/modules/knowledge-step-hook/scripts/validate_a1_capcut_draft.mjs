@@ -26,11 +26,13 @@ const FIRST_FIVE_SEC_US = 5_000_000;
 const MAX_BROLL_CUT_US = 3_000_000;
 
 function parseArgs(argv) {
-  const args = {};
+  const args = { allowNoThumb: false, allowPureBroll: false };
   for (let i = 2; i < argv.length; i += 1) {
     const flag = argv[i];
     if (flag === '--draft') args.draft = argv[++i];
     else if (flag === '--meta') args.meta = argv[++i];
+    else if (flag === '--allow-no-thumb') args.allowNoThumb = true;
+    else if (flag === '--allow-pure-broll') args.allowPureBroll = true;
     else if (flag === '--help' || flag === '-h') args.help = true;
     else throw new Error(`Unknown CLI flag: ${flag}`);
   }
@@ -57,7 +59,8 @@ function getEffectiveSpeed(seg, matById) {
   return speedMat?.speed ?? seg.speed ?? 1.0;
 }
 
-export function validateA1Draft(draft, meta = null) {
+export function validateA1Draft(draft, meta = null, options = {}) {
+  const { allowNoThumb = false, allowPureBroll = false } = options;
   const errors = [];
   const warnings = [];
 
@@ -99,13 +102,15 @@ export function validateA1Draft(draft, meta = null) {
     return { ok: false, errors, warnings, summary: {} };
   }
 
-  const thumbSeg = track0.segments[0];
-  const thumbDurUs = thumbSeg.target_timerange?.duration ?? 0;
-  if (thumbSeg.target_timerange?.start !== 0 || Math.abs(thumbDurUs - FRAME_US) > 2) {
+  const firstSeg = track0.segments[0];
+  const hasThumb = /^A1-Thumb-Base/i.test(firstSeg.desc || '') || (firstSeg.target_timerange?.duration ?? 0) === FRAME_US;
+  const thumbDurUs = hasThumb ? (firstSeg.target_timerange?.duration ?? 0) : 0;
+  if (!allowNoThumb && (firstSeg.target_timerange?.start !== 0 || Math.abs(thumbDurUs - FRAME_US) > 2)) {
     errors.push(
-      `A1 requires 1-frame Thumbnail (0..${FRAME_US} us) on Track 0[0], got ${thumbSeg.target_timerange?.start}..${thumbDurUs}`
+      `A1 requires 1-frame Thumbnail (0..${FRAME_US} us) on Track 0[0], got ${firstSeg.target_timerange?.start}..${firstSeg.target_timerange?.duration}`
     );
   }
+  const bodyStartIndex = hasThumb ? 1 : 0;
 
   for (let i = 1; i < track0.segments.length; i += 1) {
     const prevEnd =
@@ -123,7 +128,7 @@ export function validateA1Draft(draft, meta = null) {
   const brollReuse = new Map();
   let prevBrollPath = null;
 
-  for (let i = 1; i < track0.segments.length; i += 1) {
+  for (let i = bodyStartIndex; i < track0.segments.length; i += 1) {
     const seg = track0.segments[i];
     const mat = matById.get(seg.material_id);
     const speed = getEffectiveSpeed(seg, matById);
@@ -269,9 +274,12 @@ export function validateA1Draft(draft, meta = null) {
   // Voice audio track validation
   const audioTracks = tracks.filter((t) => t.type === 'audio');
   const audioSegs = audioTracks.flatMap((t) => t.segments || []);
-  const voiceSegs = audioSegs.filter((s) => matById.get(s.material_id)?.type === 'video_original_sound');
+  const voiceSegs = audioSegs.filter((s) => {
+    const t = matById.get(s.material_id)?.type;
+    return t === 'video_original_sound' || t === 'extract_music';
+  });
   if (voiceSegs.length === 0) {
-    errors.push('Missing voice audio track (video_original_sound)');
+    errors.push('Missing voice audio track (video_original_sound / extract_music)');
   } else {
     for (let i = 0; i < voiceSegs.length; i += 1) {
       const vs = voiceSegs[i];
@@ -283,6 +291,10 @@ export function validateA1Draft(draft, meta = null) {
         errors.push(`Voice seg[${i}] must have is_tone_modify === false`);
       }
     }
+  }
+
+  if (allowPureBroll && hostCount === 0) {
+    // Pure B-roll mode explicitly allowed
   }
 
   if (meta) {
@@ -318,7 +330,10 @@ function main() {
   const draft = JSON.parse(fs.readFileSync(path.resolve(args.draft), 'utf8'));
   const meta = args.meta ? JSON.parse(fs.readFileSync(path.resolve(args.meta), 'utf8')) : null;
 
-  const result = validateA1Draft(draft, meta);
+  const result = validateA1Draft(draft, meta, {
+    allowNoThumb: args.allowNoThumb,
+    allowPureBroll: args.allowPureBroll,
+  });
   console.log('SUMMARY:', JSON.stringify(result.summary));
   if (result.warnings.length > 0) {
     console.warn('WARNINGS:\n' + result.warnings.map((w) => `  - ${w}`).join('\n'));
