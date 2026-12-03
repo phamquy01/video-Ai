@@ -26,10 +26,10 @@ Exact speed, framing, B-roll, stepped Text Hook (`Text Hook bậc thang`), subti
 - **Forbidden:** Rewriting lines, changing meaning, deleting intentional emphasis repeats, clipping first/last words, or causing audio glitches/distortion.
 
 ### Talking-Head Framing (`+10%` Zoom Rule)
-- Every segment showing the speaker's face applies **`+10%` zoom** over its `9:16` full-cover scale:
-  $$\text{talkingScale} = \max\left(\frac{1080}{w},\ \frac{1920}{h}\right) + 0.10$$
-  - Example: `1080×1920` (`coverScale = 1.00`) -> **`1.10`** (`110%`).
-  - Example: `16:9` zoomed to cover (`coverScale = 1.89`) -> **`1.98–1.99`** (`198–199%`).
+- Every segment showing the speaker's face applies **`+10%` zoom** over its `9:16` CapCut canvas-fit cover scale (in CapCut Desktop, `scale = 1.0` fits any `9:16` clip at `100%` canvas cover; non-`9:16` clips require `coverScale = max(1080/(w*fit), 1920/(h*fit))` where `fit = min(1080/w, 1920/h)`):
+  $$\text{talkingScale} = \text{coverScale} + 0.10$$
+  - Example: `1080×1920` or `720×1280` (`coverScale = 1.00`) -> **`1.10`** (`110%`).
+  - Example: `16:9` (`1920×1080`) zoomed to cover (`coverScale = 3.16`) -> **`3.26`** (`326%`).
 - Must cover **`100%` of `1080 × 1920`** with **zero black bars**, balanced composition, and no clipped head/forehead.
 
 ---
@@ -48,11 +48,11 @@ Exact speed, framing, B-roll, stepped Text Hook (`Text Hook bậc thang`), subti
 
 ### Domain & Source Priority
 1. **Literal Knowledge Match:** Show the exact jewelry type, gemstone, alloy, craft step, or comparison being spoken at that timestamp. Never show gold when discussing silver, never show Jadeite when discussing Hetian jade (except during explicit side-by-side comparison), and **never use HuyK – Viễn Chí Bảo branded products** as B-roll. If unsure, omit.
-2. **Source Priority:**
+2. **Source Priority (Market-Matched):**
    1. User-supplied B-roll folder.
    2. Clean unused clips in the raw shoot folder.
-   3. Commercial-safe stock from **Douyin (priority #1)** or **Xiaohongshu** (always ask user where to save downloads; inspect contact sheets via `read_file` to reject/crop burned-in Chinese text or watermarks).
-   - **Strictly Forbidden:** TikTok, YouTube, Facebook, or rival creator channels.
+   3. **TikTok Vietnam (Priority #1 for Vietnamese jewelry/wedding customs):** For topics tied to Vietnamese customs or local clasps (e.g., `kiềng cổ vàng 24K cưới`, `cô dâu trao vàng`, `kiềng chốt vặn / khuy cài`), source directly from Vietnamese creators/gold shops on TikTok Vietnam (`tikwm.com` clean non-watermarked download + visual QC sheet) so outfits and jewelry styles match Vietnamese viewers authentically.
+   4. **Douyin / Xiaohongshu:** Use for jadeite, global gemstone craft, or studio macro subjects where Chinese sources excel (inspect contact sheets via `read_file` to reject/crop burned-in Chinese text or watermarks).
 
 ---
 

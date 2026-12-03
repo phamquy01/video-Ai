@@ -102,7 +102,8 @@ function hexToRgbArray(hex) {
 
 function calcCoverScale(width, height) {
   if (!width || !height) return 1.0;
-  return Math.max(CANVAS_W / width, CANVAS_H / height);
+  const fit = Math.min(CANVAS_W / width, CANVAS_H / height);
+  return Math.max(CANVAS_W / (width * fit), CANVAS_H / (height * fit));
 }
 
 function resolveFontPath(preferredPath, candidateNames = []) {

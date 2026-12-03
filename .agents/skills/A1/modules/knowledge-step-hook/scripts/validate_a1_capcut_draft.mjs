@@ -135,7 +135,10 @@ export function validateA1Draft(draft, meta = null, options = {}) {
     const startUs = seg.target_timerange.start;
     const durUs = seg.target_timerange.duration;
     const scaleX = seg.clip?.scale?.x ?? 1.0;
-    const coverScale = mat?.width && mat?.height ? Math.max(1080 / mat.width, 1920 / mat.height) : 1.0;
+    const fitRatio = mat?.width && mat?.height ? Math.min(1080 / mat.width, 1920 / mat.height) : 1.0;
+    const coverScale = mat?.width && mat?.height
+      ? Math.max(1080 / (mat.width * fitRatio), 1920 / (mat.height * fitRatio))
+      : 1.0;
 
     if (scaleX < coverScale - 0.005) {
       errors.push(`Track 0 seg[${i}] scale ${scaleX} < full-frame cover ${coverScale.toFixed(3)}`);
