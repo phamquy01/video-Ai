@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "1.0.0",
+  "style": "moissanite-craft-showcase",
+  "description": "A4 CapCut draft for project 1204 (Bông tai khuyên cong dạ vũ bac S925 + canh che tac bac HuyK), keeping original VO+BGM @ srcStartUs=100000 and standard A4 thumbnail & 0716(1).mov Outro.",
+  "project": {
+    "draftName": "1204",
+    "draftId": "9367F2E9-314E-42c3-B663-DFCA602CC137",
+    "draftContentId": "A470AF8B-6080-47f8-9B8F-72751D7E6D07",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "thumbDurationUs": 66666,
+    "renderIndexTrackModeOn": true
+  },
+  "thumbnail": {
+    "durationUs": 66666,
+    "bgLayer": {
+      "track": 0,
+      "path": "d:/video AI/huyk-vien-chi-bao/assets/thumb_khuyen_cong.jpg",
+      "name": "thumb_khuyen_cong.jpg",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 10800000000,
+      "scale": 2.8,
+      "transform": {
+        "x": -1.3,
+        "y": -1.6
+      }
+    },
+    "heroLayer": {
+      "track": 1,
+      "path": "d:/video AI/huyk-vien-chi-bao/assets/thumb_khuyen_cong.jpg",
+      "name": "thumb_khuyen_cong.jpg",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 10800000000,
+      "scale": 1.05,
+      "transform": {
+        "x": 0.2,
+        "y": 0.58
+      },
+      "mask": {
+        "name": "Tách",
+        "resourceType": "linear",
+        "resourceId": "7374020197990011409",
+        "path": "C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/1068046536/4c6a0ef5de6a844342d40330e00c59eb",
+        "centerX": 0.023946670792564084,
+        "centerY": -0.7065401322867015,
+        "feather": 0.36,
+        "rotation": 0.0,
+        "width": 1.0,
+        "height": 1.0,
+        "roundCorner": 0.0,
+        "invert": false
+      }
+    },
+    "huykCutoutLayer": {
+      "track": 2,
+      "path": "E:/Ảnh THUM OK/t7pw4es0d9rmt0czkbcr18n64w_preview_0.png",
+      "name": "t7pw4es0d9rmt0czkbcr18n64w_preview_0.png",
+      "width": 842,
+      "height": 1500,
+      "durUs": 10800000000,
+      "scale": 0.75,
+      "transform": {
+        "x": 0.1,
+        "y": -0.26
+      }
+    },
+    "orangeSidebarLayer": {
+      "track": 3,
+      "path": "E:/Ảnh THUM OK/1786595976146_1764510047233368910_1764510047233368910_a5bfb9f6d6ff6c1543386e87d43c846e-Photoroom.png",
+      "name": "1786595976146_1764510047233368910_1764510047233368910_a5bfb9f6d6ff6c1543386e87d43c846e-Photoroom.png",
+      "width": 940,
+      "height": 1672,
+      "durUs": 10800000000,
+      "scale": 1.0,
+      "transform": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "title": {
+      "track": 5,
+      "text": "khuyên cong dạ vũ",
+      "fontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM Bebas.ttf",
+      "fontName": "UTM Bebas",
+      "fontSize": 13.0,
+      "colorHex": "#00ff18",
+      "colorRgb": [0.0, 1.0, 0.0941176488995552],
+      "strokeColorRgb": [0.0, 0.0, 0.0],
+      "strokeWidth": 0.0599999986588955,
+      "borderWidth": 0.08,
+      "transform": {
+        "x": 0.0925925925925926,
+        "y": -0.3645833333333333
+      }
+    }
+  },
+  "voiceover": {
+    "key": "VO",
+    "localId": "A5147010-2D04-46e4-AE19-7476A8BBCD52",
+    "srcStartUs": 100000,
+    "srcDurUs": 35866667,
+    "tgtStartUs": 66666,
+    "tgtDurUs": 35866667,
+    "volume": 1.0
+  },
+  "outro": {
+    "key": "OUTRO",
+    "tgtStartUs": 35933333,
+    "srcStartUs": 0,
+    "srcDurUs": 2233333,
+    "tgtDurUs": 2233333,
+    "volume": 1.0,
+    "transition": {
+      "name": "Kéo vào",
+      "effectId": "6724226861666144779",
+      "durationUs": 466666,
+      "path": "C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/6724226861666144779/4d5a316f2eae582e7d0604b47feb8c32"
+    },
+    "sfx": [
+      {
+        "name": "WhooshCartoon CTE02_88.2",
+        "path": "C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/music/3f571711043595f7100c74eb6c88ab39.mp3",
+        "effectId": "7571292748121573385",
+        "type": "sound",
+        "durUs": 533333,
+        "srcStartUs": 0,
+        "srcDurUs": 433333,
+        "tgtStartUs": 35699999,
+        "tgtDurUs": 433334,
+        "volume": 1.0
+      },
+      {
+        "name": "Các kiểu cài sẵn của tôi2",
+        "path": "E:/Stock huyk/xem điện thoại/JianyingPro Presets/Combination/Resources/4a631359eb9d678e41b8811d3d587d81.aac",
+        "effectId": "",
+        "type": "music",
+        "durUs": 533333,
+        "srcStartUs": 0,
+        "srcDurUs": 533333,
+        "tgtStartUs": 36399999,
+        "tgtDurUs": 533334,
+        "volume": 1.0
+      }
+    ]
+  },
+  "mediaCatalog": {
+    "VO": {
+      "path": "D:/K4/T12/3/A4 - bông tai khuyên cong dạ vũ/món quà sinh nhật tuổi 30 #K202 #a4 #bacnu #c #huykvienchibao.mp4",
+      "name": "món quà sinh nhật tuổi 30 #K202 #a4 #bacnu #c #huykvienchibao.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 37756000,
+      "hasAudio": true,
+      "type": "video"
+    },
+    "E5": {
+      "path": "D:/K4/T12/3/A4 - bông tai khuyên cong dạ vũ/鱼尾交叉耳环时尚气质耳饰#简约大气@企业号小助手 #耳饰 #首饰分享.mp4",
+      "name": "鱼尾交叉耳环时尚气质耳饰#简约大气@企业号小助手 #耳饰 #首饰分享.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 10355000,
+      "hasAudio": true,
+      "type": "video"
+    },
+    "E2": {
+      "path": "D:/K4/T12/3/A4 - bông tai khuyên cong dạ vũ/交叉款耳夹可以随意变化特别好看哦 日常又很百搭#耳环 #网红饰品 #首饰分享 #耳钉 #高级感穿搭.mp4",
+      "name": "交叉款耳夹可以随意变化特别好看哦 日常又很百搭#耳环 #网红饰品 #首饰分享 #耳钉 #高级感穿搭.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 9240000,
+      "hasAudio": true,
+      "type": "video"
+    },
+    "E0": {
+      "path": "D:/K4/T12/3/A4 - bông tai khuyên cong dạ vũ/#网红饰品 #女人 #耳环 #耳环控 #耳饰 #耳饰控 #耳饰分享 #美出高级感 #企业号小助手.mp4",
+      "name": "#网红饰品 #女人 #耳环 #耳环控 #耳饰 #耳饰控 #耳饰分享 #美出高级感 #企业号小助手.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 12978000,
+      "hasAudio": true,
+      "type": "video"
+    },
+    "E3": {
+      "path": "D:/K4/T12/3/A4 - bông tai khuyên cong dạ vũ/时尚气质#耳环 #时尚饰品 #首饰分享 #精美饰品 #你值得拥有 #总有一款适合你 #女人.mp4",
+      "name": "时尚气质#耳环 #时尚饰品 #首饰分享 #精美饰品 #你值得拥有 #总有一款适合你 #女人.mp4",
+      "width": 720,
+      "height": 1280,
+      "durUs": 7870000,
+      "hasAudio": true,
+      "type": "video"
+    },
+    "C_BUACAOSU": {
+      "path": "E:/Chế tác có Huyk/ONLY HUYK/14. Bua cao su/261010_ST_HK_Bua-cao-su_DTA01_1.mp4",
+      "name": "261010_ST_HK_Bua-cao-su_DTA01_1.mp4",
+      "width": 1440,
+      "height": 2560,
+      "durUs": 37570000,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_HKNUNG": {
+      "path": "E:/Chế tác có Huyk/ONLY HUYK/5. Nung/261010_ST_HK_Nung_DTA01_1.mp4",
+      "name": "261010_ST_HK_Nung_DTA01_1.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 10053991,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_DANHBONG": {
+      "path": "E:/Chế tác có Huyk/ONLY HUYK/10. Danh bong tay/261010_ST_HK_Danh-bong-tay_DTA01_10.mp4",
+      "name": "261010_ST_HK_Danh-bong-tay_DTA01_10.mp4",
+      "width": 1440,
+      "height": 2560,
+      "durUs": 23600000,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_DOBAC": {
+      "path": "E:/Chế tác có Huyk/STOCK ALL/1. Do bac/261010_ST_Do-bac_DTA01_11.mp4",
+      "name": "261010_ST_Do-bac_DTA01_11.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 7035011,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_NUNG": {
+      "path": "E:/Chế tác có Huyk/STOCK ALL/3. Nung/261010_ST_Nung_DTA01_2.mp4",
+      "name": "261010_ST_Nung_DTA01_2.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 56400000,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_NHUNGNUOC": {
+      "path": "E:/Chế tác có Huyk/STOCK ALL/21. Nhung nuoc/261010_ST_Nhung-nuoc_DTA01_1.mp4",
+      "name": "261010_ST_Nhung-nuoc_DTA01_1.mp4",
+      "width": 1440,
+      "height": 2560,
+      "durUs": 18552993,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_HKGANDA": {
+      "path": "E:/Chế tác có Huyk/ONLY HUYK/15. Gan da/261010_ST_HK_Gan-da_DTA01_10.mp4",
+      "name": "261010_ST_HK_Gan-da_DTA01_10.mp4",
+      "width": 1440,
+      "height": 2560,
+      "durUs": 31045011,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_MAYCAN": {
+      "path": "E:/Chế tác có Huyk/STOCK ALL/9. May can/261010_ST_May-can_DTA01_11.mp4",
+      "name": "261010_ST_May-can_DTA01_11.mp4",
+      "width": 1440,
+      "height": 2560,
+      "durUs": 10053991,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_GANDA_ALL": {
+      "path": "E:/Chế tác có Huyk/STOCK ALL/14. Gan da/261010_ST_Gan-da_DTA01_1.mp4",
+      "name": "261010_ST_Gan-da_DTA01_1.mp4",
+      "width": 1440,
+      "height": 2560,
+      "durUs": 23753991,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "C_BUASAT": {
+      "path": "E:/Chế tác có Huyk/ONLY HUYK/13. Bua sat/261010_ST_HK_Bua-sat_DTA01_1.mp4",
+      "name": "261010_ST_HK_Bua-sat_DTA01_1.mp4",
+      "width": 1440,
+      "height": 2560,
+      "durUs": 11238005,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "OUTRO": {
+      "path": "E:/Outtro/0716 (1).mov",
+      "name": "0716 (1).mov",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 2233333,
+      "hasAudio": true,
+      "type": "video"
+    }
+  },
+  "bodySegments": [
+    { "index": 1,  "key": "E5",         "role": "product_wear_sharp", "srcStartUs": 7500000,  "srcDurUs": 1500000, "tgtDurUs": 1500000 },
+    { "index": 2,  "key": "E2",         "role": "product_sparkle",    "srcStartUs": 2500000,  "srcDurUs": 1500000, "tgtDurUs": 1500000 },
+    { "index": 3,  "key": "E5",         "role": "product_put_on",     "srcStartUs": 4800000,  "srcDurUs": 1433333, "tgtDurUs": 1433333 },
+    { "index": 4,  "key": "E0",         "role": "product_macro_open", "srcStartUs": 7000000,  "srcDurUs": 1333334, "tgtDurUs": 1333334 },
+    { "index": 5,  "key": "C_BUACAOSU", "role": "craft_huyk_mallet",  "srcStartUs": 18000000, "srcDurUs": 1700000, "tgtDurUs": 1700000 },
+    { "index": 6,  "key": "C_HKNUNG",   "role": "craft_huyk_torch",   "srcStartUs": 4500000,  "srcDurUs": 1700000, "tgtDurUs": 1700000 },
+    { "index": 7,  "key": "C_DANHBONG", "role": "craft_bench_inspect","srcStartUs": 1500000,  "srcDurUs": 1200000, "tgtDurUs": 1200000 },
+    { "index": 8,  "key": "C_DOBAC",    "role": "craft_pour_silver",  "srcStartUs": 1600000,  "srcDurUs": 1000000, "tgtDurUs": 1000000 },
+    { "index": 9,  "key": "C_NUNG",     "role": "craft_melt_torch",   "srcStartUs": 37600000, "srcDurUs": 1233333, "tgtDurUs": 1233333 },
+    { "index": 10, "key": "C_NHUNGNUOC","role": "craft_beaker_dip",   "srcStartUs": 5600000,  "srcDurUs": 1866667, "tgtDurUs": 1866667 },
+    { "index": 11, "key": "C_HKGANDA",  "role": "craft_huyk_olive",   "srcStartUs": 4800000,  "srcDurUs": 2000000, "tgtDurUs": 2000000 },
+    { "index": 12, "key": "C_MAYCAN",   "role": "craft_rolling_mill", "srcStartUs": 2600000,  "srcDurUs": 1433333, "tgtDurUs": 1433333 },
+    { "index": 13, "key": "C_GANDA_ALL","role": "craft_stone_setting", "srcStartUs": 5800000,  "srcDurUs": 1833334, "tgtDurUs": 1833334 },
+    { "index": 14, "key": "C_BUASAT",   "role": "craft_steel_hammer", "srcStartUs": 5400000,  "srcDurUs": 1000000, "tgtDurUs": 1000000 },
+    { "index": 15, "key": "C_DANHBONG", "role": "craft_hand_polish",  "srcStartUs": 8000000,  "srcDurUs": 1033333, "tgtDurUs": 1033333 },
+    { "index": 16, "key": "E3",         "role": "product_pair_palm",  "srcStartUs": 0,        "srcDurUs": 1600000, "tgtDurUs": 1600000 },
+    { "index": 17, "key": "E3",         "role": "product_put_on",     "srcStartUs": 1800000,  "srcDurUs": 1566667, "tgtDurUs": 1566667 },
+    { "index": 18, "key": "E2",         "role": "product_wear_crisp", "srcStartUs": 7500000,  "srcDurUs": 1600000, "tgtDurUs": 1600000 },
+    { "index": 19, "key": "E0",         "role": "product_wear_pose",  "srcStartUs": 4400000,  "srcDurUs": 1600000, "tgtDurUs": 1600000 },
+    { "index": 20, "key": "E5",         "role": "product_wear_angle", "srcStartUs": 600000,   "srcDurUs": 1700000, "tgtDurUs": 1700000 },
+    { "index": 21, "key": "E3",         "role": "product_wear_glint", "srcStartUs": 4200000,  "srcDurUs": 1700000, "tgtDurUs": 1700000 },
+    { "index": 22, "key": "E0",         "role": "product_put_on_2",   "srcStartUs": 9000000,  "srcDurUs": 1600000, "tgtDurUs": 1600000 },
+    { "index": 23, "key": "E2",         "role": "product_wear_silk",  "srcStartUs": 4200000,  "srcDurUs": 1400000, "tgtDurUs": 1400000 },
+    { "index": 24, "key": "E5",         "role": "product_finale",     "srcStartUs": 2700000,  "srcDurUs": 1333333, "tgtDurUs": 1333333, "transitionKeoVao": true }
+  ],
+  "splitOverlays": [],
+  "subtitles": [
+    { "startUs": 216666,   "durUs": 900000,  "text": "sinh nhật tuổi 30" },
+    { "startUs": 1200000,  "durUs": 950000,  "text": "cô ấy không muốn nhận" },
+    { "startUs": 2166666,  "durUs": 900000,  "text": "một món quà thật đắt tiền" },
+    { "startUs": 3200000,  "durUs": 1300000, "text": "cô ấy chỉ muốn một đôi bông tai" },
+    { "startUs": 4566666,  "durUs": 1200000, "text": "mà mình có thể đeo thật lâu" },
+    { "startUs": 5866666,  "durUs": 900000,  "text": "ngày trước, cô ấy thích" },
+    { "startUs": 6800000,  "durUs": 750000,  "text": "những món trang sức thật nổi bật" },
+    { "startUs": 7600000,  "durUs": 1600000, "text": "càng to, càng lấp lánh, cô ấy càng thích" },
+    { "startUs": 9300000,  "durUs": 1500000, "text": "nhưng sau 10 năm" },
+    { "startUs": 10866666, "durUs": 1133334, "text": "khi đứng trước rất nhiều lựa chọn" },
+    { "startUs": 12066666, "durUs": 1500000, "text": "cô ấy lại chọn một đôi bông tai nhỏ" },
+    { "startUs": 13633333, "durUs": 1400000, "text": "thanh lịch và vừa đủ tinh tế" },
+    { "startUs": 15166666, "durUs": 533334,  "text": "tôi hỏi:" },
+    { "startUs": 15733333, "durUs": 1966667, "text": "sao lần này em không chọn đôi nổi bật hơn?" },
+    { "startUs": 17866666, "durUs": 1033334, "text": "cô ấy chỉ cười và nói:" },
+    { "startUs": 18966666, "durUs": 1100000, "text": "vì bây giờ, em không cần" },
+    { "startUs": 20133333, "durUs": 1800000, "text": "người khác nhìn thấy mình đẹp nữa" },
+    { "startUs": 22066666, "durUs": 1266667, "text": "em chỉ cần mỗi lần soi gương" },
+    { "startUs": 23366666, "durUs": 1100000, "text": "em thấy mình đẹp là được" },
+    { "startUs": 24500000, "durUs": 833333,  "text": "có lẽ tuổi tác chỉ là" },
+    { "startUs": 25366666, "durUs": 1233334, "text": "một biểu tượng của thời gian" },
+    { "startUs": 26666666, "durUs": 1466667, "text": "điều đáng giá hơn là sau mỗi năm" },
+    { "startUs": 28233333, "durUs": 1833333, "text": "chúng ta hiểu mình hơn một chút" },
+    { "startUs": 30133333, "durUs": 1866667, "text": "và có lẽ, trưởng thành chính là khi ta" },
+    { "startUs": 32066666, "durUs": 1466667, "text": "không còn chọn thứ khiến người khác trầm trồ" },
+    { "startUs": 33566666, "durUs": 2233334, "text": "mà chọn thứ khiến chính mình thấy hạnh phúc" }
+  ],
+  "subtitleStyle": {
+    "fontSize": 5.0,
+    "colorRgb": [1.0, 1.0, 1.0],
+    "strokeColorRgb": [0.0, 0.0, 0.0],
+    "strokeWidth": 0.10000000149011612,
+    "y": -0.46875,
+    "language": "vi-VN",
+    "groupId": "vi-VN_1796187596815"
+  }
+}
