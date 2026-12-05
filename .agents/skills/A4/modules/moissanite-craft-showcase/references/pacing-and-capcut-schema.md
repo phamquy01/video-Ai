@@ -38,10 +38,11 @@ Let external clean earring/product clips be:
 
 ## 2. CapCut Desktop v9.9.0 Schema Invariants
 
-### A. Flat Timeline vs Compound Clip (`Clip ghép1`)
-- In the original CapCut UI project `2 - bông tai moissanite`, the `20` body video cuts and `20` sliced VO+BGM segments were grouped inside a compound subdraft (`materials.drafts[0].draft` named `"Clip ghép1"`, duration `23,933,333 µs`), referenced from Track 0.
-- For programmatic editing and generation (`build_a4_moissanite_draft.mjs`), **laying the `20` body video cuts flat directly on Track 0 (`66,666..24,000,000 µs`) paired with one continuous muted-free `VO+BGM` audio segment on its dedicated audio track (`source_timerange.start = 100,000`, `target_timerange.start = 66,666`)** produces identical visual & acoustic output while allowing zero-friction timing tweaks, optional Track-1 Split-Screen masks, and cleaner validation.
-- `validate_a4_capcut_draft.mjs` automatically validates **both** schemas (unwrapping `materials.drafts[0].draft` whenever Track 0 contains a `combination` compound segment).
+### A. Flat Timeline vs Compound Clip (`Clip ghép1`) vs Preserve-Voice `Track 1` Overlay
+- **Compound Clip (`2 - bông tai moissanite` original):** The `20` body video cuts and `20` sliced VO+BGM segments were grouped inside a compound subdraft (`materials.drafts[0].draft` named `"Clip ghép1"`, duration `23,933,333 µs`), referenced from Track 0.
+- **Mode A — Flat Timeline (`build_a4_moissanite_draft.mjs`):** Laying the `20` body video cuts flat directly on Track 0 (`66,666..24,000,000 µs`) paired with one continuous `VO+BGM` audio segment on its dedicated audio track (`source_timerange.start = 100,000`, `target_timerange.start = 66,666`) produces identical output while allowing clean timing edits, Track-1 Split-Screen masks, and `validate_a4_capcut_draft.mjs` auditing (`Mode A` only).
+- **Mode B — Preserve-Voice `Track 1` Overlay (`build_1204_overlay.mjs`):** When an existing draft already contains the user's edited `Track 0` segments + original voice (`volume: 1.0`) and the request specifies **"giữ nguyên voice chỉ trám cảnh"**, NEVER replace `Track 0`. Keep `tracks[0]` 100% untouched (no Thumb/Outro/Subtitle injection unless requested), build **`Track 1`** (`type: "video"`, `flag: 2`, `render_index: 1`, `track_render_index: 1`, `volume: 0.0`) spanning `0..duration` cleanly aligned to `Track 0` Act boundaries, register new materials into `draft_meta_info.json` (`type: 0`), and generate fresh non-colliding UUIDs (`seedLabel`) so CapCut cache never loads stale paths from earlier drafts.
+- `validate_a4_capcut_draft.mjs` validates **Mode A** (flat and compound-clip) builds; **Mode B** drafts are verified directly by `Track 0` preservation + `Track 1` contiguity (`0..duration`) + resolved `material_id`s + `JSON.parse(chunks.join('\n'))`.
 
 ### B. Track Rendering Stack & `extra_material_refs`
 Always set `render_index_track_mode_on: true` at the draft root and assign monotonic `track_render_index` (`0, 1, 2, ...`):
@@ -66,7 +67,9 @@ Verification against audited drafts:
 - `2 - bông tai moissanite` Track 1 Thumb (`s = 1.05, ty = 0.58, centerY = -0.7065401322867015`) -> reveals `seamFrac ≈ 0.581`.
 - `2 - lắc tay tam sinh` Split-Screen `SEG01` (`s = 1.18, ty = 0.72, seamFrac = 0.46`) -> `centerY = -0.5423728813559322`.
 
-### D. Windows CapCut AppData Transfer Protocol
-1. Never invoke PowerShell filesystem commands on `C:\Users\<user>\AppData\Local\CapCut\...` (`Access is denied`). Use `read_file` / `write_file` / `edit_file` only.
-2. Because `write_file(Append: true)` inserts `\n` before appended text, `build_a4_moissanite_draft.mjs` splits `draft_content.json` strictly after `,` characters **outside JSON strings** (`<= 34 KB` per chunk) and validates `JSON.parse(chunks.join('\n'))` before finishing.
-3. After copying `draft_meta_info.json` and sequentially writing `dc_part_1..K` into `draft_content.json`, update `tm_duration` and `tm_draft_modified` for the draft's `draft_id` inside `root_meta_info.json`.
+### D. Windows CapCut AppData Transfer Protocol (Backup + `<= 15 KB` 1-in-1 Audit)
+1. **Mandatory Pre-Edit Backup:** Always back up the untouched `draft_content.json` and `draft_meta_info.json` to `scratch/orig_<draft>/` before editing any project under `C:\Users\<user>\AppData\Local\CapCut\...`.
+2. Never invoke PowerShell filesystem commands on `C:\Users\<user>\AppData\Local\CapCut\...` (`Access is denied`). Use `read_file` / `write_file` / `edit_file` only.
+3. Because `write_file(Append: true)` inserts `\n` before appended text and large writes risk silent payload truncation, split `draft_content.json` strictly after `,` characters **outside JSON strings** at **`<= 15,000 bytes` (`~15 KB`)** per chunk (`dc_part_1.txt..dc_part_N.txt`) and verify `JSON.parse(chunks.join('\n'))` succeeds before writing.
+4. **1-in-1 Turn Transfer:** Copy `draft_meta_info.json` (`Overwrite: true`), write `dc_part_1.txt` (`Overwrite: true`), then append `dc_part_2..N` via `write_file(Append: true)` **strictly 1 chunk per turn** keeping only the single next chunk in flight (`write dc_part_k` + `read dc_part_{k+1}` verbatim; never re-type or batch multiple chunks).
+5. **Post-Write Audit & Sync:** Immediately read back `AppData/.../draft_content.json` via `read_file` to verify total line count === `N`, clean line-to-line continuity, closing `"fps":{"num":0,"den":1}}}`, and intact `tracks` (never dropped VO/audio/text tracks). Finally update `tm_duration` and `tm_draft_modified` in `root_meta_info.json`.

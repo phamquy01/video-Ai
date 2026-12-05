@@ -63,10 +63,15 @@ Visually verified from `2 - bông tai moissanite/draft_cover.jpg`: orange brand 
 
 ---
 
-## 5. Verified HuyK `E:\` Stock Library Directory Index
+## 5. Verified HuyK `E:\` Stock Library & Market Sourcing Rules
 
 Verified on disk for quick lookup when curating future `A4` jewelry commercials:
 
+- **`E:/Chế tác VCB VN/<Loại sản phẩm>/`** (**Category-Specific Full Sequential Craft Library — Clean of Chinese Bench Tags, `HUYK - VIENCHIBAO` branded**):
+  - Example: `E:/Chế tác VCB VN/Bông tai/B000355_Bông Tai Tròn S925 Đính Đá Moissanite 5li/260528_CTX_B000355_Bông Tai Tròn S925 Đính Đá Moissanite 5li_DTA06/` (`1. Do bac/`, `2. Kho bac/`, `3. Do bac ra khuon/`, `4. Can bac/`, `9. Cua khuon bong tai/`, `11. Dap sau kho/`, `22. Han noi truc bong tai/`, `28. Mai canh/`, `29. Mai nham/`, ...).
+  - **Strict Rule:** Match product category (`Bông tai` -> only earrings), take ALL cuts from **one single SKU folder** in strictly increasing step order, and stop before stone-setting/polishing if the substitute SKU differs from the hero design.
+- **TikTok Vietnam Priority (Local Customs & Wedding Gold):**
+  - For Vietnamese jewelry customs (`kiềng cổ 24K`, `cô dâu trao vàng`, `kiềng chốt vặn / khuy cài`), source external clips from **TikTok Vietnam** (`tikwm.com` clean non-watermarked download + contact-sheet QC) instead of Douyin/Xiaohongshu.
 - **`E:/Chế tác có Huyk/ONLY HUYK/`** (HuyK physically crafting in frame):
   `1. Thiet ke 3D`, `2. Ve thiet ke`, `3. Do nguyen lieu`, `4. Ngam san pham`, `5. Nung`, `6. Cua`, `7. Kim be`, `8. Sap`, `9. Chinh kinh hien vi`, `10. Danh bong tay`, `11. Danh bong may`, `12. Danh dau`, `13. Bua sat`, `14. Bua cao su`, `15. Gan da`, `16. Thuoc do dien tu`, `17. Do size`, `18. Dua`, `19. Dun phen`, `20. Nhung nuoc`, `21. Kho`, `22. Ke comba`, `23. Cat bac`, `24. Keo soi`, `25. Lau`, `28. Lay dau may`, `29. Mai bong nhan`, `30. Xi bac`, `31. Bat den`, `32. Dinh hinh`, `33. Han`.
 - **`E:/Chế tác có Huyk/STOCK ALL/`** (Macro workshop craft processes):
