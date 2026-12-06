@@ -524,26 +524,48 @@ function addTextMaterialObj(materials, nextUuid, opts) {
   const strokeWidth = opts.strokeWidth ?? borderWidth;
   const fontSize = opts.fontSize ?? (isSubtitle ? 5.0 : 15.0);
   const fontPath = opts.fontPath || '';
+  const useShadow = Boolean(opts.hasShadow);
+
+  const buildStyleEntry = (start, end, spanColorRgb, spanSize = fontSize) => {
+    const entry = {
+      fill: { content: { render_type: 'solid', solid: { color: spanColorRgb } } },
+      ...(fontPath ? { font: { path: fontPath, id: '' } } : {}),
+      size: spanSize,
+      useLetterColor: true,
+      range: [start, end],
+    };
+    if (strokeWidth > 0) {
+      entry.strokes = [
+        {
+          content: { render_type: 'solid', solid: { color: strokeColorRgb } },
+          width: strokeWidth,
+          mode: 0,
+        },
+      ];
+    }
+    return entry;
+  };
+
+  let styles;
+  if (Array.isArray(opts.spans) && opts.spans.length > 0) {
+    styles = opts.spans.map((sp) =>
+      buildStyleEntry(
+        sp.start,
+        sp.end,
+        sp.colorHex ? hexToRgbArray(sp.colorHex) : colorRgb,
+        sp.fontSize ?? fontSize
+      )
+    );
+  } else {
+    styles = [buildStyleEntry(0, opts.text.length, colorRgb, fontSize)];
+  }
 
   const contentPayload = {
     text: opts.text,
-    styles: [
-      {
-        fill: { content: { render_type: 'solid', solid: { color: colorRgb } } },
-        ...(fontPath ? { font: { path: fontPath, id: '' } } : {}),
-        strokes: [
-          {
-            content: { render_type: 'solid', solid: { color: strokeColorRgb } },
-            width: strokeWidth,
-            mode: 0,
-          },
-        ],
-        size: fontSize,
-        useLetterColor: true,
-        range: [0, opts.text.length],
-      },
-    ],
+    styles,
   };
+
+  const bgEnabled = Boolean(opts.background && (opts.background.alpha ?? 0) > 0);
 
   materials.texts.push({
     recognize_task_id: '',
@@ -572,7 +594,7 @@ function addTextMaterialObj(materials, nextUuid, opts) {
       source_platform: 0,
     },
     layer_weight: 1,
-    letter_spacing: 0.0,
+    letter_spacing: opts.letterSpacing ?? 0.0,
     text_curve: null,
     text_loop_on_path: false,
     offset_on_path: 0.0,
@@ -581,18 +603,18 @@ function addTextMaterialObj(materials, nextUuid, opts) {
     text_typesetting_paths: null,
     text_typesetting_paths_file: '',
     text_typesetting_path_index: 0,
-    line_spacing: 0.02,
-    has_shadow: false,
-    shadow_color: '',
-    shadow_alpha: 0.9,
-    shadow_smoothing: 0.45,
-    shadow_distance: 5.0,
+    line_spacing: opts.lineSpacing ?? 0.02,
+    has_shadow: useShadow,
+    shadow_color: useShadow ? (opts.shadowColor || '#000000') : '',
+    shadow_alpha: useShadow ? (opts.shadowAlpha ?? 0.55) : 0.9,
+    shadow_smoothing: useShadow ? (opts.shadowSmoothing ?? 0.65) : 0.45,
+    shadow_distance: useShadow ? (opts.shadowDistance ?? 4.0) : 5.0,
     shadow_point: { x: 0.6363961030678928, y: -0.6363961030678928 },
     shadow_angle: -45.0,
     shadow_thickness_projection_enable: false,
     shadow_thickness_projection_angle: 0.0,
     shadow_thickness_projection_distance: 0.0,
-    border_alpha: 1.0,
+    border_alpha: borderWidth > 0 ? 1.0 : 0.0,
     border_color: '#000000',
     border_width: borderWidth,
     border_mode: 0,
@@ -608,15 +630,15 @@ function addTextMaterialObj(materials, nextUuid, opts) {
     initial_scale: 1.0,
     font_url: '',
     typesetting: 0,
-    alignment: 1,
+    alignment: opts.alignment ?? 1,
     line_feed: 1,
     use_effect_default_color: true,
-    is_rich_text: false,
+    is_rich_text: Array.isArray(opts.spans) && opts.spans.length > 1,
     shape_clip_x: false,
     shape_clip_y: false,
     ktv_color: '',
     text_to_audio_ids: [],
-    bold_width: 0.0,
+    bold_width: opts.boldWidth ?? 0.0,
     italic_degree: opts.italicDegree ?? 0,
     underline: false,
     underline_width: 0.05,
@@ -632,14 +654,14 @@ function addTextMaterialObj(materials, nextUuid, opts) {
     operation_type: 0,
     recognize_type: 0,
     fonts: [],
-    background_color: '#000000',
-    background_alpha: 0.0,
-    background_style: 0,
-    background_round_radius: 0.0,
-    background_width: 0.14,
-    background_height: 0.14,
-    background_vertical_offset: 0.0,
-    background_horizontal_offset: 0.0,
+    background_color: bgEnabled ? (opts.background.color || '#0F1117') : '#000000',
+    background_alpha: bgEnabled ? (opts.background.alpha ?? 0.72) : 0.0,
+    background_style: bgEnabled ? (opts.background.style ?? 1) : 0,
+    background_round_radius: bgEnabled ? (opts.background.roundRadius ?? 0.4) : 0.0,
+    background_width: bgEnabled ? (opts.background.width ?? 0.24) : 0.14,
+    background_height: bgEnabled ? (opts.background.height ?? 0.22) : 0.14,
+    background_vertical_offset: bgEnabled ? (opts.background.verticalOffset ?? 0.0) : 0.0,
+    background_horizontal_offset: bgEnabled ? (opts.background.horizontalOffset ?? 0.0) : 0.0,
     background_fill: '',
     single_char_bg_enable: false,
     single_char_bg_color: '',
@@ -725,7 +747,64 @@ function addTextMaterialObj(materials, nextUuid, opts) {
   return { materialId: id, animId };
 }
 
+function buildGentleTextKeyframes(nextUuid, durUs, baseY, motionCfg) {
+  if (!motionCfg || durUs < 500_000) return [];
+  const kfs = [];
+  const fadeInUs = Math.min(motionCfg.fadeInUs ?? 280_000, Math.floor(durUs * 0.35));
+  const fadeOutUs = Math.min(motionCfg.fadeOutUs ?? 220_000, Math.floor(durUs * 0.3));
+  const slideY = motionCfg.slideY ?? 0.022;
+
+  const makePt = (offset, val) => ({
+    id: nextUuid(),
+    time_offset: Math.round(offset),
+    values: [Number(val.toFixed(4))],
+    curveType: 'Line',
+    graphID: '',
+    left_control: { x: 0, y: 0 },
+    right_control: { x: 0, y: 0 },
+  });
+
+  // Smooth fade-in -> hold -> fade-out
+  const alphaPts = [
+    makePt(0, 0.0),
+    makePt(fadeInUs * 0.5, 0.72),
+    makePt(fadeInUs, 1.0),
+  ];
+  if (fadeOutUs > 0 && durUs - fadeOutUs > fadeInUs + 100_000) {
+    alphaPts.push(
+      makePt(durUs - fadeOutUs, 1.0),
+      makePt(durUs - fadeOutUs * 0.45, 0.35),
+      makePt(durUs, 0.0)
+    );
+  }
+  kfs.push({
+    id: nextUuid(),
+    property_type: 'KFTypeAlpha',
+    material_id: '',
+    keyframe_list: alphaPts,
+  });
+
+  // Gentle micro slide-up into resting position
+  if (Math.abs(slideY) > 0.001) {
+    kfs.push({
+      id: nextUuid(),
+      property_type: 'KFTypePositionY',
+      material_id: '',
+      keyframe_list: [
+        makePt(0, baseY - slideY),
+        makePt(fadeInUs * 0.45, baseY - slideY * 0.25),
+        makePt(fadeInUs, baseY),
+      ],
+    });
+  }
+  return kfs;
+}
+
 function makeTextSegment(nextUuid, opts) {
+  const baseY = opts.transform?.y ?? 0.0;
+  const commonKeyframes = opts.gentleMotion
+    ? buildGentleTextKeyframes(nextUuid, opts.durUs, baseY, opts.gentleMotion)
+    : [];
   return {
     id: nextUuid(),
     source_timerange: null,
@@ -745,7 +824,7 @@ function makeTextSegment(nextUuid, opts) {
       scale: { x: 1.0, y: 1.0 },
       rotation: 0.0,
       rotation3d: [],
-      transform: { x: opts.transform?.x ?? 0.0, y: opts.transform?.y ?? 0.0 },
+      transform: { x: opts.transform?.x ?? 0.0, y: baseY },
       flip: { vertical: false, horizontal: false },
       alpha: 1.0,
     },
@@ -770,7 +849,7 @@ function makeTextSegment(nextUuid, opts) {
     template_id: '',
     enable_smart_color_adjust: false,
     template_scene: 'default',
-    common_keyframes: [],
+    common_keyframes: commonKeyframes,
     caption_info: null,
     responsive_layout: {
       enable: false,
@@ -1466,7 +1545,148 @@ export function buildA2DraftPackage(config, options = {}) {
     trackIdx += 1;
   }
 
-  // Stepped Text Hook ("Text Hook bậc thang"): 2-3 separate text tracks (one per tier)
+  // Modern Editorial Highlights (preferred over legacy stepped Text Hooks):
+  // Clean 2-track system: Track A = frosted pill chapter/context badge, Track B = crisp multi-color headline with gentle native fade+glide motion
+  const editorialHighlights = config.editorialHighlights || [];
+  if (editorialHighlights.length > 0) {
+    const badgeFont = resolveFontPath(
+      config.editorialStyle?.badgeFontPath,
+      ['UTM AvoBold.ttf', 'UTM Neo Sans IntelBold.ttf', 'UTM HelveBold.ttf', 'UTM Bebas.ttf']
+    );
+    const headlineFont = resolveFontPath(
+      config.editorialStyle?.headlineFontPath,
+      ['UTM HelveBold.ttf', 'UTM AvoBold.ttf', 'UTM Swiss CondensedBold.ttf', 'UTM Bebas.ttf']
+    );
+    const badgeSegs = [];
+    const headlineSegs = [];
+
+    for (let ei = 0; ei < editorialHighlights.length; ei += 1) {
+      const card = editorialHighlights[ei];
+      if (card.startUs < thumbDurUs) {
+        throw new Error(`EditorialHighlight #${ei + 1} startUs (${card.startUs}) precedes thumbnail end (${thumbDurUs})`);
+      }
+      if (card.endUs <= card.startUs) {
+        throw new Error(`EditorialHighlight #${ei + 1} endUs (${card.endUs}) <= startUs (${card.startUs})`);
+      }
+      const cardDurUs = card.endUs - card.startUs;
+
+      if (card.badge) {
+        const bText = String(card.badge).trim().toUpperCase();
+        const bMat = addTextMaterialObj(materials, nextUuid, {
+          kind: 'text',
+          text: bText,
+          fontPath: badgeFont,
+          fontSize: card.badgeSize ?? config.editorialStyle?.badgeSize ?? 4.6,
+          colorHex: card.badgeColorHex || '#F5D061',
+          borderWidth: 0.0,
+          strokeWidth: 0.0,
+          hasShadow: false,
+          letterSpacing: 0.08,
+          background: {
+            color: card.badgeBgColor || '#0E1016',
+            alpha: card.badgeBgAlpha ?? 0.76,
+            style: 1,
+            roundRadius: 0.42,
+            width: 0.24,
+            height: 0.24,
+          },
+          lineMaxWidth: 0.88,
+        });
+        badgeSegs.push(
+          makeTextSegment(nextUuid, {
+            materialId: bMat.materialId,
+            animId: bMat.animId,
+            startUs: card.startUs,
+            durUs: cardDurUs,
+            transform: card.badgeTransform || { x: 0.0, y: 0.43 },
+            renderIndex: 14100 + ei,
+            trackRenderIndex: trackIdx,
+            gentleMotion: { fadeInUs: 240_000, fadeOutUs: 200_000, slideY: 0.018 },
+            desc: `A2-Editorial-Badge-${ei + 1}`,
+          })
+        );
+      }
+
+      if (card.headline) {
+        const hText = String(card.headline).trim().toUpperCase();
+        const hDelay = Math.min(card.headlineDelayUs ?? 100_000, Math.floor(cardDurUs * 0.2));
+        const hStartUs = card.startUs + hDelay;
+        const hDurUs = card.endUs - hStartUs;
+        // Build multi-span highlights if accentText specified
+        let spans = null;
+        if (card.accentText) {
+          const needle = String(card.accentText).trim().toUpperCase();
+          const idx = hText.indexOf(needle);
+          if (idx >= 0) {
+            spans = [];
+            if (idx > 0) spans.push({ start: 0, end: idx, colorHex: card.headlineColorHex || '#FFFFFF' });
+            spans.push({ start: idx, end: idx + needle.length, colorHex: card.accentColorHex || '#FFE066' });
+            if (idx + needle.length < hText.length) {
+              spans.push({ start: idx + needle.length, end: hText.length, colorHex: card.headlineColorHex || '#FFFFFF' });
+            }
+          }
+        }
+        const hMat = addTextMaterialObj(materials, nextUuid, {
+          kind: 'text',
+          text: hText,
+          spans,
+          fontPath: headlineFont,
+          fontSize: card.headlineSize ?? config.editorialStyle?.headlineSize ?? 8.2,
+          colorHex: card.headlineColorHex || '#FFFFFF',
+          borderWidth: 0.032,
+          strokeWidth: 0.032,
+          hasShadow: true,
+          shadowColor: '#000000',
+          shadowAlpha: 0.55,
+          shadowSmoothing: 0.65,
+          shadowDistance: 4.0,
+          letterSpacing: 0.02,
+          lineSpacing: 0.06,
+          lineMaxWidth: 0.86,
+        });
+        headlineSegs.push(
+          makeTextSegment(nextUuid, {
+            materialId: hMat.materialId,
+            animId: hMat.animId,
+            startUs: hStartUs,
+            durUs: hDurUs,
+            transform: card.headlineTransform || { x: 0.0, y: 0.30 },
+            renderIndex: 14200 + ei,
+            trackRenderIndex: trackIdx + 1,
+            gentleMotion: { fadeInUs: 280_000, fadeOutUs: 220_000, slideY: 0.022 },
+            desc: `A2-Editorial-Headline-${ei + 1}`,
+          })
+        );
+      }
+    }
+
+    if (badgeSegs.length > 0) {
+      tracks.push({
+        id: nextUuid(),
+        type: 'text',
+        segments: badgeSegs,
+        flag: 0,
+        attribute: 0,
+        name: '',
+        is_default_name: true,
+      });
+      trackIdx += 1;
+    }
+    if (headlineSegs.length > 0) {
+      tracks.push({
+        id: nextUuid(),
+        type: 'text',
+        segments: headlineSegs,
+        flag: 0,
+        attribute: 0,
+        name: '',
+        is_default_name: true,
+      });
+      trackIdx += 1;
+    }
+  }
+
+  // Legacy Stepped Text Hook ("Text Hook bậc thang"): 2-3 separate text tracks (one per tier)
   const textHooks = config.textHooks || [];
   const maxTiers = textHooks.reduce((acc, h) => Math.max(acc, (h.tiers || []).length), 0);
   if (maxTiers > 3) {

@@ -49,10 +49,11 @@ Clean, speech-first **Knowledge / Authority** CapCut Desktop v9.9.0 (`1080 × 19
 
 ### Phase 3 — Source & Visually QC Straight-Cut Knowledge B-Roll (`CHỈ TRÁM SOURCE`)
 Consult [Style Bible](./references/style-bible.md):
-1. **Source Priority (`7.4`):**
-   1. User-supplied B-roll folder.
-   2. Clean unused footage in the raw shoot folder.
-   3. Commercial-safe stock from **Douyin (priority #1)** and **Xiaohongshu** — **ask where to save downloaded files** (and note sources if needed).
+1. **Source Priority (`7.4` — 100% Fresh, Zero Recycled Videos):**
+   1. User-supplied B-roll folder for the **current** project.
+   2. Clean unused footage in the current project's raw shoot folder.
+   3. Freshly sourced commercial-safe stock from **Douyin (priority #1)** and **Xiaohongshu** tailored literally to EVERY spoken sentence/detail (e.g., dipping a silver needle into a soup bowl, Qing imperial silver plaque, real XRF spectrometer) — **ask where to save downloaded files** (and note sources if needed).
+   - **STRICTLY AVOID recycling old B-roll clips previously used in other HuyK videos** (e.g. `E:\Source ngẫu nhiên\` or older `D:\K4\T9..T11\` project folders).
    - **NEVER source from TikTok, YouTube, Facebook, or other creators' channels** for A2 knowledge videos.
 2. **Keyword & Domain Accuracy (`7.1`):**
    - Cut to the exact object, material, tool action, or comparison right when its spoken keyword arrives.
@@ -72,13 +73,17 @@ Consult [Style Bible](./references/style-bible.md):
 1. **Host `+10%` Zoom (`Rule 6`):** Add **`+10%` (`+0.10`)** on top of the `9:16` full-bleed cover scale (e.g., `1.00 -> 1.10`; `1.89 -> 1.98–1.99`). Ensure `100%` frame coverage with zero black borders and natural headroom (never crop face/forehead).
 2. **`1`-Frame Opening Thumbnail (`0 .. 33,333 µs`):** Build the `1`-frame Main Channel (`@ Huyk kim hoàn & đá quý`) or Secondary Channel (`HUYK - Mê Kim Hoàn`) thumbnail on Frame 0 before starting the `1.1x` body at `33,333 µs`.
 
-### Phase 5 — Build `UTM Bebas` Subtitles & Stepped `Text Hook bậc thang`
+### Phase 5 — Build `UTM Bebas` Subtitles & Modern Editorial Highlight Callouts
 1. **Mandatory Speech Subtitles (`Rule 8.1`):**
    - Created **after** cutting and `1.1x` speed-up:
    - Font `UTM Bebas` (`UTM Bebas.ttf` / `UTM-Bebas.ttf`), **`ALL CAPS`**, White **`#FFFFFF`**, black stroke (`width: 0.10`), **`has_shadow: false`**, no background box, **`font_size: 5.0`**, **`<= 7–8` words per line**, centered at **`y = -0.48`**.
    - Proofread jewelry terminology (`HuyK`, `24K`, `S925`, `Phỉ Thúy`, `Hòa Điền`…) without changing spoken meaning.
-2. **Stepped `Text Hook bậc thang` (`2–3` separate text tracks):**
-   - Word-timestamped stepped lines over opening hook & key section transitions (`border_width: 0.032`, `check_flag: 15`, `has_shadow: false`, `ruchang_fav` animation; uses `SVN-Qalisha Signature Serif.otf` + `DTPhudu-Black.otf` when installed, or clean `UTM Bebas.ttf` italic/upright fallback with report disclosure if missing on disk; **never** `timesbi.ttf`).
+2. **Modern Editorial Highlight Callouts (`editorialHighlights` — Default Preferred over Legacy Stepped Text Hooks):**
+   - Replaces dated 3-tier diagonal stepped yellow/pink text with a clean, lightweight, effortless-to-read 2-track editorial system highlighting key story beats & facts:
+     - **Track A — Frosted Pill Context/Chapter Badge (`y ≈ 0.43`):** Dark translucent rounded pill (`background_style: 1`, `#0E1016`, `alpha: 0.76`, `round_radius: 0.42`, zero border), `UTM AvoBold.ttf`, `4.6pt`, warm champagne gold `#F5D061`, `letter_spacing: 0.08`.
+     - **Track B — Crisp Multi-Color Key-Fact Headline (`y ≈ 0.30`):** `UTM HelveBold.ttf` (`8.0–8.8pt`), crisp White `#FFFFFF` with key emphasis words highlighted in warm gold `#FFE066` / coral `#FF7B72` / mint `#7BF1A8` via CapCut multi-span `styles`, subtle stroke `0.032` + soft shadow (`alpha: 0.55`, `smoothing: 0.65`, `distance: 4.0`).
+     - **Lightweight Native Motion (`common_keyframes`):** Gentle `0.24–0.28s` fade-in (`KFTypeAlpha: 0 -> 1`) + subtle micro glide-up (`KFTypePositionY: y-0.022 -> y`) and `0.20–0.22s` fade-out — 100% native CapCut keyframes with zero missing effect cache.
+   - *(Legacy `textHooks` stepped 2–3 tiers remain backward-compatible only if explicitly requested.)*
 
 ### Phase 6 — Layer BGM (If Needed), Build & Validate Package
 1. Check if the voice file already has BGM mixed in; if pre-mixed, **do NOT add a second BGM track**. Otherwise add a subtle instrumental bed from `C:\Users\dochu\Desktop\nhạc nền` (`volume: 0.12–0.16`).

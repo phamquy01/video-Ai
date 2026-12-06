@@ -248,27 +248,30 @@ export function validateA2Draft(draft, meta = null, options = {}) {
     }
   }
 
-  // Stepped Text Hook tracks (flag: 0, non-thumb)
+  // Editorial Highlight / Stepped Text Hook tracks (flag: 0, non-thumb)
   const hookTracks = textTracks.filter(
     (t) =>
       t.flag === 0 &&
       (t.segments || []).some((s) => (s.target_timerange?.start ?? 0) >= thumbDurUs - 2)
   );
-  if (hookTracks.length < 2) {
-    warnings.push(`Expected >= 2 separate Text Hook tier tracks, found ${hookTracks.length}`);
+  if (hookTracks.length < 1) {
+    warnings.push(`Expected >= 1 Editorial Highlight / Text Hook track, found ${hookTracks.length}`);
   }
   for (let hi = 0; hi < hookTracks.length; hi += 1) {
     for (let si = 0; si < hookTracks[hi].segments.length; si += 1) {
       const seg = hookTracks[hi].segments[si];
       const mat = matById.get(seg.material_id);
+      const isEditorial = /^A2-Editorial-/i.test(seg.desc || '');
       if (/timesbi\.ttf/i.test(mat?.font_path || '') || /timesbi\.ttf/i.test(mat?.content || '')) {
         errors.push(`TextHook track[${hi}].seg[${si}] uses banned font timesbi.ttf`);
       }
-      if (mat?.has_shadow !== false) {
-        errors.push(`TextHook track[${hi}].seg[${si}] must have has_shadow === false`);
-      }
-      if (Math.abs((mat?.border_width ?? -1) - 0.032) > 0.002) {
-        errors.push(`TextHook track[${hi}].seg[${si}] expected border_width 0.032, got ${mat?.border_width}`);
+      if (!isEditorial) {
+        if (mat?.has_shadow !== false) {
+          errors.push(`TextHook track[${hi}].seg[${si}] must have has_shadow === false`);
+        }
+        if (Math.abs((mat?.border_width ?? -1) - 0.032) > 0.002) {
+          errors.push(`TextHook track[${hi}].seg[${si}] expected border_width 0.032, got ${mat?.border_width}`);
+        }
       }
       if (mat?.check_flag !== 15) {
         errors.push(`TextHook track[${hi}].seg[${si}] expected check_flag 15, got ${mat?.check_flag}`);
