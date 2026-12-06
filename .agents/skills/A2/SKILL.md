@@ -1,68 +1,64 @@
 ---
 name: A2
 description: >-
-  Master vertical 9:16 video production skill suite for HuyK Viễn Chí Bảo A2
-  storytelling, cultural luxury, celebrity jewelry, investigative editorial,
-  geopolitical map, and reflective podcast shorts. Consolidates all 6 cloned
-  video styles under ./modules/ (oriental-luxury-multi-skill,
-  luxury-motif-heritage, obsidian-editorial-debate, podcast-stacked-typo,
-  vox-paper-collage, geo-map-explainer) with automated bandpass PCM host
-  lip-sync, ±0.10s voice-pause auditing, moving video backdrops, single-focal-
-  point no-redundant-subtitle layouts, and strict-TypeScript Remotion 4.0
-  templates. Use whenever the user asks to create an A2 video, clone/add a new
-  style into skill A2, or apply any of the 6 cloned HuyK video styles.
+  Master vertical 9:16 (1080×1920, 30 fps) production skill suite for HuyK –
+  Viễn Chí Bảo A2 Knowledge/Authority CapCut Desktop direct-edit videos (VIDEO
+  A2 – CHỈ TRÁM SOURCE) AND cloned storytelling/editorial Remotion modules.
+  Primary CapCut workflow (capcut-knowledge-authority): speech cleanup first
+  (0.15s/0.25s natural breaths), 1.1x host video & voice (is_tone_modify:
+  false) with +10% talking-head zoom (100% cover, zero black bars), ~70%
+  full-screen straight-cut B-roll matching spoken keywords (1.0x, volume: 0.0,
+  100% B-roll in first 5s after 1-frame thumbnail, 1–3s/cut, <=2 uses/source,
+  zero PIP/collage/arrows/transitions/SFX, Douyin & Xiaohongshu commercial
+  sources only — never TikTok/YouTube/Facebook or VCB products), UTM Bebas
+  5.0pt ALL CAPS #FFFFFF subtitles at y=-0.48 (<=7–8 words/line), and stepped
+  Text Hooks. Also houses all 6 cloned Remotion storytelling modules under
+  ./modules/. Use whenever the user invokes /A2, asks to edit an A2 CapCut
+  project, or applies an A2 style.
 ---
 
-# Skill A2 — HuyK Viễn Chí Bảo Multi-Style Video Production Suite
+# Skill A2 — HuyK Viễn Chí Bảo Knowledge/Authority CapCut Editor & Storytelling Suite
 
-Consolidated production skill housing all `6` cloned vertical `9:16` (`1080 × 1920`, `30 fps`, `48 kHz`) video styles for the **A2** storytelling track. Each style lives as a self-contained module under `./modules/<module-name>/` with its own `MODULE.md`, `references/`, `scripts/`, and `examples/`.
-
----
-
-## Included Modules (`./modules/`)
-
-| # | Module | Cloned From | Best Used For | Guide |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | `oriental-luxury-multi-skill` | Approved Tập 03 v7 (`huyk-sao-hoa-ngu-ngoc-phi-thuy.mp4`) | Preserved v4 7-sequence multi-skill storytelling upgraded to 100% unique direct-subject real jewelry B-roll (`39/39` zero-repeat clips), decoupled steady same-subject `titleGroups`, `hideCutout: true` over real gem centerpieces, zero bottom subtitles, and automated PCM host lip-sync | [MODULE.md](./modules/oriental-luxury-multi-skill/MODULE.md) |
-| **2** | `luxury-motif-heritage` | `1974` Elsa Peretti Tiffany Teardrop earring explainer | Iconic jewelry/horology motif origins: Velvet Noir & Midnight Hydro canvases, split-horizon straddling headline, archival press video/image card, progressive SVG vector contours, water-to-metal morphs, 4-quadrant DNA, rolling year odometers | [MODULE.md](./modules/luxury-motif-heritage/MODULE.md) |
-| **3** | `obsidian-editorial-debate` | `nguoi-noi-tieng-2.mp4` dark editorial debate | Structured intellectual & value breakdowns: obsidian grid + moving video backdrops, numbered Champagne Gold beats (`01 — ...`), `9` dark-glass diagram templates (metric/video cards, scale bars, 3-node flows, quote boxes, timelines), feathered full-headroom speaker splits | [MODULE.md](./modules/obsidian-editorial-debate/MODULE.md) |
-| **4** | `podcast-stacked-typo` | `chu-xep-tang-podcast.mp4` | Poetic cultural reflections & intimate talking-head cuts: lowercase tight-tracked stacked kinetic typography (*chữ xếp tầng* Hero + Micro rows), live-action B-roll cross-dissolves, fullscreen `cam_a` with `top_shelf` text | [MODULE.md](./modules/podcast-stacked-typo/MODULE.md) |
-| **5** | `vox-paper-collage` | `vox-bao-bill-gates.mp4` | Investigative journalism, business & macro breakdowns: archival newsprint canvas, mastheads, grayscale white-bordered cutouts, tilted red stamps, ink-axis bar charts, torn-edge clippings, full-red punch cards | [MODULE.md](./modules/vox-paper-collage/MODULE.md) |
-| **6** | `geo-map-explainer` | `ban-do-panama.mp4` | Geopolitical, trade & supply-chain explainers: continuous Web Mercator satellite fly-to choreography, country/water polygon highlights, glowing route arcs, radar alerts, glassmorphism KPI cards | [MODULE.md](./modules/geo-map-explainer/MODULE.md) |
+Primary **CapCut Desktop v9.9.0 (`1080 × 1920`, `30 fps`)** direct-edit skill for **HuyK – Viễn Chí Bảo** **`VIDEO A2 – CHỈ TRÁM SOURCE`** (Knowledge & Authority jewelry/gemstone videos), alongside the `6` cloned Remotion storytelling modules under `./modules/`.
 
 ---
 
-## Core Production Workflow (Applies to All A2 Videos)
+## 1. Primary Workflow — CapCut Knowledge/Authority (`capcut-knowledge-authority`)
 
-1. **Respect Explicit Source Allowlists:** Use ONLY the exact source files requested by the user (e.g., `voice.MP3` + `huyk nói ok.mp4`); ignore all other files in the source folder.
-2. **Audit Voice Phrase Timestamps (`±0.10s`) & Auto-Map Host Lip-Sync (`0–14ms`):**
-   Run the bundled PCM analyzer before drafting any timeline:
-   ```bash
-   node ".agents/skills/A2/modules/oriental-luxury-multi-skill/scripts/sync_host_to_voice.mjs" \
-     --voice "<path/to/voice.MP3>" \
-     --host "<path/to/huyk nói ok.mp4>" \
-     --slice-out "<public_dir>/<project>/huyk_ok" \
-     --manifest "<scratch_dir>/sync_manifest.json"
-   ```
-   Listen to `10–30s` voice slices via `read_file` alongside the detected speech pauses so every visual cut, list node, trait, quadrant, and scale bar triggers on the exact spoken syllable.
-3. **Select & Combine Modules Deliberately:** Read only the `MODULE.md` files for the modules needed by the script's tone (you do NOT need to force every module into one video).
-4. **Enforce Approved A2 Quality Invariants:**
-   - **Single Visual Focal Point:** Disable redundant bottom subtitles (`captions: []`, `subtitles: []`) on any scene that already displays focal headlines, diagrams, progressive word-glow cards, or stacked typography.
-   - **Mature Affluent Mobile Readability (`25–44+`, High-Contrast Big Type Only):** For HuyK luxury jewelry buyer reels targeting women aged `25–44+`, **BAN** tiny `< 38px` Obsidian pills, cramped 3-box wireframe flows (`process_flow_nodes`), small multi-line `dark_quote_card` blocks, and faded/dim word-by-word text (`opacity < 0.85`). Use crisp `80–124px` `Roboto Condensed 800` `1–2` line headlines (`2–4` words/line, `100%` opacity, secondary badges `>= 44px`) synced 1:1 to spoken phrases over bright `45/55` split-screen or full-luminance B-roll.
-   - **100% Direct Literal Subject Match & `1:1` Clip Uniqueness (`<= 1` occurrence per clip):** Source real live-action jewelry footage matching the spoken material (jadeite for jadeite, gold for gold, silver for silver — zero generic nature fillers like lotus/waterfalls/leaves). Visually inspect multi-frame contact sheets via `read_file` to reject Douyin/XHS burned-in Chinese text, price tags, watermarks, or sponsor logos, and maintain a strict `1:1` unique visual budget so zero B-roll or backdrop shots repeat across the timeline.
-   - **Decoupled Steady Subject Titles (`titleGroups`) & Clean Gem Overlays (`hideCutout: true`):** Keep subject names/kickers stationary across multi-angle cuts of the same person, and set `hideCutout: true` with crisp `textShadow` whenever a graphic scene already has a real gemstone centered in `backdropClips`.
-   - **High-Motion Visuals (`~2.0–3.2s` ASL):** Pair live-action jewelry & atmospheric video (`backdropClips`, radial vignette) and video cards (`photoVideoSrc`, `cardVideoSrc`) — zero static matte-black holds and zero off-topic stock tropes.
-   - **Remotion `<OffthreadVideo>` Clock Reset:** Wrap every mid-Sequence `<OffthreadVideo>` inside `<Sequence from={clipStartFrame} layout="none">` to guarantee zero frozen frames and `0ms` lip-sync.
-   - **Full Host Hair Headroom:** `FeatheredSpeakerLayer` `top: '40%'`, `objectPositionY: '54%'`, top feather ending at `26%`; `SplitHorizonHook` host `objectPosition: '50% 56%'`; Podcast `cam_a` text in `top_shelf`.
-   - **Pre-Mixed Voice BGM Check:** If `voice.MP3` already contains music, mix ONLY subtle transition micro-SFX (`-16 dB` to `-20 dB`) with `alimiter` (`max_volume <= -0.5 dB`).
-5. **Validate, Type-Check & Visually QC:**
-   - Run `node ".agents/skills/A2/modules/oriental-luxury-multi-skill/scripts/validate_multiskill_timeline.mjs" --manifest "<storyboard.json>"`.
-   - Run `.\node_modules\.bin\tsc.cmd --noEmit` (`0` errors) and inspect rendered QC stills via `read_file` before exporting the final `1080 × 1920 @ 30 fps` H.264 MP4.
+When the user asks to edit or build an **A2** video inside **CapCut Desktop** (e.g., `/A2`), ALWAYS follow [`./modules/capcut-knowledge-authority/MODULE.md`](./modules/capcut-knowledge-authority/MODULE.md):
+
+1. **Pre-Edit Sync, Disk Check & Backup (`Rules 1–3`):**
+   - Read `root_meta_info.json` and save untouched backups of `draft_content.json` + `draft_meta_info.json` to `scratch/orig_<draft>/` before editing so manual user cuts are preserved.
+   - Verify **100% of media & font files exist on disk** before reopening CapCut. Default BGM folder: `C:\Users\dochu\Desktop\nhạc nền` (do NOT layer a second BGM if voice audio already has music mixed in).
+   - Listen to audio slices via `read_file`; if audio cannot be heard, disclose in the report that cut points/text cues rely on transcript/subtitles.
+2. **Speech Cleanup & `1.1x` Speed First (`Rules 4–5`):**
+   - Trim excess silences, stumbles, retakes, and crew directions (`~0.15s` pre / `~0.25s` post natural breaths); **never** rewrite spoken words, alter meaning, delete intentional emphasis repeats, or clip syllables.
+   - Set **Host video & voice audio to `1.1x`** (`is_tone_modify: false`, never `> 1.1x` unless asked); keep **B-roll at `1.0x`**, **`volume: 0.0`**.
+   - Compute all subtitle, Text Hook, and B-roll timestamps **after** applying `1.1x` speed.
+3. **Host Track (`Rule 6`) & `1`-Frame Channel Thumbnail:**
+   - Apply **`+10%` zoom** over `9:16` full-frame cover scale (`1.00 -> 1.10`, `1.89 -> 1.98–1.99`); **`100%` frame fill (`1080 × 1920`)**, zero black bars, clean face/headroom.
+   - Place `1`-frame Thumbnail (`0 .. 33,333 µs`) for Main Channel (`@ Huyk kim hoàn & đá quý`, `E:\Ảnh THUM OK\`) or Secondary Channel (`HUYK - Mê Kim Hoàn`, `E:\Khung\`).
+4. **Full-Screen Straight-Cut B-Roll (`Rule 7: CHỈ TRÁM SOURCE`):**
+   - **Keyword & Domain Match (`7.1`):** Cut right on the spoken keyword. Never show gold when discussing silver, never show Jadeite (`Phỉ Thúy`) when discussing Hetian (`Hòa Điền`) unless comparing, and **never show HuyK – Viễn Chí Bảo branded products**.
+   - **Ratio & Pacing (`7.2`):** **`~70%` B-roll (`65–75%`)** / `~30%` Host; **first `5.0s` post-thumbnail (`33,333 .. 5,033,333 µs`) is `100%` B-roll**; Host at transitions/new points/CTA (`2–6s`, max `~10s` at closing CTA); every B-roll cut **`1.0 – 3.0s`** (`<= 3.0s`); **max `2` uses per source** (distinct angle/segment on 2nd use, never consecutive).
+   - **Clean Full-Frame Straight Cuts (`7.3`):** `100%` cover (`1080 × 1920`), zero black bars, **`100%` straight cuts** (`transitions: []`). **BAN** PIP, collage, paper mats/borders, B-roll cutouts, arrows/circles/KPIs, video slide/zoom animations, and flashy SFX. Still images (only if unavoidable): `100%` cover + optional `1.00 -> 1.05` subtle zoom.
+   - **Source Priority (`7.4`):** `1)` User B-roll folder -> `2)` Clean raw shoot footage -> `3)` Commercial-safe **Douyin (priority #1)** & **Xiaohongshu** (ask save folder; inspect contact sheets via `read_file` for zero burned-in Chinese text/watermarks). **NEVER** pull from TikTok, YouTube, Facebook, or rival channels.
+5. **Mandatory `UTM Bebas` Subtitles & Stepped `Text Hook bậc thang` (`Rule 8`):**
+   - **Subtitles (`8.1`):** Every sentence, `UTM Bebas` (`UTM Bebas.ttf` / `UTM-Bebas.ttf`), **`ALL CAPS`**, `#FFFFFF`, black stroke, `has_shadow: false`, no background box, **`font_size: 5.0`**, **`<= 7–8` words/line**, centered at **`y = -0.48`**; proofread terms (`HuyK`, `24K`, `S925`, `Phỉ Thúy`, `Hòa Điền`…).
+   - **Stepped Text Hooks (`8.2`):** `2–3` separate text tracks, word-timestamp staggered onset + shared exit, `border_width: 0.032`, `check_flag: 15`, `has_shadow: false`, `ruchang_fav` animation (`SVN-Qalisha Signature Serif.otf` + `DTPhudu-Black.otf`, or clean `UTM Bebas.ttf` fallback with report note if missing locally; never `timesbi.ttf`).
+6. **Build, Validate & `<= 15 KB` 1-in-1 AppData Write:**
+   - Run `build_a2_capcut_draft.mjs` (`--chunk-bytes 14500`) and `validate_a2_capcut_draft.mjs` (`0` errors), then write `dc_part_1..N.txt` sequentially (1 chunk per turn) via `write_file` and sync `root_meta_info.json`.
 
 ---
 
-## Adding Future Cloned Videos to `A2` (or Another Named Skill)
+## 2. Included Modules (`./modules/`)
 
-When the user asks to clone a new reference video or an approved finished video into **`A2`** (or another target skill name such as `A1`, `A3`, `B1`):
-1. Create `.agents/skills/<TargetSkill>/modules/<style-slug>/` containing `MODULE.md` (not `SKILL.md`, so only the parent skill registers cleanly), `references/`, `scripts/`, and `examples/`.
-2. Add a new row to the `Included Modules` table inside `.agents/skills/<TargetSkill>/SKILL.md` and update `AGENTS.md` + Section 10 of `quy-tac-lam-video-huyk-vien-chi-bao.md`.
+| # | Module | Engine | Purpose & Style | Guide |
+| :---: | :--- | :---: | :--- | :--- |
+| **1** | `capcut-knowledge-authority` | **CapCut Desktop v9.9.0** | **Primary A2 (`CHỈ TRÁM SOURCE`):** `1.1x` Host (`+10%` zoom) + `~70%` full-screen straight-cut Douyin/XHS B-roll (`5s` opener, `<=3.0s`/cut, `<=2x` reuse, zero PIP/transitions) + `UTM Bebas` `5.0pt` subtitles + stepped Text Hooks + `1`-frame Thumbnail | [MODULE.md](./modules/capcut-knowledge-authority/MODULE.md) |
+| **2** | `oriental-luxury-multi-skill` | Remotion 4.0 | Cloned Tập 03 v7 (`huyk-sao-hoa-ngu-ngoc-phi-thuy.mp4`): 7-sequence multi-skill luxury storytelling, 39/39 unique B-roll, steady `titleGroups`, PCM lip-sync | [MODULE.md](./modules/oriental-luxury-multi-skill/MODULE.md) |
+| **3** | `luxury-motif-heritage` | Remotion 4.0 | Cloned `1974` Elsa Peretti Tiffany Teardrop motif heritage explainer | [MODULE.md](./modules/luxury-motif-heritage/MODULE.md) |
+| **4** | `obsidian-editorial-debate` | Remotion 4.0 | Cloned `nguoi-noi-tieng-2.mp4` dark-glass numbered editorial breakdown | [MODULE.md](./modules/obsidian-editorial-debate/MODULE.md) |
+| **5** | `podcast-stacked-typo` | Remotion 4.0 | Cloned `chu-xep-tang-podcast.mp4` stacked kinetic typography podcast short | [MODULE.md](./modules/podcast-stacked-typo/MODULE.md) |
+| **6** | `vox-paper-collage` | Remotion 4.0 | Cloned `vox-bao-bill-gates.mp4` archival newsprint collage explainer | [MODULE.md](./modules/vox-paper-collage/MODULE.md) |
+| **7** | `geo-map-explainer` | Remotion 4.0 | Cloned `ban-do-panama.mp4` Web Mercator satellite map explainer | [MODULE.md](./modules/geo-map-explainer/MODULE.md) |

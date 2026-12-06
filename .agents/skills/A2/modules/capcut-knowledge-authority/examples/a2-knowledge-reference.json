@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "style": "capcut-knowledge-authority",
+  "description": "Reference A2 CapCut Knowledge/Authority blueprint (1080x1920 @ 30fps, 1-frame thumb, 5s pure B-roll opener, 1.1x host +10% zoom, <=3.0s Douyin/XHS B-roll cuts, stepped Text Hook, UTM Bebas 5.0pt subtitles).",
+  "project": {
+    "draftName": "5 - thử độc bằng bạc mẫu",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "thumbDurationUs": 33333
+  },
+  "thumbnail": {
+    "baseLayer": {
+      "key": "B1",
+      "srcStartUs": 0,
+      "scale": 1.0,
+      "transform": { "x": 0.0, "y": 0.0 }
+    },
+    "overlays": [
+      {
+        "path": "E:/Ảnh THUM OK/na5f4zw1qhrmr0czkbmsx665zw_preview_0.png",
+        "name": "huyk_cutout.png",
+        "type": "photo",
+        "width": 896,
+        "height": 1152,
+        "scale": 0.85,
+        "transform": { "x": 0.24, "y": -0.18 }
+      },
+      {
+        "path": "E:/Ảnh THUM OK/1786595976146_1764510047233368910_1764510047233368910_a5bfb9f6d6ff6c1543386e87d43c846e-Photoroom.png",
+        "name": "huyk_main_frame.png",
+        "type": "photo",
+        "width": 940,
+        "height": 1672,
+        "scale": 1.0,
+        "transform": { "x": 0.0, "y": 0.0 }
+      }
+    ],
+    "title": {
+      "text": "THỬ ĐỘC BẰNG BẠC",
+      "fontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM Bebas.ttf",
+      "fontSize": 13.0,
+      "colorHex": "#00FF18",
+      "transform": { "x": -0.05, "y": -0.34 }
+    }
+  },
+  "mediaCatalog": {
+    "HOST": {
+      "path": "D:/K4/T12/5/A2 - thử đọc bằng bạc/Sự thật về các tình tiết phim cổ trang_1080p.mp4",
+      "name": "Sự thật về các tình tiết phim cổ trang_1080p.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 20720000,
+      "hasAudio": true,
+      "type": "video"
+    },
+    "VOICE": {
+      "path": "D:/K4/T12/5/A2 - thử đọc bằng bạc/voice_co-nhac-nen_v2.mp3",
+      "name": "voice_co-nhac-nen_v2.mp3",
+      "durUs": 106224000,
+      "type": "audio"
+    },
+    "B1": {
+      "path": "D:/K4/T12/5/A2 - thử đọc bằng bạc/broll/silver_needle_01.mp4",
+      "name": "silver_needle_01.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 6000000,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "B2": {
+      "path": "D:/K4/T12/5/A2 - thử đọc bằng bạc/broll/gold_ingot_01.mp4",
+      "name": "gold_ingot_01.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 6000000,
+      "hasAudio": false,
+      "type": "video"
+    },
+    "B3": {
+      "path": "D:/K4/T12/5/A2 - thử đọc bằng bạc/broll/hairpin_01.mp4",
+      "name": "hairpin_01.mp4",
+      "width": 1080,
+      "height": 1920,
+      "durUs": 6000000,
+      "hasAudio": false,
+      "type": "video"
+    }
+  },
+  "bodySegments": [
+    { "role": "broll", "key": "B1", "srcStartUs": 0, "srcDurUs": 2500000, "tgtDurUs": 2500000 },
+    { "role": "broll", "key": "B2", "srcStartUs": 0, "srcDurUs": 2600000, "tgtDurUs": 2600000 },
+    { "role": "host", "key": "HOST", "srcStartUs": 800000, "srcDurUs": 5610000, "tgtDurUs": 5100000, "speed": 1.1, "scale": 1.1, "volume": 0.0 },
+    { "role": "broll", "key": "B3", "srcStartUs": 0, "srcDurUs": 2700000, "tgtDurUs": 2700000 },
+    { "role": "broll", "key": "B1", "srcStartUs": 2600000, "srcDurUs": 2500000, "tgtDurUs": 2500000 }
+  ],
+  "voiceSegments": [
+    {
+      "key": "VOICE",
+      "srcStartUs": 966666,
+      "srcDurUs": 16940000,
+      "tgtStartUs": 33333,
+      "tgtDurUs": 15400000,
+      "speed": 1.1,
+      "volume": 1.0
+    }
+  ],
+  "subtitleStyle": {
+    "fontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM Bebas.ttf",
+    "fontSize": 5.0,
+    "y": -0.48
+  },
+  "textHookStyle": {
+    "leadFontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/SVN-Qalisha Signature Serif.otf",
+    "keywordFontPath": "C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/DTPhudu-Black.otf"
+  },
+  "textHooks": [
+    {
+      "endUs": 5133333,
+      "tiers": [
+        {
+          "role": "lead",
+          "text": "Sự thật cảnh phim cổ trang",
+          "startUs": 33333,
+          "fontSize": 10.2,
+          "colorHex": "#FFFFFF",
+          "transform": { "x": 0.0, "y": 0.34 },
+          "animation": { "name": "Chữ rõ dần" }
+        },
+        {
+          "role": "keyword",
+          "text": "THỬ ĐỘC BẰNG BẠC",
+          "startUs": 833333,
+          "fontSize": 16.0,
+          "colorHex": "#FFE629",
+          "transform": { "x": 0.0, "y": 0.19 },
+          "animation": { "name": "Trượt lên" }
+        }
+      ]
+    }
+  ],
+  "subtitles": [
+    { "startUs": 33333, "durUs": 2500000, "text": "THỬ ĐỘC BẰNG BẠC CẮN THỬ VÀNG" },
+    { "startUs": 2533333, "durUs": 2600000, "text": "DÙNG TRÂM CÀI TÓC LÀM VŨ KHÍ" },
+    { "startUs": 5133333, "durUs": 5100000, "text": "CÙNG HUYK TÌM HIỂU SỰ THẬT NHÉ" },
+    { "startUs": 10233333, "durUs": 5200000, "text": "MỘT DÙNG BẠC ĐỂ THỬ ĐỘC" }
+  ]
+}
