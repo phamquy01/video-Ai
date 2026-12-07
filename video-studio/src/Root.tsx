@@ -15,10 +15,20 @@ import { HuyKJadeMultiSkillVideo } from './jade-a2/HuyKJadeMultiSkillVideo';
 import { JADE_A2_FPS, JADE_A2_TOTAL_FRAMES } from './jade-a2/jadeA2Data';
 import { HuyKCartierA2Video } from './cartier-a2/HuyKCartierA2Video';
 import { CARTIER_A2_FPS, CARTIER_A2_TOTAL_FRAMES } from './cartier-a2/cartierA2Data';
+import { HuyKRubyA2Video } from './ruby-a2/HuyKRubyA2Video';
+import { RUBY_A2_FPS, RUBY_A2_TOTAL_FRAMES } from './ruby-a2/rubyA2Data';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="HuyKRubyA2"
+        component={HuyKRubyA2Video}
+        durationInFrames={RUBY_A2_TOTAL_FRAMES}
+        fps={RUBY_A2_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
       <Composition
         id="HuyKCartierA2"
         component={HuyKCartierA2Video}

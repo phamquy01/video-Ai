@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Myanmar Mogok — Cạn Kiệt Nguồn Ruby Đạt Chuẩn",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 4.07,
+    "tileBasePath": "jade-video/geo-assets/tiles"
+  },
+  "cameraKeyframes": [
+    {
+      "timeSec": 0.0,
+      "lon": 98.5,
+      "lat": 25.0,
+      "zoom": 4.95,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 1.65,
+      "lon": 96.8,
+      "lat": 23.5,
+      "zoom": 5.22,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 4.07,
+      "lon": 96.5,
+      "lat": 22.92,
+      "zoom": 5.45,
+      "easing": "easeInOut"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "poly-mmr",
+      "isoA3": "MMR",
+      "startSec": 0.25,
+      "endSec": 4.07,
+      "fadeInSec": 0.35,
+      "color": "#DC2626",
+      "strokeColor": "#FCA5A5",
+      "fillOpacity": 0.30,
+      "strokeWidth": 4
+    }
+  ],
+  "routes": [],
+  "radars": [
+    {
+      "id": "radar-mogok",
+      "lon": 96.50,
+      "lat": 22.92,
+      "startSec": 0.75,
+      "endSec": 4.07,
+      "color": "#EF4444",
+      "maxRadiusPx": 105,
+      "ringCount": 3,
+      "periodSec": 1.35
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl-myanmar",
+      "text": "MYANMAR",
+      "lon": 96.0,
+      "lat": 19.8,
+      "startSec": 0.5,
+      "endSec": 4.07,
+      "color": "#FEF3C7",
+      "fontSizePx": 50,
+      "offsetPx": [0, 38]
+    },
+    {
+      "id": "lbl-mogok",
+      "text": "MỎ RUBY MOGOK",
+      "lon": 96.50,
+      "lat": 22.92,
+      "startSec": 1.05,
+      "endSec": 4.07,
+      "color": "#FFEB3B",
+      "fontSizePx": 56,
+      "pulse": true,
+      "offsetPx": [0, -68]
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-reason-02",
+      "type": "hero_number",
+      "startSec": 0.12,
+      "endSec": 4.07,
+      "topPercent": 16,
+      "text": "02 · ĐỘ HIẾM"
+    }
+  ]
+}
