@@ -226,6 +226,20 @@ Hệ thống màu sắc phải nhất quán trên mọi video để người xem
 
 ---
 
+### 6.5. CHUẨN PHỤ ĐỀ CAPCUT CỦA HUYK (quy tắc chung, áp dụng mọi video có phụ đề — đúc kết 07/12/2026 từ draft "2 - bông tai moissanite" & "4 - dây chuyền ngọc phúc bảo")
+- **Cách tạo:** dùng **Nhận dạng phụ đề tự động** của CapCut (type `subtitle`, có mốc thời gian từng chữ), sau đó **sửa chính tả từng câu** (ví dụ `"Huy CA"` → `"Huyk"`). Mỗi câu thoại = **1 đoạn phụ đề 1 dòng**, **4–12 chữ/đoạn (trung bình ~8)**, hiện khoảng **1.5s**, ngắt đúng nhịp nói; khoảng trống giữa 2 đoạn `0–0.5s`.
+- **Font & màu:** **`UTM Bebas`** (luôn hiển thị IN HOA), **cỡ `5`**, chữ **trắng `#FFFFFF`**, **viền đen `#000000` độ dày `0.10`**; **không bóng, không nền/hộp**, căn giữa, `line_max_width 0.82`, giãn dòng `0.02`, độ trong suốt `100%`.
+- **Vị trí:** `transform.y = -0.46875` (gần đáy, trong vùng an toàn), `scale 1.0`, **không hiệu ứng vào/ra, không nhảy màu từng chữ**.
+- **Tiêu đề thumbnail (khung đầu, `0–0.07s`):** `UTM Bebas` cỡ **`13–15`**, màu **xanh lá `#00FF17`**, viền đen, `transform.y = -0.365`; chỉ thêm khi HuyK yêu cầu.
+- Khi HuyK bảo **"bỏ sub"** thì xuất bản **không phụ đề**; khi cần phụ đề thì làm **đúng chuẩn trên**, không tự đổi font/màu/vị trí.
+
+### 6.6. CHUẨN THUMBNAIL & OUTRO CAPCUT CỦA HUYK (quy tắc chung — đúc kết 07/12/2026 từ các draft nhẫn công chúa, bông tai moissanite, lắc tay hoa sen…)
+- **Thumbnail (khung đầu `0–0.0667s`), 5 lớp:** (1) nền = ảnh sản phẩm phóng `2.2–3.5x`, không mờ; (2) ảnh sản phẩm `scale ~1.0` đẩy lên trên-phải, mặt nạ **"Tách"** feather `0.5`; (3) HuyK tách nền từ `E:\Ảnh THUM OK\*_preview_0.png`, `scale 0.75`, `y = -0.25`, bên trái-dưới; (4) thanh cam "@ Huyk kim hoàn & đá quý" full khung; (5) tiêu đề `UTM Bebas` cỡ `13–15`, xanh lá `#00FF18`, viền đen `0.06–0.08`, `x = 0.0926`, `y = -0.3646`, không hiệu ứng.
+- **Nền thumbnail phải liền mạch với ảnh sản phẩm phía trên:** vùng nền lộ ra là phần tiếp nối của chính ảnh đó, không lệch, không hiện thêm sản phẩm thứ hai lệch cỡ/lệch chỗ (HuyK sửa 07/12/2026).
+- **Outro:** `E:\Outtro\0716 (1).mov` (2.23s, "Mình là Huyk đến từ Viễn Chí Bảo"), cuối video, giữ tiếng `1.0`; trước outro chuyển cảnh **"Kéo vào"** `0.467s`; SFX whoosh tại `outro − 0.233s` + 1 SFX preset tại `outro + 0.467s`. Có thể thay bằng `E:\Outtro\OT001–OT050`.
+- **Mẫu chuẩn:** draft CapCut "7 - bông tai tặng mẹ" (HuyK dựng 07/12/2026): nền và ảnh chính là cùng 1 khung dừng hình lấp lánh nhất của video; nền `scale 2.27, x 0.805, y 0.671`; ảnh chính `scale 1.0, x 0.226, y 0.599` + mặt nạ Tách `centerY -0.83, feather 0.42`.
+- Chi tiết thao tác: `.agents/skills/A4/SKILL.md` → mục **4c**.
+
 ## 7. QUY TẮC ÂM THANH, NHẠC NỀN (BGM) & HIỆU ỨNG ÂM THANH (SFX)
 
 ### 7.1. Tiêu chuẩn Giọng đọc (Voice Mix)
@@ -388,3 +402,19 @@ Mọi video xuất bản trên kênh đều sử dụng chung **1 clip Outro chu
     - **Thay kiểu Text Hook bậc thang xếp cũ (3 tầng chéo vàng/hồng) bằng kiểu `Editorial Highlight` hiện đại, nhẹ mắt, dễ đọc (`editorialHighlights`):**
       - Gồm 2 track chữ gọn gàng nằm vùng an toàn trên-giữa (`y ≈ 0.43` và `y ≈ 0.30`), không đè phụ đề đáy (`y = -0.48`): **Track A** là thẻ pill tối bán trong suốt bo tròn (`#0E1016`, `alpha: 0.76`, `UTM AvoBold`, `4.6pt`, vàng champagne `#F5D061`) gắn tiêu đề mục/ngữ cảnh; **Track B** là dòng chữ nhấn tình tiết (`UTM HelveBold`, `8.0–8.8pt`, trắng `#FFFFFF` tô nổi từ khóa trọng tâm bằng vàng ấm `#FFE066` / san hô `#FF7B72` / xanh ngọc `#7BF1A8`, viền mảnh `0.032` + bóng mềm nhẹ).
       - Dùng hiệu ứng hiện/trượt nhẹ nhàng, mượt mắt bằng keyframe native của CapCut (`KFTypeAlpha` fade-in `0.24–0.28s` + `KFTypePositionY` trượt nhẹ lên `0.018–0.022` + fade-out `0.20–0.22s`), không phụ thuộc cache hiệu ứng ngoài và không gây rối mắt.
+
+### 10.2. Bài học video bán hàng sản phẩm (nhẫn, bông tai, vòng) — 07/12/2026
+1. **Đúng sản phẩm, đúng chất liệu:** nói nhẫn bạc thì cảnh nhẫn bạc, không lấy nhẫn vàng (A4 nhẫn công chúa v2).
+2. **Chế tác một bộ, đúng thứ tự bước, không quay ngược; ưu tiên cảnh sạch nét** (A4 nhẫn công chúa, D0009 vòng bạc).
+3. **Mỗi clip nguồn chỉ dùng 1 lần** (D0009 vòng bạc v1 lặp clip).
+4. **Giữ voice gốc, cảnh HuyK nói và outro; "bỏ sub" = bản không phụ đề; "giữ cảnh đầu" = chỉ giữ cảnh đầu.**
+5. Bộ quy tắc đầy đủ và cập nhật liên tục nằm trong `.agents/skills/A4/SKILL.md` → "Quy tắc video bán hàng sản phẩm".
+6. **Phụ đề chuẩn kênh:** xem mục **6.5** (UTM Bebas cỡ 5, trắng viền đen 0.10, y = -0.46875, auto-caption CapCut đã sửa chính tả, ~8 chữ/đoạn, không hiệu ứng).
+7. **Thumbnail & outro chuẩn kênh:** xem mục **6.6** (5 lớp: nền phóng to liền mạch + sản phẩm nằm trọn phía trên đầu HuyK qua mặt nạ Tách + HuyK tách nền `E:\Ảnh THUM OK` + thanh cam `@ Huyk kim hoàn & đá quý` + tiêu đề `UTM Bebas` xanh `#00FF18` viền đen; outro bắt buộc dùng **`E:\Outtro\0716 (1).mov`** `2.23s` giữ tiếng `1.0` kèm chuyển cảnh "Kéo vào" `0.467s` + whoosh tại `outro − 0.233s`).
+
+### 10.3. Bài học chuẩn hóa Outro, Thumbnail & Chống tái sử dụng cảnh kim cương cũ — 08/12/2026 (dự án `HuyKRubyA2`)
+1. **Cấm dùng lại clip Outro cũ có tiếng boing hoạt hình & fade đen (`assets/outro/signature_outro_real_huyk.mp4`):** Mọi video xuất bản (kể cả Remotion hay CapCut) bắt buộc dùng đúng clip chuẩn **`E:\Outtro\0716 (1).mov`** (`2.233s`, tiếng sạch `volume 1.0`, không fade đen, không chồng thêm `sfx_boing.wav` gây lặp tiếng) kết hợp chuyển cảnh **"Kéo vào"** (`0.467s`) và tiếng **whoosh** tại `outro − 0.233s`.
+2. **Cấm lấy lại stock kim cương cũ đã lặp nhiều lần ở các video trước:** Tuyệt đối không tái sử dụng `assets/b-roll/vid_08_sparkle_diamond.mp4`, `vid_16_diamond_facets.mp4`, `vid_09_prism_crystal.mp4`, hay `diamond-video/vox-cuts/diamond_vault.jpg` cho video mới; luôn tìm nguồn video/ảnh kim cương mới hoàn toàn và kiểm duyệt contact sheet sạch chữ–logo.
+3. **Bắt buộc kèm Thumbnail 5 lớp chuẩn kênh HuyK (`0–0.0667s` = 2 frame đầu + xuất file `.jpg` bìa riêng):** Dùng đúng bộ tài nguyên `E:\Ảnh THUM OK\` (HuyK tách nền nằm dưới thanh cam `@ Huyk kim hoàn & đá quý`), font gốc `UTM Bebas.ttf` màu xanh `#00FF18` viền đen dày; đặt toàn bộ viên đá/sản phẩm chính **gọn phía trên đỉnh đầu HuyK** để không bị che và dùng nền tiếp nối liền mạch không lộ sản phẩm thứ hai.
+4. **Kiểm duyệt sạch chữ Trung ở mật độ `2 fps` toàn bộ từng clip cắt & `1 fps` toàn video xuất:** Tuyệt đối không chỉ soi 1 khung hình giữa clip vì chữ/sticker Douyin (`推荐`, phụ đề ngắn) có thể nhảy lên ở giây đầu/cuối; phải soi lưới `0.5s`/ô của từng đoạn cắt và quét `1 fps` toàn video sau xuất để sạch **100% không sót 1 chữ Trung nào**.
+5. **Chuẩn cân bằng nhạc nền đủ nghe trên điện thoại (không nhỏ quá, không to hơn thoại):** Khi trộn nhạc nền với voice khô (`-14 LUFS`), bắt đầu nhạc ở đoạn đã vào đầy đủ giai điệu/tiết tấu (tránh đoạn intro quá thưa trầm dễ mất tiếng trên loa điện thoại), chuẩn hóa nhạc nền mức `~-17.2 LUFS` trước ducking, khoét nhẹ dải thoại `-2 dB @ 2.5 kHz` và nén sidechain nhẹ `1.35:1` (còn khoảng `-19 LUFS` khi nói, thấp hơn thoại `~5 dB`), giới hạn đỉnh `alimiter=limit=0.89:level=disabled` và nghe kiểm chứng trực tiếp từng đoạn trước khi giao.

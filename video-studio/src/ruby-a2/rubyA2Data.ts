@@ -2,74 +2,81 @@ import type { VoxStoryboard } from '../skills/vox-collage/types';
 import type { RubyHeadlineCue, RubyMediaShot } from './RubyCinemaStage';
 
 export const RUBY_A2_FPS = 30;
+export const RUBY_THUMB_FRAMES = 2; // Exact 2-frame opening HuyK Thumbnail (0..0.0667s, SOP §6.6 & A4 §4c)
 export const RUBY_MAIN_BODY_FRAMES = 2100; // 70.000s synced 1:1 to `ruby_master_mix.wav`
-export const RUBY_OUTRO_DUR = 75; // 2.500s official HuyK Signature Outro
-export const RUBY_A2_TOTAL_FRAMES = RUBY_MAIN_BODY_FRAMES + RUBY_OUTRO_DUR; // 2175 frames = 72.500s
+export const RUBY_OUTRO_DUR = 67; // Exact 2.233s official E:\Outtro\0716 (1).mov
+export const RUBY_A2_TOTAL_FRAMES = RUBY_THUMB_FRAMES + RUBY_MAIN_BODY_FRAMES + RUBY_OUTRO_DUR; // 2169 frames = 72.300s
 
 export const RUBY_MASTER_AUDIO = 'ruby-a2/ruby_master_mix.wav';
-export const RUBY_BOING_SFX = 'ruby-a2/sfx_boing.wav';
-export const RUBY_OUTRO_VIDEO = 'outro/signature_outro_real_huyk.mp4';
+export const RUBY_OUTRO_WHOOSH_SFX = 'ruby-a2/sfx_whoosh.wav';
+export const RUBY_OUTRO_VIDEO = 'ruby-a2/official_outro_0716.mp4';
 
-// Exact contiguous 13-sequence frame map (sum = 2175 frames, ZERO gaps/overlaps)
-export const SEQ1_HOOK_FROM = 0;
-export const SEQ1_HOOK_DUR = 195; // 0.000s - 6.500s
+// Exact contiguous 14-sequence frame map (2-frame Thumb + 12 body seqs + 67-frame Official Outro 0716 = 2169 frames)
+export const SEQ0_THUMB_FROM = 0;
+export const SEQ0_THUMB_DUR = RUBY_THUMB_FRAMES; // frames 0..2 (0.000s - 0.067s)
 
-export const SEQ2_REVEAL_FROM = 195;
-export const SEQ2_REVEAL_DUR = 180; // 6.500s - 12.500s
+export const SEQ1_HOOK_FROM = 2;
+export const SEQ1_HOOK_DUR = 195; // 0.067s - 6.567s
 
-export const SEQ3_SUNRISE_FROM = 375;
-export const SEQ3_SUNRISE_DUR = 128; // 12.500s - 16.767s
+export const SEQ2_REVEAL_FROM = 197;
+export const SEQ2_REVEAL_DUR = 180; // 6.567s - 12.567s
 
-export const SEQ4_VOX_RECORD_FROM = 503;
-export const SEQ4_VOX_RECORD_DUR = 122; // 16.767s - 20.833s
+export const SEQ3_SUNRISE_FROM = 377;
+export const SEQ3_SUNRISE_DUR = 128; // 12.567s - 16.833s
 
-export const SEQ5_FINGERTIP_FROM = 625;
-export const SEQ5_FINGERTIP_DUR = 137; // 20.833s - 25.400s
+export const SEQ4_VOX_RECORD_FROM = 505;
+export const SEQ4_VOX_RECORD_DUR = 122; // 16.833s - 20.900s
 
-export const SEQ6_COLOR_FROM = 762;
-export const SEQ6_COLOR_DUR = 202; // 25.400s - 32.133s
+export const SEQ5_FINGERTIP_FROM = 627;
+export const SEQ5_FINGERTIP_DUR = 137; // 20.900s - 25.467s
 
-export const SEQ7_GEO_MYANMAR_FROM = 964;
-export const SEQ7_GEO_MYANMAR_DUR = 122; // 32.133s - 36.200s
+export const SEQ6_COLOR_FROM = 764;
+export const SEQ6_COLOR_DUR = 202; // 25.467s - 32.200s
 
-export const SEQ8_SCARCITY_FROM = 1086;
-export const SEQ8_SCARCITY_DUR = 115; // 36.200s - 40.033s
+export const SEQ7_GEO_MYANMAR_FROM = 966;
+export const SEQ7_GEO_MYANMAR_DUR = 122; // 32.200s - 36.267s
 
-export const SEQ9_COUNTERFEIT_FROM = 1201;
-export const SEQ9_COUNTERFEIT_DUR = 347; // 40.033s - 51.600s
+export const SEQ8_SCARCITY_FROM = 1088;
+export const SEQ8_SCARCITY_DUR = 115; // 36.267s - 40.100s
 
-export const SEQ10_POWER_FROM = 1548;
-export const SEQ10_POWER_DUR = 206; // 51.600s - 58.467s
+export const SEQ9_COUNTERFEIT_FROM = 1203;
+export const SEQ9_COUNTERFEIT_DUR = 347; // 40.100s - 51.667s
 
-export const SEQ11_VOX_DEBEERS_FROM = 1754;
-export const SEQ11_VOX_DEBEERS_DUR = 179; // 58.467s - 64.433s
+export const SEQ10_POWER_FROM = 1550;
+export const SEQ10_POWER_DUR = 206; // 51.667s - 58.533s
 
-export const SEQ12_CHOICE_CTA_FROM = 1933;
-export const SEQ12_CHOICE_CTA_DUR = 167; // 64.433s - 70.000s
+export const SEQ11_VOX_DEBEERS_FROM = 1756;
+export const SEQ11_VOX_DEBEERS_DUR = 179; // 58.533s - 64.500s
 
-export const SEQ13_OUTRO_FROM = 2100; // 70.000s - 72.500s
+export const SEQ12_CHOICE_CTA_FROM = 1935;
+export const SEQ12_CHOICE_CTA_DUR = 167; // 64.500s - 70.067s
+
+export const SEQ13_OUTRO_FROM = 2102; // 70.067s - 72.300s (Official 0716 (1).mov)
 
 // ============================================================================
 // SEQ 1 (0.00s - 6.50s): "Kim cương đã không hề hiếm. Vậy đá quý nào mới thật sự đắt? Hôm nay Huy K kể anh chị nghe. Câu trả lời sẽ khiến anh chị bất ngờ..."
+// 100% BRAND-NEW Diamond visuals (ZERO recycled workspace diamond stock!)
 // ============================================================================
 export const seq1HookShots: RubyMediaShot[] = [
   {
-    id: 'r-s1-diamond',
+    id: 'r-s1-fresh-diamond-6ct',
     startSec: 0.0,
     endSec: 1.48,
     kind: 'video',
-    src: 'ruby-a2/vids/vid_01_diamond_sparkle.mp4',
+    src: 'ruby-a2/vids/vid_fresh_diamond_01.mp4',
     scaleFrom: 1.0,
-    scaleTo: 1.06,
+    scaleTo: 1.08,
   },
   {
-    id: 'r-s1-facets',
+    id: 'r-s1-fresh-royal-necklace',
     startSec: 1.48,
     endSec: 3.22,
-    kind: 'video',
-    src: 'ruby-a2/vids/vid_11_diamond_facets.mp4',
-    scaleFrom: 1.02,
-    scaleTo: 1.08,
+    kind: 'image',
+    src: 'ruby-a2/fresh_diamonds/cat_neck_2.jpg',
+    objectPosition: '50% 48%',
+    scaleFrom: 1.04,
+    scaleTo: 1.16,
+    filterCss: 'contrast(1.10) saturate(1.16)',
   },
   {
     id: 'r-s1-met-jewel',

@@ -393,7 +393,7 @@ export const RubyVoxDeBeersStage: React.FC = () => {
               DE BEERS ÔM HÀNG ĐỂ LÀM GIÁ KIM CƯƠNG
             </div>
 
-            {/* REAL Diamond Vault Photo inside Newspaper Frame */}
+            {/* AUTHENTIC Archival Kimberley De Beers Diamond Mine Photo (Brand-New, Zero Recycled Stock!) */}
             <div
               style={{
                 marginTop: 24,
@@ -405,13 +405,14 @@ export const RubyVoxDeBeersStage: React.FC = () => {
               }}
             >
               <Img
-                src={staticFile('diamond-video/vox-cuts/diamond_vault.jpg')}
+                src={staticFile('ruby-a2/fresh_diamonds/d_debeers_rough_1.jpg')}
                 style={{
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  transform: `scale(${(1.02 + 0.08 * clamp(elapsed / 3.4, 0, 1)).toFixed(4)})`,
-                  filter: 'contrast(1.12) saturate(1.08)',
+                  objectPosition: '50% 48%',
+                  transform: `scale(${(1.03 + 0.09 * clamp(elapsed / 3.4, 0, 1)).toFixed(4)})`,
+                  filter: 'contrast(1.12) sepia(0.18)',
                 }}
               />
               <div

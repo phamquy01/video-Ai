@@ -428,11 +428,12 @@ export const RubyCinemaStage: React.FC<RubyCinemaStageProps> = ({
 
 /**
  * Dramatic Symmetric Split-Pedestal Closing CTA ($30M: RUBY vs KIM CƯƠNG)
+ * Ends with smooth "Kéo vào" (Zoom-In) acceleration in its final 7 frames entering Official Outro 0716!
  */
 export const RubyVsDiamondChoiceStage: React.FC<{
   rubyVideoSrc: string;
-  diamondVideoSrc: string;
-}> = ({ rubyVideoSrc, diamondVideoSrc }) => {
+  diamondImageSrc: string;
+}> = ({ rubyVideoSrc, diamondImageSrc }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const timeSec = frame / fps;
@@ -443,6 +444,11 @@ export const RubyVsDiamondChoiceStage: React.FC<{
   const ctaPop = spring({ frame: ctaLocal, fps, config: { damping: 14, stiffness: 170 } });
   const showCta = timeSec >= 3.7;
 
+  // "Kéo vào" outgoing zoom-in pull over the final 7 frames (0.233s) into Outro 0716
+  const exitFrames = 7;
+  const exitT = Math.max(0, (frame - (durationInFrames - exitFrames)) / exitFrames);
+  const keoVaoOutScale = 1 + 0.24 * exitT * exitT;
+
   return (
     <div
       style={{
@@ -451,6 +457,7 @@ export const RubyVsDiamondChoiceStage: React.FC<{
         height: '100%',
         backgroundColor: '#0E0B0A',
         overflow: 'hidden',
+        transform: keoVaoOutScale > 1.001 ? `scale(${keoVaoOutScale.toFixed(4)})` : undefined,
       }}
     >
       {/* Left Half: Live Blazing Ruby */}
@@ -472,8 +479,8 @@ export const RubyVsDiamondChoiceStage: React.FC<{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: '46% 32%',
-              transform: `scale(${(1.12 + 0.08 * progress).toFixed(4)})`,
+              objectPosition: '50% 48%',
+              transform: `scale(${(1.04 + 0.08 * progress).toFixed(4)})`,
               filter: 'contrast(1.12) saturate(1.26)',
             }}
           />
@@ -488,7 +495,7 @@ export const RubyVsDiamondChoiceStage: React.FC<{
         />
       </div>
 
-      {/* Right Half: Live Sparkling Diamond */}
+      {/* Right Half: Brand-New Sea of Sparkling Brilliant-Cut White Diamonds (Zero Recycled Stock!) */}
       <div
         style={{
           position: 'absolute',
@@ -499,18 +506,17 @@ export const RubyVsDiamondChoiceStage: React.FC<{
           overflow: 'hidden',
         }}
       >
-        <Sequence from={0} layout="none">
-          <OffthreadVideo
-            src={staticFile(diamondVideoSrc)}
-            muted
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              transform: `scale(${(1.04 + 0.08 * progress).toFixed(4)})`,
-            }}
-          />
-        </Sequence>
+        <Img
+          src={staticFile(diamondImageSrc)}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: '50% 50%',
+            transform: `scale(${(1.06 + 0.12 * progress).toFixed(4)})`,
+            filter: 'contrast(1.14) brightness(1.06) saturate(1.08)',
+          }}
+        />
         <div
           style={{
             position: 'absolute',
