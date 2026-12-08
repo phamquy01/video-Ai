@@ -290,16 +290,7 @@ function renderMasterVideo(cardPngs) {
   ], { stdio: 'inherit' });
   console.log('Rendered frame-exact base video ->', baseVideoPath);
 
-  // Step 2: Overlay 6 animated Editorial Callout PNGs + 16 UTM Bebas Subtitles + Mix Master Audio!
-  // Write subtitle text files cleanly to scratch/subs/ so special Vietnamese characters / apostrophes / colons never break FFmpeg parser!
-  const subsDir = path.join(SCRATCH_DIR, 'subs');
-  fs.mkdirSync(subsDir, { recursive: true });
-  const subFiles = SUBTITLES.map((s, idx) => {
-    const p = path.join(subsDir, `sub_${String(idx + 1).padStart(2, '0')}.txt`);
-    fs.writeFileSync(p, s.text.toUpperCase(), 'utf8');
-    return p.replace(/\\/g, '/').replace(/:/g, '\\:');
-  });
-
+  // Step 2: Overlay 6 animated Editorial Callout PNGs (NO bottom subtitles per user request) + Mix Master Audio!
   const ovInputs = ['-i', baseVideoPath];
   for (const png of cardPngs) {
     ovInputs.push('-loop', '1', '-framerate', '30', '-t', TOTAL_S.toFixed(6), '-i', png);
@@ -318,13 +309,11 @@ function renderMasterVideo(cardPngs) {
     const c = CALLOUTS[i];
     const s = Number((THUMB_S + c.startS).toFixed(4));
     const e = Number((THUMB_S + c.endS).toFixed(4));
-    const fadeInEnd = Number((s + 0.26).toFixed(4));
     const fadeOutStart = Number((e - 0.20).toFixed(4));
     const inIdx = i + 1;
     const cardTag = `card${i}`;
     const outTag = `vc${i}`;
 
-    // Use FFmpeg native fade on alpha channel of looped RGBA PNG
     fc.push(
       `[${inIdx}:v]format=rgba,fade=t=in:st=${s}:d=0.26:alpha=1,fade=t=out:st=${fadeOutStart}:d=0.20:alpha=1[${cardTag}]`,
       `${curV}[${cardTag}]overlay=x=0:y='255+18*(1-min(1,max(0,(t-${s})/0.26)))':enable='between(t,${s},${e})':shortest=1[${outTag}]`
@@ -332,13 +321,8 @@ function renderMasterVideo(cardPngs) {
     curV = `[${outTag}]`;
   }
 
-  // Add all 16 UTM Bebas 5.0pt ALL CAPS #FFFFFF subtitles at y=1415px (y=-0.48) with crisp black border
-  const drawFilters = SUBTITLES.map((s, idx) => {
-    const t0 = Number((THUMB_S + s.startS).toFixed(4));
-    const t1 = Number((THUMB_S + s.endS).toFixed(4));
-    return `drawtext=fontfile='${bebasEsc}':textfile='${subFiles[idx]}':fontcolor=#FFFFFF:fontsize=62:borderw=7:bordercolor=#000000:x=(w-text_w)/2:y=1415:enable='between(t,${t0},${t1})'`;
-  });
-  fc.push(`${curV}${drawFilters.join(',')},format=yuv420p[vfinal]`);
+  // Clean subtitle-free output (single visual focal point: upper Editorial Callout + full-frame coin ring)
+  fc.push(`${curV}format=yuv420p[vfinal]`);
 
   // Mix Master Audio (48kHz stereo):
   // - Orig voice+BGM delayed by THUMB_S (66.7ms)

@@ -803,28 +803,7 @@ function main() {
     })],
   });
 
-  // --- TRACK 5: Mandatory A2 Speech Subtitles ---
-  const subSegs = [];
-  for (let i = 0; i < SUBTITLES.length; i++) {
-    const s = SUBTITLES[i];
-    const startUs = THUMB_US + Math.round(s.startS * 1_000_000);
-    const endUs = THUMB_US + Math.round(s.endS * 1_000_000);
-    const durUs = endUs - startUs;
-    const textUpper = s.text.toUpperCase();
-    const tm = addTextMaterial(materials, nextUuid, {
-      kind: 'subtitle', text: textUpper, colorHex: '#ffffff',
-      fontPath: FONT_BEBAS, fontSize: 5.0, strokeWidth: 0.10, borderWidth: 0.10,
-      hasShadow: false, lineMaxWidth: 0.82,
-    });
-    subSegs.push(makeTextSegment(nextUuid, {
-      materialId: tm.materialId, animId: tm.animId,
-      startUs, durUs, x: 0.0, y: -0.48,
-      renderIndex: 14000 + i, trackRenderIndex: 5, desc: `A2-Sub-${i + 1}`,
-    }));
-  }
-  tracks.push({ id: nextUuid(), type: 'text', segments: subSegs, flag: 1, attribute: 0, name: '', is_default_name: true });
-
-  // --- TRACK 6 & TRACK 7: Modern A2 Editorial Highlight Callouts (clean native text, zero synthetic keyframes) ---
+  // --- TRACK 5 & TRACK 6: Modern A2 Editorial Highlight Callouts (subtitle-free per user request) ---
   const badgeSegs = [];
   const headlineSegs = [];
   for (let i = 0; i < EDITORIAL_CALLOUTS.length; i++) {
@@ -841,7 +820,7 @@ function main() {
     badgeSegs.push(makeTextSegment(nextUuid, {
       materialId: bm.materialId, animId: bm.animId,
       startUs, durUs, x: 0.0, y: 0.56,
-      renderIndex: 14100 + i, trackRenderIndex: 6, desc: `A2-Editorial-Badge-${i + 1}`,
+      renderIndex: 14100 + i, trackRenderIndex: 5, desc: `A2-Editorial-Badge-${i + 1}`,
     }));
 
     const spans = buildMultiColorSpans(ec.headline, '#FFFFFF', [
@@ -856,7 +835,7 @@ function main() {
     headlineSegs.push(makeTextSegment(nextUuid, {
       materialId: hm.materialId, animId: hm.animId,
       startUs, durUs, x: 0.0, y: 0.44,
-      renderIndex: 14200 + i, trackRenderIndex: 7, desc: `A2-Editorial-Headline-${i + 1}`,
+      renderIndex: 14200 + i, trackRenderIndex: 6, desc: `A2-Editorial-Headline-${i + 1}`,
     }));
   }
   tracks.push({ id: nextUuid(), type: 'text', segments: badgeSegs, flag: 0, attribute: 0, name: '', is_default_name: true });
@@ -920,10 +899,10 @@ function main() {
   });
   tracks.push({
     id: nextUuid(), type: 'audio', flag: 0, attribute: 0, name: '', is_default_name: true,
-    segments: [makeAudioSeg(voiceMatId, THUMB_US, BODY_US, 8, 'A2-OrigAudio-VoiceBGM')],
+    segments: [makeAudioSeg(voiceMatId, THUMB_US, BODY_US, 7, 'A2-OrigAudio-VoiceBGM')],
   });
 
-  // --- TRACK 9: Outro WhooshCartoon SFX ---
+  // --- TRACK 8: Outro WhooshCartoon SFX ---
   const whooshMatId = nextUuid();
   materials.audios.push({
     id: whooshMatId, unique_id: '', type: 'sound', name: 'WhooshCartoon CTE02_88.2',
@@ -946,7 +925,7 @@ function main() {
   });
   tracks.push({
     id: nextUuid(), type: 'audio', flag: 0, attribute: 0, name: '', is_default_name: true,
-    segments: [makeAudioSeg(whooshMatId, THUMB_US + BODY_US - 233333, 433333, 9, 'A2-Outro-Whoosh')],
+    segments: [makeAudioSeg(whooshMatId, THUMB_US + BODY_US - 233333, 433333, 8, 'A2-Outro-Whoosh')],
   });
 
   const draftContent = {
