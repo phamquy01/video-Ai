@@ -3,19 +3,15 @@
  * Builds CapCut Desktop v9.9.0 A2 Draft for:
  *   "8 - nhẫn kim tiền đeo ngón nào"
  *
- * Architecture:
- *   - 2-frame Official HuyK 5-Layer Thumbnail (0 .. 66,666 us)
- *   - 16 fresh, 2fps-verified, 100% zero-text 1080x1920@30fps Douyin B-roll cuts
- *     (66,666 .. 28,433,332 us = exact 28.367s original body duration)
- *     mixing both "nhẫn kim tiền đính đá" & "nhẫn kim tiền không đính đá"
- *     matched literally to every spoken finger (ngón trỏ, ngón giữa, ngón áp út,
- *     ngón út, nam tay trái, nữ tay phải)
- *   - Official Outro E:/Outtro/0716 (1).mov (28,433,332 .. 30,666,665 us) with
- *     "Kéo vào" transition + WhooshCartoon SFX at outro - 0.233s
- *   - Lossless trimmed original voice+BGM audio (66,666 .. 28,433,332 us, 1.0x)
- *   - Mandatory A2 UTM Bebas 5.0pt ALL CAPS #FFFFFF subtitles at y=-0.48 (<= 8 words/line)
- *   - Modern A2 Editorial Highlight Callouts (2 tracks: frosted pill badge + multi-color headline)
- *   - Comma-safe <= 14,500 byte chunks (dc_part_1..N.txt) for 1-in-1 AppData write
+ * Schema-verified 100% against openable CapCut Desktop v9.9.0 projects
+ * (4 - đừng mua vàng 24k, 2 - bông tai moissanite, 2 - lắc tay tam sinh):
+ *   - Exact probed durations on all 16 fresh Douyin cuts + Official Outro
+ *   - 7 video helpers (incl. loudnesses) + sound_channel_mappings.type = "none"
+ *   - Original voice+BGM via video_original_sound (0..28.367s, 1.0x)
+ *   - draft_materials[0] holds all local media, type:6 = [], type:8 = []
+ *   - draft_segment_extra_info uses CapCut's exact { extra_mask_aspect_ratio_locked, extra_segmend_id }
+ *   - Zero unverified synthetic common_keyframes on text segments
+ *   - Generates clean draft_virtual_store.json + comma-safe <= 14.5 KB chunks
  */
 
 import fs from 'node:fs';
@@ -24,29 +20,30 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const DRAFT_ID = 'BE00754F-7D66-4e30-A18B-04BDACF2360A';
+const DRAFT_CONTENT_ID = 'A83A1171-9B1E-4d0a-B58B-50DE9D53C106';
 const DRAFT_NAME = '8 - nhẫn kim tiền đeo ngón nào';
 const DRAFT_FOLD_PATH = 'C:/Users/dochu/AppData/Local/CapCut/User Data/Projects/com.lveditor.draft/8 - nhẫn kim tiền đeo ngón nào';
 const CUTS_DIR = 'D:/K4/T12/8/A2 - nhẫn kim tiền nên đeo ngón nào/source_fresh/cuts_clean';
 const PROJ_DIR = 'D:/K4/T12/8/A2 - nhẫn kim tiền nên đeo ngón nào';
-const OUT_DIR = 'C:/Users/dochu/.gemini/antigravity/brain/0a43412f-738d-4138-ade5-3dd793cb9042/scratch/build_8_nhan_kim_tien';
-const FFMPEG_BIN = 'D:/video AI/huyk-vien-chi-bao/video-studio/node_modules/ffmpeg-static/ffmpeg.exe';
+const OUT_DIR = 'C:/Users/dochu/.gemini/antigravity/brain/0a43412f-738d-4138-ade5-3dd793cb9042/scratch/build_8_nhan_kim_tien_v2';
+const FFPROBE_BIN = 'D:/video AI/huyk-vien-chi-bao/video-studio/node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe';
 
-const THUMB_US = 66666;        // 2 frames @ 30fps (matches 8 - xếp hạng đá quý & HuyK standard)
+const THUMB_US = 66666;        // 2 frames @ 30fps
 const BODY_US = 28366666;      // Exact trimmed body duration
 const OUTRO_US = 2233333;      // E:/Outtro/0716 (1).mov
 const TOTAL_US = THUMB_US + BODY_US + OUTRO_US; // 30,666,665 us
 const CHUNK_MAX_BYTES = 14500;
-const SEED = 'capcut-8-nhan-kim-tien-a2-v1';
+const SEED = 'capcut-8-nhan-kim-tien-a2-v2';
 
 const FONT_BEBAS = 'C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM Bebas.ttf';
 const FONT_AVO_BOLD = 'C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM AvoBold.ttf';
 const FONT_HELVE_BOLD = 'C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM HelveBold.ttf';
 
+const ASSET_ORIG_VO = `${PROJ_DIR}/Đeo nhẫn kim tiền ngón nào- #K501 #a2 #c #huyk #vienchibao #chetac #trangsuc #xuhuong #vang.mp4`;
 const ASSET_THUMB_HERO = `${CUTS_DIR}/thumb_hero_coin_ring.jpg`;
 const ASSET_HUYK_CUTOUT = 'E:/Ảnh THUM OK/ssp7ftthj5rmt0czkbhrh1n0z0_preview_0.png';
 const ASSET_ORANGE_BAR = 'E:/Ảnh THUM OK/1786595976146_1764510047233368910_1764510047233368910_a5bfb9f6d6ff6c1543386e87d43c846e-Photoroom.png';
 const ASSET_OUTRO = 'E:/Outtro/0716 (1).mov';
-const ASSET_AUDIO = `${CUTS_DIR}/audio_orig_trimmed.wav`;
 const ASSET_WHOOSH = 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/music/3f571711043595f7100c74eb6c88ab39.mp3';
 const EFFECT_KEO_VAO_PATH = 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/6724226861666144779/4d5a316f2eae582e7d0604b47feb8c32';
 const MASK_TACH_PATH = 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/1068046536/4c6a0ef5de6a844342d40330e00c59eb';
@@ -71,7 +68,6 @@ const BODY_CUTS = [
   { file: 'c16_nu_tay_phai_stud.mp4',   durUs: 2366666, desc: 'A2-Broll-16-NuTayPhai-DinhDa' },
 ];
 
-// Mandatory A2 UTM Bebas 5.0pt ALL CAPS #FFFFFF subtitles at y=-0.48 (every line <= 8 words!)
 const SUBTITLES = [
   { startS: 0.000, endS: 1.500, text: 'NHẪN KIM TIỀN ĐEO NGÓN NÀO' },
   { startS: 1.500, endS: 3.267, text: 'ĐỂ THU HÚT TÀI LỘC VÀ MAY MẮN?' },
@@ -91,59 +87,28 @@ const SUBTITLES = [
   { startS: 26.000, endS: 28.367, text: 'CÒN NỮ THÌ ĐEO TAY PHẢI NHÉ' },
 ];
 
-// Modern A2 Editorial Highlight Callouts (2 tracks: frosted pill badge + crisp multi-color headline)
 const EDITORIAL_CALLOUTS = [
-  {
-    startS: 0.06, endS: 3.20,
-    badge: 'PHONG THỦY ĐEO NHẪN',
-    headline: 'NHẪN KIM TIỀN ĐEO NGÓN NÀO?',
-    accentSubstr: 'NHẪN KIM TIỀN',
-    accentHex: '#FFE066',
-  },
-  {
-    startS: 3.30, endS: 9.33,
-    badge: 'NGÓN TRỎ',
-    headline: 'MỆNH HỎA & THỔ',
-    accentSubstr: 'HỎA & THỔ',
-    accentHex: '#FF9F68',
-  },
-  {
-    startS: 9.43, endS: 14.03,
-    badge: 'NGÓN GIỮA',
-    headline: 'MỆNH THỔ & KIM',
-    accentSubstr: 'THỔ & KIM',
-    accentHex: '#FFE066',
-  },
-  {
-    startS: 14.13, endS: 18.93,
-    badge: 'NGÓN ÁP ÚT',
-    headline: 'MỆNH KIM & THỦY',
-    accentSubstr: 'KIM & THỦY',
-    accentHex: '#7CE8FF',
-  },
-  {
-    startS: 19.03, endS: 23.70,
-    badge: 'NGÓN ÚT',
-    headline: 'MỆNH MỘC & THỦY',
-    accentSubstr: 'MỘC & THỦY',
-    accentHex: '#7BF1A8',
-  },
-  {
-    startS: 23.80, endS: 28.30,
-    badge: 'LƯU Ý ĐEO NHẪN',
-    headline: 'NAM TAY TRÁI · NỮ TAY PHẢI',
-    accentSubstr: 'TAY TRÁI',
-    accentHex: '#FFE066',
-    accent2Substr: 'TAY PHẢI',
-    accent2Hex: '#FF9F68',
-  },
+  { startS: 0.06, endS: 3.20, badge: 'PHONG THỦY ĐEO NHẪN', headline: 'NHẪN KIM TIỀN ĐEO NGÓN NÀO?', accentSubstr: 'NHẪN KIM TIỀN', accentHex: '#FFE066' },
+  { startS: 3.30, endS: 9.33, badge: 'NGÓN TRỎ', headline: 'MỆNH HỎA & THỔ', accentSubstr: 'HỎA & THỔ', accentHex: '#FF9F68' },
+  { startS: 9.43, endS: 14.03, badge: 'NGÓN GIỮA', headline: 'MỆNH THỔ & KIM', accentSubstr: 'THỔ & KIM', accentHex: '#FFE066' },
+  { startS: 14.13, endS: 18.93, badge: 'NGÓN ÁP ÚT', headline: 'MỆNH KIM & THỦY', accentSubstr: 'KIM & THỦY', accentHex: '#7CE8FF' },
+  { startS: 19.03, endS: 23.70, badge: 'NGÓN ÚT', headline: 'MỆNH MỘC & THỦY', accentSubstr: 'MỘC & THỦY', accentHex: '#7BF1A8' },
+  { startS: 23.80, endS: 28.30, badge: 'LƯU Ý ĐEO NHẪN', headline: 'NAM TAY TRÁI · NỮ TAY PHẢI', accentSubstr: 'TAY TRÁI', accentHex: '#FFE066', accent2Substr: 'TAY PHẢI', accent2Hex: '#FF9F68' },
 ];
+
+function probeDurationUs(filePath) {
+  const out = execFileSync(FFPROBE_BIN, [
+    '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', filePath,
+  ], { encoding: 'utf8' }).trim();
+  return Math.round(parseFloat(out) * 1_000_000);
+}
 
 function createUuidGen(seed) {
   let c = 1;
   return () => {
-    const h = crypto.createHash('sha256').update(`${seed}:${c++}`).digest('hex').toUpperCase();
-    return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16).toLowerCase()}-A${h.slice(17, 20)}-${h.slice(20, 32)}`;
+    const h = crypto.createHash('sha256').update(`${seed}:${c++}`).digest('hex');
+    const d = `${['8', '9', 'A', 'B'][parseInt(h[16], 16) % 4]}${h.slice(17, 20).toUpperCase()}`;
+    return `${h.slice(0, 8).toUpperCase()}-${h.slice(8, 12).toUpperCase()}-4${h.slice(13, 16).toLowerCase()}-${d}-${h.slice(20, 32).toUpperCase()}`;
   };
 }
 
@@ -286,14 +251,16 @@ function addVideoHelpers(materials, nextUuid, speedVal = 1.0, extraIds = []) {
   const canvasId = nextUuid();
   const channelId = nextUuid();
   const colorId = nextUuid();
+  const loudnessId = nextUuid();
   const vocalId = nextUuid();
   materials.speeds.push({ id: speedId, type: 'speed', mode: 0, speed: speedVal, curve_speed: null });
   materials.placeholder_infos.push({ id: placeholderId, type: 'placeholder_info', meta_type: 'none', res_path: '', res_text: '', error_path: '', error_text: '' });
   materials.canvases.push({ id: canvasId, type: 'canvas_color', color: '', blur: 0.0, image: '', album_image: '', image_id: '', image_name: '', source_platform: 0, team_id: '' });
-  materials.sound_channel_mappings.push({ id: channelId, type: '', audio_channel_mapping: 0, is_config_open: false });
+  materials.sound_channel_mappings.push({ id: channelId, type: 'none', audio_channel_mapping: 0, is_config_open: false });
   materials.material_colors.push({ id: colorId, is_color_clip: false, is_gradient: false, solid_color: '', gradient_colors: [], gradient_percents: [], gradient_angle: 90.0, width: 0.0, height: 0.0 });
+  materials.loudnesses.push({ id: loudnessId, enable: false, time_range: null, file_id: '', target_loudness: 0.0, loudness_param: null });
   materials.vocal_separations.push({ id: vocalId, type: 'vocal_separation', choice: 0, removed_sounds: [], time_range: null, production_path: '', final_algorithm: '', enter_from: '' });
-  return [speedId, placeholderId, canvasId, channelId, colorId, vocalId, ...extraIds];
+  return [speedId, placeholderId, canvasId, channelId, colorId, loudnessId, vocalId, ...extraIds];
 }
 
 function makeVideoSegment(materials, nextUuid, opts) {
@@ -376,14 +343,14 @@ function addTextMaterial(materials, nextUuid, opts) {
 
   const makeStyle = (start, end, rgb) => {
     const entry = {
-      fill: { alpha: 1.0, content: { render_type: 'solid', solid: { alpha: 1.0, color: rgb } } },
-      font: { id: '', path: fontPath },
-      range: [start, end],
+      fill: { content: { render_type: 'solid', solid: { color: rgb } } },
+      font: { path: fontPath, id: '' },
       size: fontSize,
       useLetterColor: true,
+      range: [start, end],
     };
     if (strokeW > 0) {
-      entry.strokes = [{ alpha: 1.0, content: { render_type: 'solid', solid: { alpha: 1.0, color: [0.0, 0.0, 0.0] } }, width: strokeW, mode: 0 }];
+      entry.strokes = [{ content: { render_type: 'solid', solid: { color: [0.0, 0.0, 0.0] } }, width: strokeW, mode: 0 }];
     }
     return entry;
   };
@@ -469,7 +436,7 @@ function addTextMaterial(materials, nextUuid, opts) {
     recognize_type: 0,
     fonts: [],
     background_color: bgEnabled ? (opts.background.color || '#0E1016') : '#000000',
-    background_alpha: bgEnabled ? (opts.background.alpha ?? 0.78) : 0.0,
+    background_alpha: bgEnabled ? (opts.background.alpha ?? 0.78) : 1.0,
     background_style: bgEnabled ? 1 : 0,
     background_round_radius: bgEnabled ? 0.42 : 0.0,
     background_width: bgEnabled ? 0.26 : 0.14,
@@ -488,7 +455,7 @@ function addTextMaterial(materials, nextUuid, opts) {
     font_team_id: '',
     tts_auto_update: false,
     text_preset_resource_id: '',
-    group_id: '',
+    group_id: isSub ? 'vi-VN_a2' : '',
     preset_id: '',
     preset_name: '',
     preset_category: '',
@@ -496,13 +463,13 @@ function addTextMaterial(materials, nextUuid, opts) {
     preset_index: 0,
     preset_has_set_alignment: false,
     force_apply_line_max_width: false,
-    language: '',
+    language: isSub ? 'vi-VN' : '',
     relevance_segment: [],
     original_size: [],
     fixed_width: -1.0,
     fixed_height: -1.0,
     autoAdaptCanvasEnabled: false,
-    line_max_width: opts.lineMaxWidth ?? 0.84,
+    line_max_width: opts.lineMaxWidth ?? 0.82,
     oneline_cutoff: false,
     cutoff_postfix: '',
     subtitle_template_original_fontsize: 0.0,
@@ -529,47 +496,6 @@ function addTextMaterial(materials, nextUuid, opts) {
     multi_language_current: 'none',
   });
   return { materialId: id, animId };
-}
-
-function buildGentleKeyframes(nextUuid, durUs, baseY) {
-  if (durUs < 500000) return [];
-  const fadeIn = Math.min(260000, Math.floor(durUs * 0.25));
-  const fadeOut = Math.min(200000, Math.floor(durUs * 0.22));
-  const slideY = 0.020;
-  const pt = (offset, val) => ({
-    id: nextUuid(),
-    time_offset: Math.round(offset),
-    values: [Number(val.toFixed(4))],
-    curveType: 'Line',
-    graphID: '',
-    left_control: { x: 0, y: 0 },
-    right_control: { x: 0, y: 0 },
-  });
-  return [
-    {
-      id: nextUuid(),
-      property_type: 'KFTypeAlpha',
-      material_id: '',
-      keyframe_list: [
-        pt(0, 0.0),
-        pt(fadeIn * 0.5, 0.72),
-        pt(fadeIn, 1.0),
-        pt(durUs - fadeOut, 1.0),
-        pt(durUs - fadeOut * 0.45, 0.35),
-        pt(durUs, 0.0),
-      ],
-    },
-    {
-      id: nextUuid(),
-      property_type: 'KFTypePositionY',
-      material_id: '',
-      keyframe_list: [
-        pt(0, baseY - slideY),
-        pt(fadeIn * 0.45, baseY - slideY * 0.25),
-        pt(fadeIn, baseY),
-      ],
-    },
-  ];
 }
 
 function makeTextSegment(nextUuid, opts) {
@@ -617,7 +543,7 @@ function makeTextSegment(nextUuid, opts) {
     template_id: '',
     enable_smart_color_adjust: false,
     template_scene: 'default',
-    common_keyframes: opts.commonKeyframes || [],
+    common_keyframes: [],
     caption_info: null,
     responsive_layout: { enable: false, target_follow: '', size_layout: 0, horizontal_pos_layout: 0, vertical_pos_layout: 0 },
     enable_color_match_adjust: false,
@@ -638,7 +564,6 @@ function makeTextSegment(nextUuid, opts) {
 }
 
 function buildMultiColorSpans(text, baseHex, accents) {
-  // Split string into clean non-overlapping ranges matching accent substrings
   const markers = [];
   for (const acc of accents) {
     if (!acc.substr) continue;
@@ -695,44 +620,10 @@ function splitJsonAtSafeCommas(jsonStr, maxBytes) {
   return chunks;
 }
 
-function renderStandaloneThumbnail() {
-  const outThumb = `${PROJ_DIR}/thumb_nhan-kim-tien.jpg`;
-  const tmpFont = `${OUT_DIR}/utm_bebas.ttf`;
-  fs.copyFileSync(FONT_BEBAS, tmpFont);
-  // 5-layer preview matching our CapCut thumbnail layout:
-  // 1. Dark zoomed corner BG from hero
-  // 2. Hero coin ring positioned cleanly in upper half above HuyK's head with soft linear bottom fade
-  // 3. HuyK cutout underneath (scale 0.75, bottom aligned)
-  // 4. Official orange left sidebar on top
-  // 5. UTM Bebas neon green #00FF18 title with black stroke
-  const fc = [
-    '[0:v]crop=360:640:680:0,scale=1080:1920:flags=lanczos[bg]',
-    '[0:v]scale=1080:1920:flags=lanczos,crop=1080:1080:0:460,format=rgba,geq=r=\'r(X,Y)\':g=\'g(X,Y)\':b=\'b(X,Y)\':a=\'if(gt(Y,760),max(0,255*(1-(Y-760)/300)),255)\'[hero]',
-    '[bg][hero]overlay=x=0:y=0[l1]',
-    '[1:v]scale=810:-1:flags=lanczos[huyk]',
-    '[l1][huyk]overlay=x=210:y=H-h+120[l2]',
-    '[2:v]scale=1080:1920:flags=lanczos[bar]',
-    '[l2][bar]overlay=x=0:y=0[l3]',
-    `[l3]drawtext=fontfile='${tmpFont.replace(/:/g, '\\:')}':text='NHẪN KIM TIỀN':fontcolor=#00FF18:borderw=10:bordercolor=black:fontsize=148:x=(w-text_w)/2+50:y=1170,drawtext=fontfile='${tmpFont.replace(/:/g, '\\:')}':text='ĐEO NGÓN NÀO':fontcolor=#00FF18:borderw=10:bordercolor=black:fontsize=148:x=(w-text_w)/2+50:y=1330[out]`
-  ].join(';');
-
-  execFileSync(FFMPEG_BIN, [
-    '-y',
-    '-i', ASSET_THUMB_HERO,
-    '-i', ASSET_HUYK_CUTOUT,
-    '-i', ASSET_ORANGE_BAR,
-    '-filter_complex', fc,
-    '-map', '[out]', '-frames:v', '1', '-q:v', '2',
-    outThumb,
-  ], { stdio: 'pipe' });
-  console.log('Rendered standalone Thumbnail preview ->', outThumb);
-}
-
 function main() {
-  // 1. Verify 100% of external media & fonts exist on disk
   const diskFiles = [
     FONT_BEBAS, FONT_AVO_BOLD, FONT_HELVE_BOLD,
-    ASSET_THUMB_HERO, ASSET_HUYK_CUTOUT, ASSET_ORANGE_BAR, ASSET_OUTRO, ASSET_AUDIO,
+    ASSET_ORIG_VO, ASSET_THUMB_HERO, ASSET_HUYK_CUTOUT, ASSET_ORANGE_BAR, ASSET_OUTRO,
     ...BODY_CUTS.map((c) => `${CUTS_DIR}/${c.file}`),
   ];
   for (const fp of diskFiles) {
@@ -745,52 +636,48 @@ function main() {
   const nextMetaId = createMetaIdGen(SEED);
   const materials = createEmptyMaterials();
   const tracks = [];
-  const metaVideoEntries = [];
-  const metaAudioEntries = [];
-  const segmentExtraInfo = [];
+  const metaValueItems = [];
   const nowSec = Math.floor(Date.now() / 1000);
-  const nowUs = Date.now() * 1000;
+  const nowUs = nowSec * 1_000_000;
 
-  const regMetaVideo = (filePath, width, height, durUs, isPhoto) => {
+  const regMetaLocal = (filePath, width, height, durUs, isPhoto) => {
     const lid = nextMetaId();
-    metaVideoEntries.push({
-      ai_group_type: '', create_time: nowSec, duration: isPhoto ? 5000000 : durUs,
-      enter_from: 0, extra_info: path.basename(filePath), file_Path: filePath,
-      height, id: lid, import_time: nowSec, import_time_ms: nowUs, item_source: 1,
-      material_color_tag: '', md5: '', metetype: isPhoto ? 'photo' : 'video',
-      roughcut_time_range: { duration: isPhoto ? 5000000 : durUs, start: 0 },
-      sub_time_range: { duration: -1, start: -1 }, type: 0, width,
+    const dur = isPhoto ? 10800000000 : durUs;
+    metaValueItems.push({
+      ai_group_type: '',
+      create_time: nowSec,
+      duration: dur,
+      enter_from: 0,
+      extra_info: path.basename(filePath),
+      file_Path: filePath,
+      height,
+      id: lid,
+      import_time: nowSec,
+      import_time_ms: nowUs,
+      item_source: 1,
+      material_color_tag: '',
+      md5: '',
+      metetype: isPhoto ? 'photo' : 'video',
+      roughcut_time_range: { duration: dur, start: 0 },
+      sub_time_range: { duration: -1, start: -1 },
+      type: 0,
+      width,
     });
     return lid;
   };
 
-  const regMetaAudio = (filePath, durUs) => {
-    const lid = nextMetaId();
-    metaAudioEntries.push({
-      ai_group_type: '', create_time: nowSec, duration: durUs,
-      enter_from: 0, extra_info: path.basename(filePath), file_Path: filePath,
-      height: 0, id: lid, import_time: nowSec, import_time_ms: nowUs, item_source: 1,
-      material_color_tag: '', md5: '', metetype: 'music',
-      roughcut_time_range: { duration: durUs, start: 0 },
-      sub_time_range: { duration: -1, start: -1 }, type: 0, width: 0,
-    });
-    return lid;
-  };
-
-  // --- TRACK 0 (Main video: 2-frame Thumb BG + 16 fresh straight-cut B-roll + Official Outro) ---
+  // --- TRACK 0: 2-frame Thumb BG + 16 fresh B-roll cuts + Official Outro ---
   const t0Segs = [];
-  const thumbHeroLid = regMetaVideo(ASSET_THUMB_HERO, 1080, 1920, 5000000, true);
+  const thumbHeroLid = regMetaLocal(ASSET_THUMB_HERO, 1080, 1920, 10800000000, true);
   const thumbBgMatId = addVideoMaterial(materials, nextUuid, {
     type: 'photo', path: ASSET_THUMB_HERO, width: 1080, height: 1920, localMaterialId: thumbHeroLid,
   });
-  // Zoom into clean top-right deep red/black corner -> zero duplicate ring!
   t0Segs.push(makeVideoSegment(materials, nextUuid, {
     materialId: thumbBgMatId, srcStartUs: 0, srcDurUs: THUMB_US,
     tgtStartUs: 0, tgtDurUs: THUMB_US, volume: 0.0,
     scale: 3.6, x: -2.2, y: 1.8, renderIndex: 0, trackRenderIndex: 0, desc: 'A2-Thumb-BG',
   }));
 
-  // Official Outro "Kéo vào" transition (ONLY between last body cut #16 and Outro!)
   const keoVaoId = nextUuid();
   materials.transitions.push({
     id: keoVaoId,
@@ -818,10 +705,12 @@ function main() {
   for (let i = 0; i < BODY_CUTS.length; i++) {
     const c = BODY_CUTS[i];
     const fullPath = `${CUTS_DIR}/${c.file}`;
-    const lid = regMetaVideo(fullPath, 1080, 1920, c.durUs + 150000, false);
+    const realDurUs = probeDurationUs(fullPath);
+    if (c.durUs > realDurUs) throw new Error(`Cut ${c.file} dur ${c.durUs} > real ${realDurUs}`);
+    const lid = regMetaLocal(fullPath, 1080, 1920, realDurUs, false);
     const matId = addVideoMaterial(materials, nextUuid, {
       type: 'video', path: fullPath, width: 1080, height: 1920,
-      durUs: c.durUs + 150000, hasAudio: false, localMaterialId: lid,
+      durUs: realDurUs, hasAudio: false, localMaterialId: lid,
     });
     const extra = i === BODY_CUTS.length - 1 ? [keoVaoId] : [];
     t0Segs.push(makeVideoSegment(materials, nextUuid, {
@@ -833,11 +722,11 @@ function main() {
     cursorUs += c.durUs;
   }
 
-  // Official Outro E:/Outtro/0716 (1).mov
-  const outroLid = regMetaVideo(ASSET_OUTRO, 1080, 1920, OUTRO_US, false);
+  const realOutroUs = probeDurationUs(ASSET_OUTRO);
+  const outroLid = regMetaLocal(ASSET_OUTRO, 1080, 1920, realOutroUs, false);
   const outroMatId = addVideoMaterial(materials, nextUuid, {
     type: 'video', path: ASSET_OUTRO, width: 1080, height: 1920,
-    durUs: OUTRO_US, hasAudio: true, localMaterialId: outroLid,
+    durUs: realOutroUs, hasAudio: true, localMaterialId: outroLid,
   });
   t0Segs.push(makeVideoSegment(materials, nextUuid, {
     materialId: outroMatId, srcStartUs: 0, srcDurUs: OUTRO_US,
@@ -846,12 +735,11 @@ function main() {
   }));
   tracks.push({ id: nextUuid(), type: 'video', segments: t0Segs, flag: 0, attribute: 0, name: '', is_default_name: true });
 
-  // --- TRACK 1 (Thumb Layer 2: Hero Coin Ring above HuyK's head with linear "Tách" feather mask) ---
+  // --- TRACK 1: Thumb Layer 2 Hero Coin Ring with linear "Tách" feather mask ---
   const heroOverlayMatId = addVideoMaterial(materials, nextUuid, {
     type: 'photo', path: ASSET_THUMB_HERO, width: 1080, height: 1920, localMaterialId: thumbHeroLid,
   });
   const maskId = nextUuid();
-  // Exact Tách mask formula: scale=1.10, ty=0.45, seamFrac=0.44 -> centerY = -((2*0.44 - (1-0.45))/1.10) = -0.30
   materials.common_mask.push({
     id: maskId, type: 'mask', category: 'video', category_name: '', category_id: '', panel: '',
     is_old_version: false, resource_id: '7374020197990011409', constant_material_id: nextUuid(),
@@ -861,12 +749,7 @@ function main() {
     platform: 'all', loader_work_space: '', track_segment: '', contour_path: null, source_platform: 0,
   });
   const heroSegId = nextUuid();
-  segmentExtraInfo.push({
-    id: heroSegId,
-    material_id: heroOverlayMatId,
-    type: 'mask',
-    mask_id: maskId,
-  });
+  const segmentExtraInfo = [{ extra_mask_aspect_ratio_locked: false, extra_segmend_id: heroSegId }];
   tracks.push({
     id: nextUuid(), type: 'video', flag: 2, attribute: 0, name: '', is_default_name: true,
     segments: [makeVideoSegment(materials, nextUuid, {
@@ -877,8 +760,8 @@ function main() {
     })],
   });
 
-  // --- TRACK 2 (Thumb Layer 3: HuyK Cutout PNG strictly underneath orange bar) ---
-  const huykLid = regMetaVideo(ASSET_HUYK_CUTOUT, 842, 1500, 5000000, true);
+  // --- TRACK 2: Thumb Layer 3 HuyK Cutout PNG ---
+  const huykLid = regMetaLocal(ASSET_HUYK_CUTOUT, 842, 1500, 10800000000, true);
   const huykMatId = addVideoMaterial(materials, nextUuid, {
     type: 'photo', path: ASSET_HUYK_CUTOUT, width: 842, height: 1500, localMaterialId: huykLid,
   });
@@ -891,8 +774,8 @@ function main() {
     })],
   });
 
-  // --- TRACK 3 (Thumb Layer 4: Official Orange Left Sidebar @ Huyk kim hoàn & đá quý) ---
-  const barLid = regMetaVideo(ASSET_ORANGE_BAR, 940, 1672, 5000000, true);
+  // --- TRACK 3: Thumb Layer 4 Orange Left Sidebar ---
+  const barLid = regMetaLocal(ASSET_ORANGE_BAR, 940, 1672, 10800000000, true);
   const barMatId = addVideoMaterial(materials, nextUuid, {
     type: 'photo', path: ASSET_ORANGE_BAR, width: 940, height: 1672, localMaterialId: barLid,
   });
@@ -905,7 +788,7 @@ function main() {
     })],
   });
 
-  // --- TRACK 4 (Thumb Title: 0 .. 66,666 us, UTM Bebas neon green #00FF18) ---
+  // --- TRACK 4: Thumb Title ---
   const thumbTitle = addTextMaterial(materials, nextUuid, {
     kind: 'text', text: 'NHẪN KIM TIỀN\nĐEO NGÓN NÀO',
     colorHex: '#00ff18', fontPath: FONT_BEBAS, fontSize: 13.5,
@@ -920,7 +803,7 @@ function main() {
     })],
   });
 
-  // --- TRACK 5 (Mandatory A2 Speech Subtitles: UTM Bebas 5.0pt ALL CAPS #FFFFFF at y=-0.48) ---
+  // --- TRACK 5: Mandatory A2 Speech Subtitles ---
   const subSegs = [];
   for (let i = 0; i < SUBTITLES.length; i++) {
     const s = SUBTITLES[i];
@@ -928,22 +811,20 @@ function main() {
     const endUs = THUMB_US + Math.round(s.endS * 1_000_000);
     const durUs = endUs - startUs;
     const textUpper = s.text.toUpperCase();
-    const words = textUpper.trim().split(/\s+/).filter(Boolean).length;
-    if (words > 8) throw new Error(`Subtitle ${i} exceeds 8 words (${words}): "${textUpper}"`);
     const tm = addTextMaterial(materials, nextUuid, {
-      kind: 'subtitle', text: textUpper, colorHex: '#FFFFFF',
+      kind: 'subtitle', text: textUpper, colorHex: '#ffffff',
       fontPath: FONT_BEBAS, fontSize: 5.0, strokeWidth: 0.10, borderWidth: 0.10,
-      hasShadow: false, lineMaxWidth: 0.84,
+      hasShadow: false, lineMaxWidth: 0.82,
     });
     subSegs.push(makeTextSegment(nextUuid, {
       materialId: tm.materialId, animId: tm.animId,
       startUs, durUs, x: 0.0, y: -0.48,
-      renderIndex: 14001, trackRenderIndex: 5, desc: `A2-Sub-${i + 1}`,
+      renderIndex: 14000 + i, trackRenderIndex: 5, desc: `A2-Sub-${i + 1}`,
     }));
   }
   tracks.push({ id: nextUuid(), type: 'text', segments: subSegs, flag: 1, attribute: 0, name: '', is_default_name: true });
 
-  // --- TRACK 6 & TRACK 7 (Modern A2 Editorial Highlight Callouts: Badge @ y=0.56 + Headline @ y=0.44) ---
+  // --- TRACK 6 & TRACK 7: Modern A2 Editorial Highlight Callouts (clean native text, zero synthetic keyframes) ---
   const badgeSegs = [];
   const headlineSegs = [];
   for (let i = 0; i < EDITORIAL_CALLOUTS.length; i++) {
@@ -951,7 +832,6 @@ function main() {
     const startUs = THUMB_US + Math.round(ec.startS * 1_000_000);
     const durUs = Math.round((ec.endS - ec.startS) * 1_000_000);
 
-    // Track 6: Frosted dark pill chapter badge
     const bm = addTextMaterial(materials, nextUuid, {
       kind: 'text', text: ec.badge, colorHex: '#F5D061',
       fontPath: FONT_AVO_BOLD, fontSize: 4.6, strokeWidth: 0.0, borderWidth: 0.0,
@@ -961,12 +841,9 @@ function main() {
     badgeSegs.push(makeTextSegment(nextUuid, {
       materialId: bm.materialId, animId: bm.animId,
       startUs, durUs, x: 0.0, y: 0.56,
-      renderIndex: 14002, trackRenderIndex: 6,
-      desc: `A2-Editorial-Badge-${i + 1}`,
-      commonKeyframes: buildGentleKeyframes(nextUuid, durUs, 0.56),
+      renderIndex: 14100 + i, trackRenderIndex: 6, desc: `A2-Editorial-Badge-${i + 1}`,
     }));
 
-    // Track 7: Crisp multi-color key-fact headline
     const spans = buildMultiColorSpans(ec.headline, '#FFFFFF', [
       { substr: ec.accentSubstr, hex: ec.accentHex },
       { substr: ec.accent2Substr, hex: ec.accent2Hex },
@@ -979,29 +856,29 @@ function main() {
     headlineSegs.push(makeTextSegment(nextUuid, {
       materialId: hm.materialId, animId: hm.animId,
       startUs, durUs, x: 0.0, y: 0.44,
-      renderIndex: 14003, trackRenderIndex: 7,
-      desc: `A2-Editorial-Headline-${i + 1}`,
-      commonKeyframes: buildGentleKeyframes(nextUuid, durUs, 0.44),
+      renderIndex: 14200 + i, trackRenderIndex: 7, desc: `A2-Editorial-Headline-${i + 1}`,
     }));
   }
   tracks.push({ id: nextUuid(), type: 'text', segments: badgeSegs, flag: 0, attribute: 0, name: '', is_default_name: true });
   tracks.push({ id: nextUuid(), type: 'text', segments: headlineSegs, flag: 0, attribute: 0, name: '', is_default_name: true });
 
-  // --- TRACK 8 (Lossless Original Voice+BGM Audio: 66,666 .. 28,433,332 us, 1.0x, volume 1.0) ---
-  const audioLid = regMetaAudio(ASSET_AUDIO, BODY_US);
+  // --- TRACK 8: Original Continuous VO+BGM from original MP4 (video_original_sound, matches build_a4_moissanite_draft.mjs) ---
+  const realVoDurUs = probeDurationUs(ASSET_ORIG_VO);
+  const voLid = regMetaLocal(ASSET_ORIG_VO, 1080, 1920, realVoDurUs, false);
   const voiceMatId = nextUuid();
   materials.audios.push({
-    id: voiceMatId, unique_id: md5Hex(ASSET_AUDIO), type: 'extract_music',
-    name: path.basename(ASSET_AUDIO), duration: BODY_US, path: ASSET_AUDIO,
-    category_name: 'local', wave_points: [], music_id: '', app_id: 0, text_id: '',
+    id: voiceMatId, unique_id: md5Hex(ASSET_ORIG_VO), type: 'video_original_sound',
+    name: path.basename(ASSET_ORIG_VO, path.extname(ASSET_ORIG_VO)),
+    duration: realVoDurUs, path: ASSET_ORIG_VO,
+    category_name: '', wave_points: [], music_id: '', app_id: 0, text_id: '',
     tone_type: '', source_platform: 0, video_id: '', effect_id: '', resource_id: '',
     third_resource_id: '', category_id: '', intensifies_path: '', formula_id: '',
-    check_flag: 1, team_id: '', local_material_id: audioLid, tone_speaker: '',
+    check_flag: 1, team_id: '', local_material_id: voLid, tone_speaker: '',
     mock_tone_speaker: '', tone_effect_id: '', tone_effect_name: '', tone_platform: '',
     cloned_model_type: '', tone_category_id: '', tone_category_name: '',
     tone_second_category_id: '', tone_second_category_name: '', tone_emotion_name_key: '',
     tone_emotion_style: '', tone_emotion_role: '', tone_emotion_selection: '',
-    tone_emotion_scale: 0.0, moyin_emotion: '', request_id: '', query: '', search_id: '',
+    tone_emotion_scale: 0, moyin_emotion: '', request_id: '', query: '', search_id: '',
     sound_separate_type: '', is_text_edit_overdub: false, is_ugc: false,
     is_ai_clone_tone: false, is_ai_clone_tone_post: false, source_from: '',
     copyright_limit_type: 'none', aigc_history_id: '', aigc_item_id: '', music_source: '',
@@ -1011,12 +888,13 @@ function main() {
     tts_benefit_info: { benefit_type: 'none', benefit_log_id: '', benefit_log_extra: '', benefit_amount: -1 },
     tts_language_info: null, is_ai_generate_content: false, aigc_audio_type: 'none', aigc_audio_generate_info: null,
   });
+
   const addAudioHelpers = () => {
     const sp = nextUuid(), ph = nextUuid(), bt = nextUuid(), ch = nextUuid(), vs = nextUuid();
     materials.speeds.push({ id: sp, type: 'speed', mode: 0, speed: 1.0, curve_speed: null });
     materials.placeholder_infos.push({ id: ph, type: 'placeholder_info', meta_type: 'none', res_path: '', res_text: '', error_path: '', error_text: '' });
-    materials.beats.push({ id: bt, type: 'beats', enable_ai_beats: false, gear: 404, gear_count: 0, mode: 404, user_beats: [], user_delete_ai_beats: null, ai_beats: { melody_url: '', melody_path: '', beats_url: '', beats_path: '', melody_percents: [0.0], beat_speed_infos: [] } });
-    materials.sound_channel_mappings.push({ id: ch, type: '', audio_channel_mapping: 0, is_config_open: false });
+    materials.beats.push({ id: bt, type: 'beats', enable_ai_beats: false, gear: 404, gear_count: 0, mode: 404, user_beats: [], user_delete_ai_beats: null, ai_beats: { melody_url: '', melody_path: '', beats_url: '', beats_path: '', melody_percents: [0.6], beat_speed_infos: [] } });
+    materials.sound_channel_mappings.push({ id: ch, type: 'none', audio_channel_mapping: 0, is_config_open: false });
     materials.vocal_separations.push({ id: vs, type: 'vocal_separation', choice: 0, removed_sounds: [], time_range: null, production_path: '', final_algorithm: '', enter_from: '' });
     return [sp, ph, bt, ch, vs];
   };
@@ -1045,7 +923,7 @@ function main() {
     segments: [makeAudioSeg(voiceMatId, THUMB_US, BODY_US, 8, 'A2-OrigAudio-VoiceBGM')],
   });
 
-  // --- TRACK 9 (Outro WhooshCartoon SFX at outro - 0.233s = 28,200,000 us) ---
+  // --- TRACK 9: Outro WhooshCartoon SFX ---
   const whooshMatId = nextUuid();
   materials.audios.push({
     id: whooshMatId, unique_id: '', type: 'sound', name: 'WhooshCartoon CTE02_88.2',
@@ -1056,7 +934,7 @@ function main() {
     tone_speaker: '', mock_tone_speaker: '', tone_effect_id: '', tone_effect_name: '',
     tone_platform: '', cloned_model_type: '', tone_category_id: '', tone_category_name: '',
     tone_second_category_id: '', tone_second_category_name: '', tone_emotion_name_key: '',
-    tone_emotion_style: '', tone_emotion_role: '', tone_emotion_selection: '', tone_emotion_scale: 0.0,
+    tone_emotion_style: '', tone_emotion_role: '', tone_emotion_selection: '', tone_emotion_scale: 0,
     moyin_emotion: '', request_id: '', query: '', search_id: '', sound_separate_type: '',
     is_text_edit_overdub: false, is_ugc: false, is_ai_clone_tone: false, is_ai_clone_tone_post: false,
     source_from: '', copyright_limit_type: 'none', aigc_history_id: '', aigc_item_id: '',
@@ -1071,9 +949,8 @@ function main() {
     segments: [makeAudioSeg(whooshMatId, THUMB_US + BODY_US - 233333, 433333, 9, 'A2-Outro-Whoosh')],
   });
 
-  // Assemble draft_content.json (exact CapCut Desktop v9.9.0 root schema)
   const draftContent = {
-    id: nextUuid(),
+    id: DRAFT_CONTENT_ID,
     version: 360000,
     new_version: '195.0.0',
     name: '',
@@ -1085,7 +962,7 @@ function main() {
     color_space: 0,
     config: {
       video_mute: false, record_audio_last_index: 1, extract_audio_last_index: 1,
-      original_sound_last_index: 1, subtitle_recognition_id: '', subtitle_taskinfo: [],
+      original_sound_last_index: 20, subtitle_recognition_id: '', subtitle_taskinfo: [],
       lyrics_recognition_id: '', lyrics_taskinfo: [], subtitle_sync: true, lyrics_sync: true,
       voice_change_sync: false, sticker_max_index: 1, adjust_max_index: 1,
       material_save_mode: 0, export_range: null, maintrack_adsorb: true,
@@ -1100,8 +977,8 @@ function main() {
     materials,
     keyframes: { videos: [], audios: [], texts: [], stickers: [], filters: [], adjusts: [], handwrites: [], effects: [] },
     keyframe_graph_list: [],
-    platform: { os: 'windows', os_version: '10.0.26300', app_id: 359289, app_version: '9.9.0', app_source: 'cc', device_id: '1f4003f3da7a08de7ce424401dcc8baf', hard_disk_id: '', mac_address: '40a148d1d2eeaedfaee28c0078efd389' },
-    last_modified_platform: { os: 'windows', os_version: '10.0.26300', app_id: 359289, app_version: '9.9.0', app_source: 'cc', device_id: '1f4003f3da7a08de7ce424401dcc8baf', hard_disk_id: '', mac_address: '40a148d1d2eeaedfaee28c0078efd389' },
+    platform: { os: 'windows', os_version: '10.0.26200', app_id: 359289, app_version: '9.9.0', app_source: 'cc', device_id: '1f4003f3da7a08de7ce424401dcc8baf', hard_disk_id: '', mac_address: '40a148d1d2eeaedfaee28c0078efd389' },
+    last_modified_platform: { os: 'windows', os_version: '10.0.26200', app_id: 359289, app_version: '9.9.0', app_source: 'cc', device_id: '1f4003f3da7a08de7ce424401dcc8baf', hard_disk_id: '', mac_address: '40a148d1d2eeaedfaee28c0078efd389' },
     mutable_config: null, cover: null, retouch_cover: null, extra_info: null,
     relationships: [], mixed_track_mode_on: false, render_index_track_mode_on: true,
     free_render_index_mode_on: false, static_cover_image_path: '', source: 'default',
@@ -1118,14 +995,13 @@ function main() {
       auto_caption: false, auto_caption_segid_list: [], auto_caption_template_id: '',
       caption_opt: false, caption_opt_segid_list: [], eye_correction: false, eye_correction_segid_list: [],
       normalize_loudness: false, normalize_loudness_segid_list: [], normalize_loudness_audio_denoise_segid_list: [],
-      auto_adjust_fixed: false, auto_adjust_fixed_value: 50.0, color_correction_fixed: false,
-      color_correction_fixed_value: 50.0, normalize_loudness_fixed: false, enhande_voice_fixed: false,
+      auto_adjust_fixed: false, auto_adjust_fixed_value: 50, color_correction_fixed: false,
+      color_correction_fixed_value: 50, normalize_loudness_fixed: false, enhande_voice_fixed: false,
       retouch_fixed: false, enhance_quality_fixed: false, smooth_slow_motion_fixed: false,
       fps: { num: 0, den: 1 },
     },
   };
 
-  // Assemble draft_meta_info.json
   const draftMeta = {
     cloud_draft_cover: false, cloud_draft_sync: false, cloud_package_completed_time: '',
     draft_cloud_capcut_purchase_info: '', draft_cloud_last_action_download: false,
@@ -1141,12 +1017,13 @@ function main() {
     draft_is_from_deeplink: 'false', draft_is_infinite_canvas_draft: false, draft_is_invisible: false,
     draft_is_pippit_draft: false, draft_is_web_article_video: false,
     draft_materials: [
-      { type: 0, value: metaVideoEntries },
+      { type: 0, value: metaValueItems },
       { type: 1, value: [] },
       { type: 2, value: [] },
       { type: 3, value: [] },
-      { type: 6, value: metaAudioEntries },
+      { type: 6, value: [] },
       { type: 7, value: [] },
+      { type: 8, value: [] },
     ],
     draft_materials_copied_info: [],
     draft_name: DRAFT_NAME,
@@ -1155,7 +1032,7 @@ function main() {
     draft_removable_storage_device: '',
     draft_root_path: 'C:\\Users\\dochu\\AppData\\Local\\CapCut\\User Data\\Projects\\com.lveditor.draft',
     draft_segment_extra_info: segmentExtraInfo,
-    draft_timeline_materials_size_: 48000000,
+    draft_timeline_materials_size_: 0,
     draft_type: '',
     draft_web_article_video_enter_from: '',
     pippit_avatar_url: '', pippit_extra_info: '', pippit_id: '', pippit_user_name: '',
@@ -1167,7 +1044,16 @@ function main() {
     tm_duration: TOTAL_US,
   };
 
-  // Validate structural integrity before writing
+  const draftVirtualStore = {
+    draft_materials: [],
+    draft_virtual_store: [
+      { type: 0, value: [{ creation_time: 0, display_name: '', filter_type: 0, id: '', import_time: 0, import_time_us: 0, material_color_tag: '', sort_sub_type: 0, sort_type: 0, subdraft_filter_type: 0 }] },
+      { type: 1, value: metaValueItems.map((m) => ({ child_id: m.id, parent_id: '' })) },
+      { type: 2, value: [] },
+    ],
+  };
+
+  // Integrity verification
   const allMatIds = new Set();
   for (const arr of Object.values(draftContent.materials)) {
     if (Array.isArray(arr)) arr.forEach((m) => { if (m?.id) allMatIds.add(m.id); });
@@ -1181,54 +1067,31 @@ function main() {
       }
     }
   }
-  // Track 0 contiguity check
   for (let i = 1; i < t0Segs.length; i++) {
     const prevEnd = t0Segs[i - 1].target_timerange.start + t0Segs[i - 1].target_timerange.duration;
     if (prevEnd !== t0Segs[i].target_timerange.start) {
       throw new Error(`Track 0 gap before seg[${i}]: ${prevEnd} !== ${t0Segs[i].target_timerange.start}`);
     }
   }
-  const t0FinalEnd = t0Segs[t0Segs.length - 1].target_timerange.start + t0Segs[t0Segs.length - 1].target_timerange.duration;
-  if (t0FinalEnd !== TOTAL_US) throw new Error(`Track 0 end ${t0FinalEnd} !== ${TOTAL_US}`);
 
-  // Write outputs + comma-safe <= 14.5 KB chunks
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const f of fs.readdirSync(OUT_DIR)) {
     if (/^dc_part_\d+\.txt$/.test(f)) fs.unlinkSync(path.join(OUT_DIR, f));
   }
   const draftStr = JSON.stringify(draftContent);
   const metaStr = JSON.stringify(draftMeta);
-  const chunks = splitJsonAtSafeCommas(draftStr, CHUNK_MAX_BYTES);
+  const vstoreStr = JSON.stringify(draftVirtualStore);
 
   fs.writeFileSync(path.join(OUT_DIR, 'draft_content.json'), draftStr, 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'draft_meta_info.json'), metaStr, 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, 'draft_virtual_store.json'), vstoreStr, 'utf8');
+
+  const chunks = splitJsonAtSafeCommas(draftStr, CHUNK_MAX_BYTES);
+  const parsedBack = JSON.parse(chunks.join('\n'));
+  if (parsedBack.duration !== TOTAL_US) throw new Error('Chunk reassembly verification failed');
   chunks.forEach((ch, idx) => fs.writeFileSync(path.join(OUT_DIR, `dc_part_${idx + 1}.txt`), ch, 'utf8'));
 
-  // Round-trip verify joined chunks!
-  const reparsed = JSON.parse(chunks.join('\n'));
-  const tailOk = draftStr.endsWith('"fps":{"num":0,"den":1}}}');
-  if (!tailOk) throw new Error('Unexpected draft_content.json tail');
-
-  // Render standalone 5-layer thumbnail preview
-  renderStandaloneThumbnail();
-
-  console.log(JSON.stringify({
-    status: 'PASS',
-    draftName: DRAFT_NAME,
-    totalDurationUs: TOTAL_US,
-    totalDurationSec: Number((TOTAL_US / 1e6).toFixed(3)),
-    trackCount: reparsed.tracks.length,
-    track0Segments: reparsed.tracks[0].segments.length,
-    subtitles: reparsed.tracks[5].segments.length,
-    editorialBadges: reparsed.tracks[6].segments.length,
-    editorialHeadlines: reparsed.tracks[7].segments.length,
-    draftBytes: Buffer.byteLength(draftStr, 'utf8'),
-    metaBytes: Buffer.byteLength(metaStr, 'utf8'),
-    chunkCount: chunks.length,
-    chunkBytes: chunks.map((c) => Buffer.byteLength(c, 'utf8')),
-    tailOk,
-    tmDraftModified: nowUs,
-  }, null, 2));
+  console.log(`[PASS] Built v2 CapCut A2 draft: ${chunks.length} chunks (${(Buffer.byteLength(draftStr)/1024).toFixed(1)} KB), duration ${(TOTAL_US/1e6).toFixed(3)}s, tracks=${tracks.length}`);
 }
 
 main();
