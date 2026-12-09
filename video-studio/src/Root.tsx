@@ -17,10 +17,20 @@ import { HuyKCartierA2Video } from './cartier-a2/HuyKCartierA2Video';
 import { CARTIER_A2_FPS, CARTIER_A2_TOTAL_FRAMES } from './cartier-a2/cartierA2Data';
 import { HuyKRubyA2Video } from './ruby-a2/HuyKRubyA2Video';
 import { RUBY_A2_FPS, RUBY_A2_TOTAL_FRAMES } from './ruby-a2/rubyA2Data';
+import { HuyKSwarovskiA2Video } from './swarovski-a2/HuyKSwarovskiA2Video';
+import { SWAROVSKI_A2_FPS, SWAROVSKI_A2_TOTAL_FRAMES } from './swarovski-a2/swarovskiA2Data';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="HuyKSwarovskiA2"
+        component={HuyKSwarovskiA2Video}
+        durationInFrames={SWAROVSKI_A2_TOTAL_FRAMES}
+        fps={SWAROVSKI_A2_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
       <Composition
         id="HuyKRubyA2"
         component={HuyKRubyA2Video}

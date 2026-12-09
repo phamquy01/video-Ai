@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Wattens, Áo — Cái Nôi Công Nghệ Cắt Pha Lê Cuối Thế Kỷ 19",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 3.80,
+    "tileBasePath": "swarovski-a2/tiles"
+  },
+  "cameraKeyframes": [
+    {
+      "timeSec": 0.0,
+      "lon": 13.2,
+      "lat": 47.55,
+      "zoom": 5.2,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 1.6,
+      "lon": 12.05,
+      "lat": 47.38,
+      "zoom": 6.1,
+      "easing": "easeInOut"
+    },
+    {
+      "timeSec": 3.80,
+      "lon": 11.59,
+      "lat": 47.29,
+      "zoom": 6.85,
+      "easing": "easeInOut"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "poly-aut",
+      "isoA3": "AUT",
+      "startSec": 0.2,
+      "endSec": 3.80,
+      "fadeInSec": 0.35,
+      "color": "#38BDF8",
+      "strokeColor": "#BAE6FD",
+      "fillOpacity": 0.28,
+      "strokeWidth": 4
+    }
+  ],
+  "routes": [],
+  "radars": [
+    {
+      "id": "radar-wattens",
+      "lon": 11.59,
+      "lat": 47.29,
+      "startSec": 0.65,
+      "endSec": 3.80,
+      "color": "#38BDF8",
+      "maxRadiusPx": 110,
+      "ringCount": 3,
+      "periodSec": 1.25
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl-austria",
+      "text": "ÁO (AUSTRIA)",
+      "lon": 13.8,
+      "lat": 47.6,
+      "startSec": 0.35,
+      "endSec": 3.80,
+      "color": "#FEF3C7",
+      "fontSizePx": 48,
+      "offsetPx": [0, 32]
+    },
+    {
+      "id": "lbl-wattens",
+      "text": "WATTENS · 1895",
+      "lon": 11.59,
+      "lat": 47.29,
+      "startSec": 0.90,
+      "endSec": 3.80,
+      "color": "#FFD700",
+      "fontSizePx": 56,
+      "pulse": true,
+      "offsetPx": [0, -68]
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-19c",
+      "type": "hero_number",
+      "startSec": 0.10,
+      "endSec": 3.80,
+      "topPercent": 15,
+      "text": "CUỐI THẾ KỶ 19"
+    }
+  ]
+}
