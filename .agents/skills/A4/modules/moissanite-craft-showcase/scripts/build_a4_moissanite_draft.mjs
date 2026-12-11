@@ -1393,6 +1393,7 @@ export function buildDraftPackage(config, options = {}) {
       const { materialId, animId } = addTextMaterialObj(materials, nextUuid, {
         kind: 'subtitle',
         text: cue.text,
+        fontPath: subStyle.fontPath ?? 'C:/Users/dochu/AppData/Local/Microsoft/Windows/Fonts/UTM Bebas.ttf',
         fontSize: subStyle.fontSize ?? 5.0,
         colorRgb: subStyle.colorRgb || [1.0, 1.0, 1.0],
         colorHex: '#ffffff',
