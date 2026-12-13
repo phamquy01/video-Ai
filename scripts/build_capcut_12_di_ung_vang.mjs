@@ -10,8 +10,11 @@
  *  - Official HuyK Outro: E:/Outtro/0716 (1).mov (2,233,333 us, volume 1.0) entered via "Kéo vào" + Whoosh SFX
  *  - 92 rebuilt native CapCut subtitles (UTM Bebas 5.0pt, ALL CAPS, #FFFFFF, black stroke 0.10,
  *    has_shadow: false, y = -0.46875, line_max_width: 0.82, zero split compound words)
- *  - 10 editorial chapter badges (UTM AvoBold frosted pill) + 10 rich-color headlines (UTM HelveBold)
- *    using 4 locally cached moderate ruchang_fav text animations (zero jarring bounce, zero synthetic keyframes)
+ *  - 10 3-tier staggered kinetic high-contrast display cards (check_flag: 31):
+ *      Tier 1: Solid Accent Tag Pill (UTM AvoBold 4.6pt, y=+0.78)
+ *      Tier 2: Deep Obsidian Card Line 1 (UTM Swiss 721 Black Condensed 8.4pt, y=+0.65, +0.18s stagger)
+ *      Tier 3: Vibrant Inverted Punch Bar Line 2 (UTM Swiss 721 Black Condensed 8.8pt, y=+0.51, +0.42s stagger)
+ *      Animated via 7 locally cached ruchang_fav effects (Pop vào, Nhảy nhẹ, Thu nhỏ 2, Trượt từ trái hiện ra, Trượt lên, Trượt vào)
  *  - 6 tasteful cached "Kéo vào" transitions on key chapter/topic pivots + Outro
  *  - Continuous original MP4 voice+BGM audio (source 33,333..124,733,333 us -> target 66,666..124,766,666 us, 0ms drift)
  */
@@ -61,17 +64,50 @@ function resolveFont(candidates) {
 }
 const FONT_BEBAS = resolveFont(['UTM Bebas.ttf']);
 const FONT_AVO_BOLD = resolveFont(['UTM AvoBold.ttf', 'UTM Avo Bold.ttf', 'arialbd.ttf']);
-const FONT_HELVE_BOLD = resolveFont(['UTM HelveBold.ttf', 'UTM Helve Bold.ttf', 'UTM AvoBold.ttf', 'arialbd.ttf']);
+const FONT_SWISS_BLACK = resolveFont([
+  'UTM Swiss 721 Black Condensed.ttf',
+  'UTM Swiss CondensedBold.ttf',
+  'UTM AvoBold.ttf',
+  'arialbd.ttf',
+]);
 
 // Verified locally cached CapCut effects / animations / masks / SFX (extracted from user's own CapCut drafts)
 const CACHED_ANIMS = {
-  fadeRise: {
-    name: 'Mờ dâng hiện ra',
-    id: '7629344963611872528',
-    resource_id: '7629344963611872528',
+  popIn: {
+    name: 'Pop vào',
+    id: '7646374105163287828',
+    resource_id: '7646374105163287828',
     third_resource_id: '0',
     duration: 500000,
-    path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7629344963611872528/e890c356eb0cbe2263ea43d827b57fc1',
+    anim_adjust_params: null,
+    path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7646374105163287828/623f1b5e6ad1ccf4d5b0cc963646986d',
+  },
+  lightJump: {
+    name: 'Nhảy nhẹ',
+    id: '7563492361758690577',
+    resource_id: '7563492361758690577',
+    third_resource_id: '0',
+    duration: 550000,
+    anim_adjust_params: null,
+    path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7563492361758690577/de0c512c1d5b2b33eacdb1761686af35',
+  },
+  shrinkIn2: {
+    name: 'Thu nhỏ 2',
+    id: '7054480742507614722',
+    resource_id: '7054480742507614722',
+    third_resource_id: '7054480742507614722',
+    duration: 550000,
+    anim_adjust_params: { direction: '', anim_mode: 'all' },
+    path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7054480742507614722/d57145a34871f239c1512d7c748e3131',
+  },
+  slideLeft: {
+    name: 'Trượt từ trái hiện ra',
+    id: '7646372350715268373',
+    resource_id: '7646372350715268373',
+    third_resource_id: '0',
+    duration: 450000,
+    anim_adjust_params: null,
+    path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7646372350715268373/c7b4fe8873ef1935753b6f9146490069',
   },
   slideUp: {
     name: 'Trượt lên',
@@ -79,23 +115,26 @@ const CACHED_ANIMS = {
     resource_id: '6763470111253729803',
     third_resource_id: '6763470111253729803',
     duration: 500000,
+    anim_adjust_params: null,
     path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/6763470111253729803/7369b47c2bd5267948b0422f69f686c0',
-  },
-  slideLeft: {
-    name: 'Trượt từ trái hiện ra',
-    id: '7646372350715268373',
-    resource_id: '7646372350715268373',
-    third_resource_id: '0',
-    duration: 500000,
-    path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7646372350715268373/c7b4fe8873ef1935753b6f9146490069',
   },
   slideIn: {
     name: 'Trượt vào',
     id: '7642258689478429970',
     resource_id: '7642258689478429970',
     third_resource_id: '0',
-    duration: 450000,
+    duration: 500000,
+    anim_adjust_params: null,
     path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7642258689478429970/b64b8f50e26f99fcc1d8a14e69855e36',
+  },
+  fadeRise: {
+    name: 'Mờ dâng hiện ra',
+    id: '7629344963611872528',
+    resource_id: '7629344963611872528',
+    third_resource_id: '0',
+    duration: 500000,
+    anim_adjust_params: null,
+    path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7629344963611872528/e890c356eb0cbe2263ea43d827b57fc1',
   },
 };
 
@@ -122,7 +161,7 @@ const CACHED_WHOOSH = {
 };
 
 // Deterministic UUID generators
-const SEED = 'capcut-12-di-ung-vang-douyin-v1';
+const SEED = 'capcut-12-di-ung-vang-douyin-v2';
 let uCnt = 0;
 function nextUuid() {
   uCnt += 1;
@@ -271,115 +310,96 @@ const BODY_PLAN = [
   { kind: 'huyk',  file: `${HUYK_DIR}/huyk_11.mp4`,                 s: 118.800000, e: 124.733333, transOutUs: 466666, whooshVol: 1.0 },
 ];
 
-// 10 Tasteful, Moderate Animated Editorial Text Callouts (source_t seconds)
-// Positioned strictly in upper safe band (badge y = +0.72, headline y = +0.58 -> clear of HuyK's hair & bottom subtitles!)
+// 10 3-Tier Staggered Kinetic High-Contrast Display Cards (source_t seconds)
+// Positioned strictly in upper safe band above HuyK's hair (hair top ~y=+0.37):
+//   Tier 1 (Solid Tag Pill):        y = +0.78, UTM AvoBold 4.6pt
+//   Tier 2 (Obsidian Glass Line 1): y = +0.65, UTM Swiss 721 Black Condensed 8.4pt
+//   Tier 3 (Inverted Punch Line 2): y = +0.51, UTM Swiss 721 Black Condensed 8.8pt
 const EDITORIAL_CALLOUTS = [
   {
     s: 0.033, e: 4.860,
-    badge: 'THẮC MẮC PHỔ BIẾN', badgeColor: '#FF7B72', badgeAnim: 'slideLeft',
-    headline: 'ĐEO VÀNG BỊ NGỨA\nCÓ PHẢI VÀNG GIẢ?',
-    spans: [
-      { text: 'ĐEO VÀNG BỊ NGỨA\n', color: '#FFFFFF' },
-      { text: 'CÓ PHẢI VÀNG GIẢ?', color: '#FFE066' },
-    ],
-    headAnim: 'fadeRise',
+    badge: 'THẮC MẮC PHỔ BIẾN', badgeBg: '#D92D3A', badgeFg: '#FFFFFF', badgeAnim: 'slideLeft',
+    line1: 'ĐEO VÀNG BỊ NGỨA', line1Anim: 'slideUp', line1DelaySec: 0.18,
+    line2: 'CÓ PHẢI VÀNG GIẢ?', line2Bg: '#FFD633', line2Fg: '#0D1017', line2Anim: 'lightJump', line2DelaySec: 0.42,
   },
   {
     s: 19.350, e: 24.180,
-    badge: 'SỰ THẬT CẦN BIẾT', badgeColor: '#F6D279', badgeAnim: 'fadeRise',
-    headline: 'CHƯA CHẮC ĐÃ LÀ\nVÀNG GIẢ!',
-    spans: [
-      { text: 'CHƯA CHẮC ĐÃ LÀ\n', color: '#FFFFFF' },
-      { text: 'VÀNG GIẢ!', color: '#FFE066' },
-    ],
-    headAnim: 'slideUp',
+    badge: 'SỰ THẬT CẦN BIẾT', badgeBg: '#FFD633', badgeFg: '#0D1017', badgeAnim: 'popIn',
+    line1: 'CHƯA CHẮC ĐÃ LÀ', line1Anim: 'slideIn', line1DelaySec: 0.18,
+    line2: 'VÀNG GIẢ!', line2Bg: '#FFD633', line2Fg: '#0D1017', line2Anim: 'shrinkIn2', line2DelaySec: 0.42,
   },
   {
     s: 34.180, e: 44.980,
-    badge: '01 • HÀM LƯỢNG VÀNG', badgeColor: '#F6D279', badgeAnim: 'slideLeft',
-    headline: 'VÀNG 24K (4 SỐ 9)\n99,99% NGUYÊN CHẤT',
-    spans: [
-      { text: 'VÀNG 24K (4 SỐ 9)\n', color: '#FFE066' },
-      { text: '99,99% NGUYÊN CHẤT', color: '#FFFFFF' },
-    ],
-    headAnim: 'fadeRise',
-    headDelaySec: 3.82, // headline fades in cleanly at 38.00s right when HuyK says "vàng 24K"
+    badge: '01 • HÀM LƯỢNG VÀNG', badgeBg: '#FFD633', badgeFg: '#0D1017', badgeAnim: 'slideLeft',
+    line1: 'VÀNG 24K (4 SỐ 9)', line1Anim: 'slideUp', line1DelaySec: 3.82, // 38.00s right when HuyK says "vàng 24K"
+    line2: '99,99% NGUYÊN CHẤT', line2Bg: '#FFD633', line2Fg: '#0D1017', line2Anim: 'popIn', line2DelaySec: 4.08,
   },
   {
     s: 45.050, e: 53.450,
-    badge: '01 • CÔNG THỨC VÀNG 18K', badgeColor: '#F6D279', badgeAnim: 'fadeRise',
-    headline: '18 ÷ 24 = 75% VÀNG\n25% KIM LOẠI PHA',
-    spans: [
+    badge: '01 • CÔNG THỨC 18K', badgeBg: '#FFD633', badgeFg: '#0D1017', badgeAnim: 'slideLeft',
+    line1: '18 ÷ 24 = 75% VÀNG',
+    line1Spans: [
       { text: '18 ÷ 24 = ', color: '#FFFFFF' },
-      { text: '75% VÀNG\n', color: '#FFE066' },
-      { text: '25% KIM LOẠI PHA', color: '#FF7B72' },
+      { text: '75% VÀNG', color: '#FFD633' },
     ],
-    headAnim: 'slideUp',
+    line1Anim: 'slideIn', line1DelaySec: 0.18,
+    line2: '25% KIM LOẠI PHA', line2Bg: '#D92D3A', line2Fg: '#FFFFFF', line2Anim: 'lightJump', line2DelaySec: 0.42,
   },
   {
     s: 53.480, e: 62.250,
-    badge: 'VÀNG 10K • 14K • 18K', badgeColor: '#F6D279', badgeAnim: 'slideLeft',
-    headline: 'PHA HỢP KIM ĐỂ\nTĂNG ĐỘ CỨNG & TẠO MÀU',
-    spans: [
-      { text: 'PHA HỢP KIM ĐỂ\n', color: '#FFFFFF' },
-      { text: 'TĂNG ĐỘ CỨNG & TẠO MÀU', color: '#FFE066' },
-    ],
-    headAnim: 'fadeRise',
+    badge: 'VÀNG 10K • 14K • 18K', badgeBg: '#FFD633', badgeFg: '#0D1017', badgeAnim: 'popIn',
+    line1: 'PHA HỢP KIM ĐỂ', line1Anim: 'slideUp', line1DelaySec: 0.18,
+    line2: 'TĂNG CỨNG & TẠO MÀU', line2Bg: '#FFD633', line2Fg: '#0D1017', line2Anim: 'shrinkIn2', line2DelaySec: 0.42,
   },
   {
     s: 64.150, e: 69.880,
-    badge: 'LƯU Ý DỊ ỨNG', badgeColor: '#FF7B72', badgeAnim: 'fadeRise',
-    headline: 'HỢP KIM CHỨA NIKEN\nDỄ KÍCH ỨNG DA NHẠY CẢM',
-    spans: [
+    badge: 'LƯU Ý DỊ ỨNG', badgeBg: '#D92D3A', badgeFg: '#FFFFFF', badgeAnim: 'popIn',
+    line1: 'HỢP KIM CHỨA NIKEN',
+    line1Spans: [
       { text: 'HỢP KIM CHỨA ', color: '#FFFFFF' },
-      { text: 'NIKEN\n', color: '#FF7B72' },
-      { text: 'DỄ KÍCH ỨNG DA NHẠY CẢM', color: '#FFFFFF' },
+      { text: 'NIKEN', color: '#FF7B72' },
     ],
-    headAnim: 'slideUp',
+    line1Anim: 'slideIn', line1DelaySec: 0.18,
+    line2: 'DỄ KÍCH ỨNG DA', line2Bg: '#D92D3A', line2Fg: '#FFFFFF', line2Anim: 'lightJump', line2DelaySec: 0.42,
   },
   {
     s: 69.920, e: 80.580,
-    badge: '02 • NGUYÊN NHÂN KHÁC', badgeColor: '#FF7B72', badgeAnim: 'slideLeft',
-    headline: 'MỒ HÔI • MỸ PHẨM\nLỚP MẠ • CƠ ĐỊA DA',
-    spans: [
-      { text: 'MỒ HÔI • MỸ PHẨM\n', color: '#FFE066' },
-      { text: 'LỚP MẠ • CƠ ĐỊA DA', color: '#FFFFFF' },
-    ],
-    headAnim: 'fadeRise',
-    headDelaySec: 4.18, // appears right at 74.10s when listing sweat/cosmetics/plating
+    badge: '02 • NGUYÊN NHÂN KHÁC', badgeBg: '#D92D3A', badgeFg: '#FFFFFF', badgeAnim: 'slideLeft',
+    line1: 'MỒ HÔI • MỸ PHẨM', line1Anim: 'slideUp', line1DelaySec: 4.18, // 74.10s right when listing sweat/cosmetics
+    line2: 'LỚP MẠ • CƠ ĐỊA DA', line2Bg: '#FFD633', line2Fg: '#0D1017', line2Anim: 'popIn', line2DelaySec: 4.44,
   },
   {
     s: 89.020, e: 97.000,
-    badge: '03 • CÁCH XỬ LÝ', badgeColor: '#7BF1A8', badgeAnim: 'slideLeft',
-    headline: 'BƯỚC 1: THÁO TRANG SỨC\nĐỂ DA HỒI PHỤC HẲN',
-    spans: [
-      { text: 'BƯỚC 1: ', color: '#7BF1A8' },
-      { text: 'THÁO TRANG SỨC\n', color: '#FFFFFF' },
-      { text: 'ĐỂ DA HỒI PHỤC HẲN', color: '#FFE066' },
+    badge: '03 • CÁCH XỬ LÝ', badgeBg: '#22C55E', badgeFg: '#0D1017', badgeAnim: 'slideLeft',
+    line1: 'BƯỚC 1: THÁO TRANG SỨC',
+    line1Spans: [
+      { text: 'BƯỚC 1: ', color: '#34D399' },
+      { text: 'THÁO TRANG SỨC', color: '#FFFFFF' },
     ],
-    headAnim: 'slideUp',
-    headDelaySec: 3.20, // appears at 92.22s right at "Trước tiên..."
+    line1Anim: 'slideUp', line1DelaySec: 3.20, // 92.22s right at "Trước tiên..."
+    line2: 'ĐỂ DA HỒI PHỤC HẲN', line2Bg: '#34D399', line2Fg: '#0D1017', line2Anim: 'lightJump', line2DelaySec: 3.46,
   },
   {
     s: 99.850, e: 104.850,
-    badge: '03 • CÁCH XỬ LÝ', badgeColor: '#7BF1A8', badgeAnim: 'fadeRise',
-    headline: 'BƯỚC 2: GẶP BÁC SĨ DA LIỄU\nNẾU NGỨA KÉO DÀI',
-    spans: [
-      { text: 'BƯỚC 2: ', color: '#7BF1A8' },
-      { text: 'GẶP BÁC SĨ DA LIỄU\n', color: '#FFFFFF' },
-      { text: 'NẾU NGỨA KÉO DÀI', color: '#FF7B72' },
+    badge: '03 • CÁCH XỬ LÝ', badgeBg: '#22C55E', badgeFg: '#0D1017', badgeAnim: 'popIn',
+    line1: 'BƯỚC 2: KHÁM DA LIỄU',
+    line1Spans: [
+      { text: 'BƯỚC 2: ', color: '#34D399' },
+      { text: 'KHÁM DA LIỄU', color: '#FFFFFF' },
     ],
-    headAnim: 'slideIn',
+    line1Anim: 'slideIn', line1DelaySec: 0.18,
+    line2: 'NẾU NGỨA KÉO DÀI', line2Bg: '#D92D3A', line2Fg: '#FFFFFF', line2Anim: 'shrinkIn2', line2DelaySec: 0.42,
   },
   {
     s: 108.680, e: 118.780,
-    badge: 'KIỂM CHỨNG CHÍNH XÁC', badgeColor: '#7BF1A8', badgeAnim: 'slideLeft',
-    headline: 'ĐO QUANG PHỔ (XRF)\nBIẾT RÕ THÀNH PHẦN VÀNG',
-    spans: [
-      { text: 'ĐO QUANG PHỔ (XRF)\n', color: '#7BF1A8' },
-      { text: 'BIẾT RÕ THÀNH PHẦN VÀNG', color: '#FFFFFF' },
+    badge: 'KIỂM CHỨNG CHÍNH XÁC', badgeBg: '#22C55E', badgeFg: '#0D1017', badgeAnim: 'slideLeft',
+    line1: 'ĐO QUANG PHỔ (XRF)',
+    line1Spans: [
+      { text: 'ĐO QUANG PHỔ ', color: '#FFFFFF' },
+      { text: '(XRF)', color: '#34D399' },
     ],
-    headAnim: 'fadeRise',
+    line1Anim: 'slideUp', line1DelaySec: 0.18,
+    line2: 'BIẾT RÕ THÀNH PHẦN', line2Bg: '#34D399', line2Fg: '#0D1017', line2Anim: 'lightJump', line2DelaySec: 0.42,
   },
 ];
 
@@ -794,7 +814,7 @@ function addTextMaterialAndAnim(opts) {
     underline_width: 0.05,
     underline_offset: 0.22,
     sub_type: 0,
-    check_flag: 15,
+    check_flag: bg ? 31 : 15,
     text_size: 30,
     font_category_name: '',
     font_source_platform: 0,
@@ -865,10 +885,10 @@ function addTextMaterialAndAnim(opts) {
   if (opts.animKey && CACHED_ANIMS[opts.animKey]) {
     const a = CACHED_ANIMS[opts.animKey];
     animList.push({
-      anim_adjust_params: null,
+      anim_adjust_params: a.anim_adjust_params ?? null,
       category_id: 'ruchang_fav',
       category_name: 'Yêu thích',
-      duration: Math.min(a.duration, Math.floor((opts.durUs || 500000) * 0.4)),
+      duration: Math.min(a.duration, Math.floor((opts.durUs || 600000) * 0.45)),
       id: a.id,
       material_type: 'sticker',
       name: a.name,
@@ -1312,59 +1332,88 @@ tracks.push({
 });
 trackIdx += 1;
 
-// --- Text Track C: Editorial Chapter Badges (UTM AvoBold Frosted Pill + Gentle Cached Animation) ---
+// --- Text Tracks C / D / E: 3-Tier Staggered Kinetic High-Contrast Display Cards (check_flag: 31) ---
 const badgeSegs = [];
-const headSegs = [];
+const line1Segs = [];
+const line2Segs = [];
 for (let i = 0; i < EDITORIAL_CALLOUTS.length; i += 1) {
   const c = EDITORIAL_CALLOUTS[i];
   const bStart = srcSecToTgtUs(c.s);
   const bEnd = srcSecToTgtUs(c.e);
   const bDur = bEnd - bStart;
 
+  // Tier 1: Solid Accent Tag Pill (UTM AvoBold, y = +0.78)
   const badgeMat = addTextMaterialAndAnim({
     kind: 'text',
     text: c.badge,
-    colorHex: c.badgeColor,
+    colorHex: c.badgeFg,
     fontSize: 4.6,
     fontPath: FONT_AVO_BOLD,
     borderWidth: 0.0,
     hasShadow: false,
-    letterSpacing: 0.08,
+    letterSpacing: 0.06,
     lineSpacing: 0.02,
-    lineMaxWidth: 0.86,
-    bg: { color: '#0E1016', alpha: 0.78, roundRadius: 0.42, width: 0.24, height: 0.24 },
+    lineMaxWidth: 0.90,
+    bg: { color: c.badgeBg, alpha: 0.96, roundRadius: 0.50, width: 0.22, height: 0.20 },
     animKey: c.badgeAnim,
     durUs: bDur,
   });
   badgeSegs.push(makeTextSegment({
     matId: badgeMat.matId, animId: badgeMat.animId,
     startUs: bStart, durUs: bDur,
-    tx: 0.0, ty: 0.73,
-    renderIndex: 14002, trackRenderIndex: trackIdx, desc: `badge_${i + 1}`,
+    tx: 0.0, ty: 0.78,
+    renderIndex: 14002, trackRenderIndex: trackIdx, desc: `tier1_badge_${i + 1}`,
   }));
 
-  const hStart = srcSecToTgtUs(c.s + (c.headDelaySec || 0));
-  const hDur = bEnd - hStart;
-  const headMat = addTextMaterialAndAnim({
+  // Tier 2: Deep Obsidian Glass Card — Line 1 (UTM Swiss 721 Black Condensed, y = +0.65)
+  const l1Start = srcSecToTgtUs(c.s + (c.line1DelaySec || 0.18));
+  const l1Dur = bEnd - l1Start;
+  const line1Mat = addTextMaterialAndAnim({
     kind: 'text',
-    text: c.headline,
+    text: c.line1,
     colorHex: '#FFFFFF',
-    spans: c.spans,
-    fontSize: 7.8,
-    fontPath: FONT_HELVE_BOLD,
-    borderWidth: 0.072,
-    hasShadow: true,
+    spans: c.line1Spans || null,
+    fontSize: 8.4,
+    fontPath: FONT_SWISS_BLACK,
+    borderWidth: 0.0,
+    hasShadow: false,
     letterSpacing: 0.02,
-    lineSpacing: 0.28,
-    lineMaxWidth: 0.86,
-    animKey: c.headAnim,
-    durUs: hDur,
+    lineSpacing: 0.04,
+    lineMaxWidth: 0.92,
+    bg: { color: '#0D1017', alpha: 0.90, roundRadius: 0.24, width: 0.20, height: 0.16 },
+    animKey: c.line1Anim,
+    durUs: l1Dur,
   });
-  headSegs.push(makeTextSegment({
-    matId: headMat.matId, animId: headMat.animId,
-    startUs: hStart, durUs: hDur,
-    tx: 0.0, ty: 0.59,
-    renderIndex: 14003, trackRenderIndex: trackIdx + 1, desc: `head_${i + 1}`,
+  line1Segs.push(makeTextSegment({
+    matId: line1Mat.matId, animId: line1Mat.animId,
+    startUs: l1Start, durUs: l1Dur,
+    tx: 0.0, ty: 0.65,
+    renderIndex: 14003, trackRenderIndex: trackIdx + 1, desc: `tier2_line1_${i + 1}`,
+  }));
+
+  // Tier 3: Vibrant Inverted Punch Bar — Line 2 (UTM Swiss 721 Black Condensed, y = +0.51)
+  const l2Start = srcSecToTgtUs(c.s + (c.line2DelaySec || 0.42));
+  const l2Dur = bEnd - l2Start;
+  const line2Mat = addTextMaterialAndAnim({
+    kind: 'text',
+    text: c.line2,
+    colorHex: c.line2Fg,
+    fontSize: 8.8,
+    fontPath: FONT_SWISS_BLACK,
+    borderWidth: 0.0,
+    hasShadow: false,
+    letterSpacing: 0.02,
+    lineSpacing: 0.04,
+    lineMaxWidth: 0.92,
+    bg: { color: c.line2Bg, alpha: 0.96, roundRadius: 0.24, width: 0.22, height: 0.16 },
+    animKey: c.line2Anim,
+    durUs: l2Dur,
+  });
+  line2Segs.push(makeTextSegment({
+    matId: line2Mat.matId, animId: line2Mat.animId,
+    startUs: l2Start, durUs: l2Dur,
+    tx: 0.0, ty: 0.51,
+    renderIndex: 14004, trackRenderIndex: trackIdx + 2, desc: `tier3_line2_${i + 1}`,
   }));
 }
 
@@ -1375,7 +1424,13 @@ tracks.push({
 trackIdx += 1;
 
 tracks.push({
-  id: nextUuid(), type: 'text', segments: headSegs,
+  id: nextUuid(), type: 'text', segments: line1Segs,
+  flag: 0, attribute: 0, name: '', is_default_name: true, track_color_tag: '',
+});
+trackIdx += 1;
+
+tracks.push({
+  id: nextUuid(), type: 'text', segments: line2Segs,
   flag: 0, attribute: 0, name: '', is_default_name: true, track_color_tag: '',
 });
 trackIdx += 1;
@@ -1730,15 +1785,16 @@ const summary = {
   track_count: tracks.length,
   track0_segments: track0Segs.length,
   subtitles_count: subSegs.length,
-  editorial_badges: badgeSegs.length,
-  editorial_headlines: headSegs.length,
+  editorial_tier1_badges: badgeSegs.length,
+  editorial_tier2_line1: line1Segs.length,
+  editorial_tier3_line2: line2Segs.length,
   transitions_count: materials.transitions.length,
   sfx_count: sfxSegs.length,
   meta_media_count: metaItems.length,
   draft_content_bytes: Buffer.byteLength(dcJson, 'utf8'),
   chunk_count: chunks.length,
   max_chunk_bytes: maxChunkBytes,
-  fonts: { FONT_BEBAS, FONT_AVO_BOLD, FONT_HELVE_BOLD },
+  fonts: { FONT_BEBAS, FONT_AVO_BOLD, FONT_SWISS_BLACK },
 };
 fs.writeFileSync(path.join(OUT_DIR, 'build_summary.json'), JSON.stringify(summary, null, 2));
 console.log('[PASS] Built & validated CapCut v10.0.0 draft package for "12 - dị ứng vàng":');
