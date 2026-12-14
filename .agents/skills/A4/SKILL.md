@@ -66,6 +66,73 @@ Each cloned style lives as a self-contained module under `./modules/<module-name
 
 ---
 
+## Quy tắc video bán hàng sản phẩm (HuyK đúc kết, cập nhật liên tục)
+
+> Áp dụng cho mọi video A4 bán hàng có cảnh nhẫn, bông tai, vòng, lắc, dây chuyền. Đây là các yêu cầu HuyK đã nhắc qua các lần sửa video; **phải tự áp dụng, không chờ HuyK nhắc lại**. Mỗi khi HuyK góp ý hoặc sửa thêm, chắt lọc thành 1 dòng quy tắc và **bổ sung vào mục này** (kèm ngày + video nguồn), đồng thời ghi vào `AGENTS.md` và Section 10 của `quy-tac-lam-video-huyk-vien-chi-bao.md`.
+
+### 1. Cảnh sản phẩm
+- **Đúng chiếc đang nói, đúng chất liệu & đúng chi tiết đính đá:** voice nói nhẫn bạc thì cảnh phải là nhẫn bạc, không lấy nhẫn vàng thay (lỗi bản v2 A4 nhẫn công chúa, 07/12/2026). Nói vàng → vàng thật; nói bạc → bạc thật. Nếu mẫu gốc **có đính đá** (như dây chuyền hoa anh đào 5 cánh đính đá hồng viền đá trắng), khi tìm trên Douyin bắt buộc thêm từ khóa đá (`满钻/镶钻/粉钻/锆石`) và loại bỏ mẫu hoa đào đỏ/tráng men trơn không đính đá (14/12/2026, `1214 (2)`).
+- **Chia đôi / chia 3 màn hình chống reup (`Mode B` đa track):** Khi cần làm khác biệt khỏi kiểu cũ "chỉ trám source toàn màn hình", giữ nguyên `Track 0` âm thanh và phối `Track 1` (khung dưới/toàn màn hình) + `Track 2` (khung trên/giữa mặt nạ `Tách` 50/50, 45/55, `feather 0.006` sắc nét hoặc `0.26` mềm) + `Track 3` (tầng trên 33% cho bố cục 3 tầng Triptych) + `Track 4` (thanh chia vàng champagne RGBA PNG bằng FFmpeg `overlay`, tránh ký tự `•` trong `UTM AvoBold`), đảm bảo mỗi clip nguồn dùng tối đa `1` lần (`scripts/build_1214_2_hoa_anh_dao_split.mjs`, 14/12/2026).
+- **Nguồn:** ưu tiên tìm đúng mẫu trên Douyin và Xiaohongshu (từ khóa tiếng Trung); ổ `E:\` chỉ dùng kết hợp thêm. Sản phẩm của HuyK: `E:\Sản Phẩm\<tên>` (video iPhone HDR: chỉ scale, không tonemap vì da bị hồng).
+- **Chất lượng:** chọn cảnh sáng, lấp lánh, nét nhất; clip `1080×1920` đặt ở `3–6s` đầu, clip `720p` để sau hoặc bỏ.
+
+### 2. Cảnh chế tác
+- Lấy từ **một bộ** đúng loại và đúng sản phẩm trong `E:\Chế tác VCB VN\<Nhẫn | Bông tai | Vòng Tay | Dây chuyền>\<mã>_<tên>` (không lấy chế tác nhẫn cho video bông tai/vòng).
+- **Đúng thứ tự bước, không quay ngược:** đổ bạc → nung/khò → đổ khuôn → cán → cưa → tạo hình/uốn/xoắn → hàn → làm sạch → dũa/nhám → gắn đá → đánh bóng.
+- **Ưu tiên cảnh sạch, nét, cận tay thợ**; đo độ nét (Laplacian) và chọn đoạn nét nhất; bỏ cảnh mờ/rung/toàn cảnh xa. Biển `HUYK - VIENCHIBAO` của xưởng được giữ.
+
+### 3. Sạch hình (kiểm tra từng đoạn trước khi ghép)
+- Không chữ Trung, phụ đề in sẵn, watermark, ID Douyin/小红书, logo hãng, giá, sách/thiệp có chữ Trung trong nền.
+- Không dính khung chuyển cảnh mờ chồng hình (dissolve) hay chớp màu ở đầu/cuối đoạn cắt.
+- Bắt buộc dựng contact sheet `0.5–1.0s`/ô cho mọi clip và kiểm tra ảnh đầu – giữa – cuối của từng đoạn đã cắt.
+
+### 4. Dựng
+- **Giữ nguyên voice gốc** (không cắt, không đổi tốc độ trừ khi HuyK yêu cầu).
+- "Bỏ sub / bỏ phụ đề" = làm bản không phụ đề (xóa phụ đề cũ bằng delogo hoặc thay hết cảnh).
+- Khi HuyK dặn "giữ cảnh đầu" thì giữ đúng cảnh đầu, còn lại thay hết.
+- Giữ outro HuyK / logo / clapper ở cuối video gốc.
+- Cảnh HuyK nói giữ đúng vị trí để khớp môi; "thay hết toàn bộ cảnh" = thay mọi cảnh trám (sản phẩm + chế tác), không thay outro.
+- "Thay hết toàn bộ cảnh" gồm cả **cảnh stock HuyK** (tư vấn khách, ngồi bàn chế tác): lấy từ `E:\Stock huyk\` và `E:\Chế tác có Huyk\ONLY HUYK\`; mỗi cảnh HuyK phải khác bối cảnh/áo, không đặt 2 cảnh HuyK cùng một góc máy (07/12/2026, bông tai tặng mẹ).
+- **Cảnh mở đầu:** đặt cảnh sản phẩm nét, đẹp, lấp lánh nhất (cận cảnh cầm đôi bông tai/nhẫn lên, có ánh lấp lánh) lên ĐẦU video; ưu tiên clip nét hơn cho phần sản phẩm, kể cả khi clip đó đã có trong video gốc (07/12/2026, bông tai tặng mẹ v2).
+- Nếu clip sản phẩm trong thư mục chính là nguồn của video gốc, không coi đó là "cảnh mới": báo HuyK và tìm thêm clip đúng mẫu trên Douyin/Xiaohongshu.
+- Full màn hình `1080×1920`, cắt thẳng, mỗi cảnh `~1–3s` theo đúng mốc cắt của video gốc; không PIP, ghép khung, mũi tên.
+- **Mỗi clip nguồn chỉ dùng 1 lần** (không lấy 2 đoạn của cùng 1 clip) — lỗi bản D0009 vòng bạc, 07/12/2026.
+
+### 4b. Phụ đề (theo đúng cách HuyK làm trong CapCut — đọc từ draft "2 - bông tai moissanite", "4 - dây chuyền ngọc phúc bảo", 07/12/2026)
+- Phụ đề tạo bằng **nhận dạng phụ đề tự động của CapCut** (type `subtitle`, có thời gian từng chữ), sửa lại chữ cho đúng; mỗi câu thoại là 1 đoạn, **4–12 chữ/đoạn (trung bình ~8)**, dài ~1.5s, ngắt theo nhịp nói, khoảng trống giữa các đoạn 0–0.5s.
+- Font **`UTM Bebas`** (hiển thị IN HOA), **cỡ 5**, chữ **trắng `#FFFFFF`**, **viền đen** độ dày `0.10`, không bóng, không nền, căn giữa, `line_max_width 0.82`, giãn dòng `0.02`.
+- Vị trí `transform.y = -0.46875` (gần đáy, trong vùng an toàn), scale 1.0, **không có hiệu ứng vào/ra**.
+- Thumbnail 1 khung (0–0.07s): tiêu đề `UTM Bebas` cỡ **13–15**, màu **xanh lá `#00FF17`**, viền đen, `transform.y = -0.365`; chỉ thêm khi HuyK yêu cầu.
+- Khi video gốc có phụ đề đốt sẵn mà HuyK bảo "bỏ sub", xuất bản không phụ đề; khi cần phụ đề mới thì làm đúng kiểu trên.
+
+### 4c. Thumbnail & Outro (theo đúng cách HuyK làm trong CapCut — đọc từ draft "7 - nhẫn công chúa", "2 - bông tai moissanite", "7 - Lắc tay hoa sen ngọc bích"…, 07/12/2026)
+- **Thumbnail** = khung đầu `0–0.0667s` (2 frame), 5 lớp chồng nhau:
+  1. **Nền:** ảnh/khung hình sản phẩm đẹp nhất phóng `2.2–3.5x`, không làm mờ.
+  2. **Ảnh sản phẩm chính:** cùng ảnh đó ở `scale 0.8–1.05`, đẩy lên trên bên phải (`x ≈ 0.2–0.36`, `y ≈ 0.39–0.70`), mặt nạ **"Tách"** (linear) làm mềm viền `feather 0.5`.
+  - **Nền phải LIỀN với ảnh sản phẩm phía trên** (HuyK sửa 07/12/2026): phần nền lộ ra bên dưới/cạnh ảnh chính phải là phần tiếp nối của chính ảnh đó (cùng màu, cùng vị trí, không lệch), **không được hiện thêm một chiếc bông tai/nhẫn thứ hai bị lệch cỡ, lệch chỗ**. Cách làm: căn nền phóng to sao cho vùng tiếp giáp khớp với ảnh trên, hoặc kéo dài phần dưới của ảnh chính (vùng trơn: cổ, áo, nền màu) + làm mềm mép; kiểm tra lại ảnh thumbnail trước khi giao.
+  3. **HuyK tách nền:** PNG trong `E:\Ảnh THUM OK\` (`*_preview_0.png`, 843×1500 — áo xanh rêu/đen, khoanh tay, cầm búa, giơ ngón cái, áo be), `scale 0.75`, `x ≈ 0.10–0.16`, `y = -0.25`. Đổi kiểu giữa các video.
+  4. **Thanh cam bên trái** "@ Huyk kim hoàn & đá quý" (`E:\Ảnh THUM OK\…a5bfb9f6…-Photoroom.png`, 941×1672), full khung, `scale 1.0`.
+  5. **Tiêu đề:** `UTM Bebas` cỡ `13–15`, xanh lá `#00FF18`, viền đen `0.06–0.08`, `x = 0.0926`, `y = -0.3646`, 2–4 chữ ngắn đúng sản phẩm, không hiệu ứng.
+- **Công thức chuẩn (HuyK tự dựng trong draft "7 - bông tai tặng mẹ", 07/12/2026 — làm theo đúng số này):**
+  - Ảnh nền + ảnh chính là **cùng 1 khung "Dừng hình" lấy từ chính video**, chọn khung **sản phẩm lấp lánh nhất (có tia sáng lóe)** — ví dụ giây 1.33.
+  - Nền: `scale 2.27`, `x 0.805`, `y 0.671` (phóng góc trên-phải của khung → chỉ còn màu nền/da/tay mờ, **không lộ thêm sản phẩm thứ hai**).
+  - Ảnh chính: `scale 1.0`, `x 0.226`, `y 0.599` (sản phẩm nằm 1/4 trên khung); mặt nạ "Tách" đường ngang `centerY -0.83`, `feather 0.42` → mép dưới tan dần vào nền, nhìn liền một ảnh.
+  - HuyK tách nền `scale 0.75`, `x 0.143`, `y -0.25`; thanh cam full khung; tiêu đề gõ chữ thường (font tự IN HOA), cỡ `15`, xanh `#00FF18`, viền đen `0.06`, `x 0.0926`, `y -0.3646`.
+  - Outro: video chính kết thúc → chuyển cảnh "Kéo vào" `0.467s` → `0716 (1).mov` `2.233s` (tiếng 1.0); whoosh `0.433s` ở `outro − 0.233s`; SFX preset `0.533s` ở `outro + 0.467s`.
+- **Outro** = clip `E:\Outtro\0716 (1).mov` (2.23s, HuyK áo trắng: "Mình là Huyk đến từ Viễn Chí Bảo", giơ ngón cái), đặt cuối Track chính, **giữ tiếng (volume 1.0)**, không lật, không cắt chữ. Thay thế được bằng `E:\Outtro\OT001–OT050`.
+  - Đoạn ngay trước outro có chuyển cảnh **"Kéo vào"** `0.467s`.
+  - SFX: tiếng **whoosh** bắt đầu `outro − 0.233s` (dài ~0.43s) + 1 SFX bộ "Các kiểu cài sẵn của tôi" tại `outro + 0.467s` (~0.53s).
+- Khi xuất mp4 ngoài CapCut: ghép thumbnail 2 frame vào đầu (không chèn tiếng), voice gốc lùi tương ứng; outro nối cuối với audio của outro.
+
+### 5. Xào lại video cũ
+- Cắt theo cảnh, đảo thứ tự cảnh sản phẩm, lật trái phải + phóng `1.06` + chỉnh màu nhẹ; cảnh HuyK nói giữ vị trí.
+- Không lật cảnh có chữ/logo (biển HUYK, clapper, outro).
+
+### 6. Xuất & lưu
+- `1080×1920`, `30 fps`, giữ audio gốc; lưu vào đúng thư mục ngày `D:\K4\T12\<ngày>\<tên video>\`.
+
+---
+
 ## Adding Future Cloned CapCut Templates to `A4`
 
 1. Create `.agents/skills/A4/modules/<style-slug>/` containing `MODULE.md` (NOT `SKILL.md`), `references/`, `scripts/`, and `examples/`.
