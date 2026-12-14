@@ -6,14 +6,14 @@ import { execFileSync } from 'node:child_process';
 const SCRATCH_DIR =
   'C:/Users/dochu/.gemini/antigravity/brain/85e27e87-2d77-4ab0-9047-0d83658be22b/scratch';
 const ORIG_DIR = `${SCRATCH_DIR}/orig_1214_2`;
-const OUT_DIR = `${SCRATCH_DIR}/build_1214_2_v1`;
-const QC_GRID_PATH = `${SCRATCH_DIR}/qc_1214_2_all26_beats.jpg`;
-const QC_EDGES_A_PATH = `${SCRATCH_DIR}/qc_1214_2_edges_A.jpg`;
-const QC_EDGES_B_PATH = `${SCRATCH_DIR}/qc_1214_2_edges_B.jpg`;
+const OUT_DIR = `${SCRATCH_DIR}/build_1214_2_modelA`;
+const QC_GRID_PATH = `${SCRATCH_DIR}/qc_1214_2_modelA_all26.jpg`;
+const QC_EDGES_A_PATH = `${SCRATCH_DIR}/qc_1214_2_modelA_edges_A.jpg`;
+const QC_EDGES_B_PATH = `${SCRATCH_DIR}/qc_1214_2_modelA_edges_B.jpg`;
 
 const TARGET_DURATION_US = 62900000;
 const CHUNK_MAX_BYTES = 14500;
-const SEED_LABEL = '1214-2-hoa-anh-dao-split-v3';
+const SEED_LABEL = '1214-2-hoa-anh-dao-modelA-v4';
 const MASK_EFFECT_PATH =
   'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/1068046536/4c6a0ef5de6a844342d40330e00c59eb';
 
@@ -22,26 +22,25 @@ const FFMPEG_BIN =
 const FFPROBE_BIN =
   'D:/video AI/huyk-vien-chi-bao/video-studio/node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe';
 
-// Exact verified paths (15 unique product videos + 22 unique E: craft/HuyK videos + 5 RGBA PNG dividers)
+// Exact verified paths (15 unique 100% Model A fresh Douyin videos + 22 unique E: craft/HuyK videos + 5 RGBA PNG dividers)
+// Model A = Yellow gold + 5 hearts with pale baby-pink upper lobe + clear white teardrop lower tip + white pavé rim + hollow center + 5 gold beads
 const MEDIA_PATHS = {
-  // Fresh Douyin downloads (today)
+  // 15 Fresh Douyin Model A downloads (100% verified exact match, zero text)
   DY05: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_fresh/dy05_7506701760799575333_zds_macro.mp4',
   DY02: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_fresh/dy02_7526169125229759770_box_hand.mp4',
-  DY10: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_fresh/dy10_7599582870876818694_card_macro.mp4',
-  DY03: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_fresh/dy03_7482661167400275234_hand_card.mp4',
-  DY06: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_fresh/dy06_7492339756139826447_collarbone.mp4',
-
-  // Unused clean 2K/HD sakura clips from E:
-  DYE1: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/520限定浪漫 桃花为信 爱意加冕 #项链#美出高级感 #520 #礼物推荐 #配饰分享.mp4',
-  DYE2: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/_两戴小桃花美女感不要太浓咯. #项链 #配饰分享 #礼物推荐 #氛围感.mp4',
-  DYE3: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/_心动是第一步心动桃花项链才是我的终极杀招. #项链 #美出高级感 #首饰分享 #周大生 #闪闪发光.mp4',
-  DYE4: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/_清新气质锁住少女心这款项链让你与众不同 姐妹们这个项链真的太好看了吧戴上它让你瞬间提升气质.#梨形身材的不露腿穿搭 #眉姐姐到贵州后不穿丑衣服了 #张艺凡海边梦幻变装 #明星花式变装打开初夏穿搭 #正式确诊为夏人.mp4',
-  DYE5: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/_爱你老己下单了. #仙女必备 #项链 #小众设计感 #饰品分享 #闪闪发光.mp4',
-  DYE6: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/别致桃花点缀颈间温柔日常百搭款 精致银饰寓意美好赠礼自戴皆显心意 #桃之夭夭项链 #别致点缀 #温柔百搭 #精致银饰 #心意礼物.mp4',
-  DYE7: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/当一朵不会凋谢的桃花开在你的锁骨上锁住心动也锁住所有目光 #桃之夭夭项链 #永驻花期 #锁骨杀 #心动狙击 #气质银饰.mp4',
-  DYE8: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/灵动小桃花温柔绕颈间日常百搭锁骨链精致寓意好 #桃之夭夭项链 #灵动小桃花 #日常百搭 #精致寓意 #锁骨链.mp4',
-  DYE9: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/这颗小桃花真的有点东西戴上秒变桃花C位人群里你最出众 #桃之夭夭项链 #C位项链 #吸睛神器 #精致女孩 #送礼指南.mp4',
-  DYE10: 'E:/sản phẩm video douyin, xiaohuongxu/dây chuyền hoa đào/银链轻轻缠绕桃花心事悄悄诉说 #礼物推荐 #桃花项链 #仙女必备 #首饰分享 #七夕.mp4',
+  MA01: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma01_7528353139070602506.mp4',
+  MA03: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma03_7633060354301398291.mp4',
+  MA04: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma04_7645956837723868467.mp4',
+  MA05: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma05_7652592684334468392.mp4',
+  MA06: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma06_7669688438521695498.mp4',
+  MA07: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma07_7689937368652758184.mp4',
+  MA08: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma08_7691251826334747954.mp4',
+  MA09: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma09_7695687011390278975.mp4',
+  MA10: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma10_7677300254966482530.mp4',
+  MA11: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma11_7644059196786248996.mp4',
+  MA12: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma12_7696782665286028544.mp4',
+  MA13: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma13_7694971659891084584.mp4',
+  MA14: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma14_7696060042251947302.mp4',
 
   // E: Gold Craft, Gemstone Setting & HuyK Workshop/Showroom (strict chronological goldsmith flow)
   DT_05: 'E:/Stock huyk/xem điện thoại/260826_ST_HK_HuyK-xem-dien-thoai_MDA04_05.mov',
@@ -89,8 +88,8 @@ const BEATS = [
     label: 'SPLIT1 2in1 Dual',
     durUs: 2133333,
     layout: 'split50',
-    t1: { key: 'DYE5', srcStartUs: 750000, scale: 1.04, ty: -0.46, flipH: false }, // Bottom: 5 hearts open in white velvet box
-    t2: { key: 'DY02', srcStartUs: 7500000, scale: 1.04, ty: 0.46, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: folded sakura draped on hand
+    t1: { key: 'MA03', srcStartUs: 2050000, scale: 1.06, ty: -0.46, flipH: false }, // Bottom: 720p unfolded 5 Model A hearts across fingers
+    t2: { key: 'DY02', srcStartUs: 7500000, scale: 1.04, ty: 0.46, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: 1080p folded Model A sakura draped on palm
     t4: 'OV_2DANG_50',
   },
 
@@ -158,24 +157,24 @@ const BEATS = [
     t4: 'OV_GOLD_45',
   },
 
-  // ACT III — GIFT REVEAL & GEMSTONE SPARKLE CLIMAX (24.300s -> 44.600s)
+  // ACT III — GIFT REVEAL & GEMSTONE SPARKLE CLIMAX (24.300s -> 44.600s) — 100% MODEL A!
   {
-    label: 'Gift Box 2K Reveal',
-    durUs: 2900000,
+    label: 'Black Velvet 1080p',
+    durUs: 2500000,
     layout: 'full',
-    t1: { key: 'DYE2', srcStartUs: 3200000, scale: 1.04, ty: 0.0, flipH: false },
+    t1: { key: 'MA11', srcStartUs: 4100000, scale: 1.04, ty: 0.0, flipH: false }, // 1080p Model A gleaming on jet-black background
   },
   {
-    label: 'Live Fold 2K',
-    durUs: 3100000,
+    label: 'Neck 2in1 Live',
+    durUs: 3300000,
     layout: 'full',
-    t1: { key: 'DYE1', srcStartUs: 2200000, scale: 1.04, ty: 0.0, flipH: false },
+    t1: { key: 'MA05', srcStartUs: 5550000, scale: 1.05, ty: 0.0, flipH: false }, // 720p collarbone flower -> 5 unfolded hearts
   },
   {
-    label: 'Neck 2in1 Douyin',
-    durUs: 3100000,
+    label: 'Wrist & Neck Linen',
+    durUs: 3300000,
     layout: 'full',
-    t1: { key: 'DY03', srcStartUs: 11000000, scale: 1.06, ty: 0.0, flipH: true },
+    t1: { key: 'MA09', srcStartUs: 2950000, scale: 1.05, ty: 0.0, flipH: true }, // 720p wrist -> cream linen collarbone -> macro
   },
   {
     label: 'SPLIT6 Gem+Set',
@@ -195,38 +194,38 @@ const BEATS = [
     label: 'TRIPTYCH 3-Band',
     durUs: 2400000,
     layout: 'triptych',
-    t1: { key: 'DYE10', srcStartUs: 9100000, scale: 1.04, ty: -0.65, flipH: false }, // Bottom 33%: Hands framing sakura on collarbone (zero motion cut!)
-    t2: { key: 'DYE7', srcStartUs: 8000000, scale: 1.04, ty: 0.00, flipH: false, mask: { seamFrac: 0.667, feather: 0.006 } }, // Middle 34%: 5 unfolded pink hearts
-    t3: { key: 'DY10', srcStartUs: 3400000, scale: 1.04, ty: 0.66, flipH: false, mask: { seamFrac: 0.333, feather: 0.006 } }, // Top 33%: 1080p fingertip sakura macro
+    t1: { key: 'MA07', srcStartUs: 4850000, scale: 1.04, ty: -0.64, flipH: false }, // Bottom 33%: Collarbone Model A flower -> 5 hearts
+    t2: { key: 'MA13', srcStartUs: 5100000, scale: 1.06, ty: 0.02, flipH: false, mask: { seamFrac: 0.667, feather: 0.006 } }, // Middle 34%: 720p 5 unfolded Model A hearts on hand
+    t3: { key: 'MA12', srcStartUs: 5100000, scale: 1.06, ty: 0.65, flipH: false, mask: { seamFrac: 0.333, feather: 0.006 } }, // Top 33%: 720p sparkling Model A flower on fingers
     t4: 'OV_TRIPTYCH',
   },
   {
-    label: 'Dark Starlight 2K',
-    durUs: 2400000,
+    label: 'Starlight Box 720p',
+    durUs: 2500000,
     layout: 'full',
-    t1: { key: 'DYE3', srcStartUs: 6900000, scale: 1.05, ty: 0.0, flipH: false }, // 100% text-free range (6.90s-9.30s)
+    t1: { key: 'MA04', srcStartUs: 1500000, scale: 1.06, ty: 0.0, flipH: false }, // 720p starburst sparkles in black luxury box ("như ngàn vì sao")
   },
   {
-    label: 'Cream Neck Glow',
-    durUs: 2300000,
+    label: 'Wrist Glow Macro',
+    durUs: 2200000,
     layout: 'full',
-    t1: { key: 'DYE9', srcStartUs: 9100000, scale: 1.06, ty: 0.0, flipH: true },
+    t1: { key: 'MA06', srcStartUs: 5650000, scale: 1.06, ty: 0.0, flipH: false }, // 720p sharp Model A macro on wrist
   },
 
-  // ACT IV — EMOTIONAL PEAK, FINISHING & FINALE (44.600s -> 62.900s)
+  // ACT IV — EMOTIONAL PEAK, FINISHING & FINALE (44.600s -> 62.900s) — 100% MODEL A!
   {
     label: 'SPLIT7 Feather',
     durUs: 2800000,
     layout: 'feather50',
     t1: { key: 'HK_BONG_1', srcStartUs: 18000000, scale: 1.02, ty: -0.34, flipH: false }, // Bottom: 2K HuyK hand-polishing
-    t2: { key: 'DYE4', srcStartUs: 14300000, scale: 1.08, ty: 0.42, flipH: false, mask: { seamFrac: 0.50, feather: 0.26 } }, // Top: Pearl collar sakura (feathered!)
+    t2: { key: 'MA10', srcStartUs: 5050000, scale: 1.06, ty: 0.42, flipH: false, mask: { seamFrac: 0.50, feather: 0.26 } }, // Top: Pastel ribbon collarbone Model A (feathered!)
   },
   {
     label: 'SPLIT8 Hearts+Wipe',
     durUs: 2800000,
     layout: 'split50',
     t1: { key: 'ST_LAU_1', srcStartUs: 4000000, scale: 1.04, ty: -0.42, flipH: false }, // Bottom: 4K HuyK wiping finished jewelry
-    t2: { key: 'DYE8', srcStartUs: 8900000, scale: 1.06, ty: 0.48, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: 5 hearts resting on hand
+    t2: { key: 'MA01', srcStartUs: 12400000, scale: 1.06, ty: 0.46, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: Steady collarbone wearing 5 unfolded Model A hearts
     t4: 'OV_GOLD_50',
   },
   {
@@ -236,10 +235,10 @@ const BEATS = [
     t1: { key: 'HK_NGAM_2', srcStartUs: 6000000, scale: 1.04, ty: 0.0, flipH: false },
   },
   {
-    label: 'Red Heart Box DY',
+    label: 'Macro Fingers MA',
     durUs: 1600000,
     layout: 'full',
-    t1: { key: 'DY06', srcStartUs: 16350000, scale: 1.06, ty: 0.0, flipH: false }, // Pure crisp red heart box (zero dissolve!)
+    t1: { key: 'MA08', srcStartUs: 1300000, scale: 1.06, ty: 0.0, flipH: false }, // Crisp Model A flower on fingers
   },
   {
     label: 'VCB Showroom 4K',
@@ -248,10 +247,10 @@ const BEATS = [
     t1: { key: 'ST_TV_1', srcStartUs: 5000000, scale: 1.04, ty: 0.0, flipH: false },
   },
   {
-    label: 'Light on Hand',
+    label: 'Light on Hand 2in1',
     durUs: 2600000,
     layout: 'full',
-    t1: { key: 'DYE6', srcStartUs: 2950000, scale: 1.22, ty: -0.10, flipH: true }, // Clean crop removing lower table edge prop
+    t1: { key: 'MA14', srcStartUs: 5900000, scale: 1.06, ty: 0.0, flipH: false }, // 720p glowing Model A on palm -> 5 hearts on hand ("một ánh sáng trên tay")
   },
   {
     label: 'SPLIT9 Finale CTA',
