@@ -77,7 +77,7 @@ Each cloned style lives as a self-contained module under `./modules/<module-name
 - **Chất lượng:** chọn cảnh sáng, lấp lánh, nét nhất; clip `1080×1920` đặt ở `3–6s` đầu, clip `720p` để sau hoặc bỏ.
 
 ### 2. Cảnh chế tác
-- Lấy từ **một bộ** đúng loại và đúng sản phẩm trong `E:\Chế tác VCB VN\<Nhẫn | Bông tai | Vòng Tay | Dây chuyền>\<mã>_<tên>` (không lấy chế tác nhẫn cho video bông tai/vòng).
+- Lấy từ **một bộ** đúng loại và đúng sản phẩm trong `E:\Chế tác VCB VN\<Nhẫn | Bông tai | Vòng Tay | Dây chuyền>\<mã>_<tên>` (không lấy chế tác nhẫn cho video bông tai/vòng). Riêng **dây chuyền ghép 2 dáng** (hoa 5 cánh / cỏ 4 lá gập mở 2 dáng), lấy đúng bộ `E:\Chế tác VCB VN\Dây chuyền\MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02` theo thứ tự `1.Mài chi tiết -> 2.Dũa -> 3.Mài nhẵn mặt dây -> 4.Nối Khớp -> 6.Làm sạch -> 7.Gắn đá` (bỏ `8.Hoàn thiện`) — **tuyệt đối không dùng** cảnh nhíp gắp viên đá rời lớn trong hộp mút (`STOCK ALL\36. Gap da`) thay cho gắn đá (14/12/2026, `1214 (2)`).
 - **Đúng thứ tự bước, không quay ngược:** đổ bạc → nung/khò → đổ khuôn → cán → cưa → tạo hình/uốn/xoắn → hàn → làm sạch → dũa/nhám → gắn đá → đánh bóng.
 - **Ưu tiên cảnh sạch, nét, cận tay thợ**; đo độ nét (Laplacian) và chọn đoạn nét nhất; bỏ cảnh mờ/rung/toàn cảnh xa. Biển `HUYK - VIENCHIBAO` của xưởng được giữ.
 
@@ -92,7 +92,7 @@ Each cloned style lives as a self-contained module under `./modules/<module-name
 - Khi HuyK dặn "giữ cảnh đầu" thì giữ đúng cảnh đầu, còn lại thay hết.
 - Giữ outro HuyK / logo / clapper ở cuối video gốc.
 - Cảnh HuyK nói giữ đúng vị trí để khớp môi; "thay hết toàn bộ cảnh" = thay mọi cảnh trám (sản phẩm + chế tác), không thay outro.
-- "Thay hết toàn bộ cảnh" gồm cả **cảnh stock HuyK** (tư vấn khách, ngồi bàn chế tác): lấy từ `E:\Stock huyk\` và `E:\Chế tác có Huyk\ONLY HUYK\`; mỗi cảnh HuyK phải khác bối cảnh/áo, không đặt 2 cảnh HuyK cùng một góc máy (07/12/2026, bông tai tặng mẹ).
+- "Thay hết toàn bộ cảnh" gồm cả **cảnh stock HuyK** (tư vấn khách, ngồi bàn chế tác): lấy từ `E:\Stock huyk\` và `E:\Chế tác có Huyk\ONLY HUYK\`; mỗi cảnh HuyK phải khác bối cảnh/áo, không đặt 2 cảnh HuyK cùng một góc máy (07/12/2026, bông tai tặng mẹ), và **không bao giờ ghép chồng 2 hình HuyK trên–dưới** ở phần kết video — đoạn kết phải thay hoàn toàn bằng cảnh sản phẩm thật cận nét (14/12/2026, `1214 (2)`).
 - **Cảnh mở đầu:** đặt cảnh sản phẩm nét, đẹp, lấp lánh nhất (cận cảnh cầm đôi bông tai/nhẫn lên, có ánh lấp lánh) lên ĐẦU video; ưu tiên clip nét hơn cho phần sản phẩm, kể cả khi clip đó đã có trong video gốc (07/12/2026, bông tai tặng mẹ v2).
 - Nếu clip sản phẩm trong thư mục chính là nguồn của video gốc, không coi đó là "cảnh mới": báo HuyK và tìm thêm clip đúng mẫu trên Douyin/Xiaohongshu.
 - Full màn hình `1080×1920`, cắt thẳng, mỗi cảnh `~1–3s` theo đúng mốc cắt của video gốc; không PIP, ghép khung, mũi tên.

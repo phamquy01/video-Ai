@@ -6,14 +6,14 @@ import { execFileSync } from 'node:child_process';
 const SCRATCH_DIR =
   'C:/Users/dochu/.gemini/antigravity/brain/85e27e87-2d77-4ab0-9047-0d83658be22b/scratch';
 const ORIG_DIR = `${SCRATCH_DIR}/orig_1214_2`;
-const OUT_DIR = `${SCRATCH_DIR}/build_1214_2_modelA`;
-const QC_GRID_PATH = `${SCRATCH_DIR}/qc_1214_2_modelA_all26.jpg`;
-const QC_EDGES_A_PATH = `${SCRATCH_DIR}/qc_1214_2_modelA_edges_A.jpg`;
-const QC_EDGES_B_PATH = `${SCRATCH_DIR}/qc_1214_2_modelA_edges_B.jpg`;
+const OUT_DIR = `${SCRATCH_DIR}/build_1214_2_v5`;
+const QC_GRID_PATH = `${SCRATCH_DIR}/qc_1214_2_v5_all26.jpg`;
+const QC_EDGES_A_PATH = `${SCRATCH_DIR}/qc_1214_2_v5_edges_A.jpg`;
+const QC_EDGES_B_PATH = `${SCRATCH_DIR}/qc_1214_2_v5_edges_B.jpg`;
 
 const TARGET_DURATION_US = 62900000;
 const CHUNK_MAX_BYTES = 14500;
-const SEED_LABEL = '1214-2-hoa-anh-dao-modelA-v4';
+const SEED_LABEL = '1214-2-hoa-anh-dao-v5b-md64-modelA';
 const MASK_EFFECT_PATH =
   'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/1068046536/4c6a0ef5de6a844342d40330e00c59eb';
 
@@ -22,13 +22,13 @@ const FFMPEG_BIN =
 const FFPROBE_BIN =
   'D:/video AI/huyk-vien-chi-bao/video-studio/node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe';
 
-// Exact verified paths (15 unique 100% Model A fresh Douyin videos + 22 unique E: craft/HuyK videos + 5 RGBA PNG dividers)
-// Model A = Yellow gold + 5 hearts with pale baby-pink upper lobe + clear white teardrop lower tip + white pavé rim + hollow center + 5 gold beads
+// Exact verified paths (16 unique 100% Model A fresh Douyin videos + 8 unique MD64 2-in-1 craft videos + 11 unique HuyK/metal videos + 5 RGBA PNG dividers)
 const MEDIA_PATHS = {
-  // 15 Fresh Douyin Model A downloads (100% verified exact match, zero text)
+  // 16 Fresh Douyin Model A downloads (100% verified exact match, zero text)
   DY05: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_fresh/dy05_7506701760799575333_zds_macro.mp4',
   DY02: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_fresh/dy02_7526169125229759770_box_hand.mp4',
   MA01: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma01_7528353139070602506.mp4',
+  MA02: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma02_7510062058495413542.mp4',
   MA03: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma03_7633060354301398291.mp4',
   MA04: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma04_7645956837723868467.mp4',
   MA05: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma05_7652592684334468392.mp4',
@@ -42,28 +42,28 @@ const MEDIA_PATHS = {
   MA13: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma13_7694971659891084584.mp4',
   MA14: 'D:/K4/T12/14/A4 - dây chuyền hoa anh đào 2 dáng/douyin_modelA/ma14_7696060042251947302.mp4',
 
-  // E: Gold Craft, Gemstone Setting & HuyK Workshop/Showroom (strict chronological goldsmith flow)
+  // E: MD64 2-in-1 Folding Necklace Craft (strict chronological order 1 -> 2 -> 3 -> 4 -> 6 -> 7, 1080x1920)
+  MD64_1A: 'E:/Chế tác VCB VN/Dây chuyền/MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02/1.Mài chi tiết/ST_05_0126_MD64_DC Cỏ 4 Lá_Mài chi tiết_APhi_MDA02.mp4',
+  MD64_1B: 'E:/Chế tác VCB VN/Dây chuyền/MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02/1.Mài chi tiết/ST_11_0126_MD64_DC Cỏ 4 Lá_Mài chi tiết_APhi_MDA02.mp4',
+  MD64_2: 'E:/Chế tác VCB VN/Dây chuyền/MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02/2.Dũa/ST_02_0126_MD64_DC Cỏ 4 Lá_Dũa_APhi_MDA02.mp4',
+  MD64_3A: 'E:/Chế tác VCB VN/Dây chuyền/MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02/3.Mài nhẵn mặt dây/ST_02_0126_MD64_DC Cỏ 4 Lá_Mài nhẵn mặt dây_APhi_MDA02.mp4',
+  MD64_4B: 'E:/Chế tác VCB VN/Dây chuyền/MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02/4.Nối Khớp/ST_03_0126_MD64_DC Cỏ 4 Lá_Nối Khớp_APhi_MDA02.mp4',
+  MD64_6: 'E:/Chế tác VCB VN/Dây chuyền/MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02/6.Làm sạch/ST_01_0126_MD64_DC Cỏ 4 Lá_Làm sạch_APhi_MDA02.mp4',
+  MD64_7A: 'E:/Chế tác VCB VN/Dây chuyền/MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02/7.Gắn đá/ST_04_0126_MD64_DC Cỏ 4 Lá_Gắn đá_APhi_MDA02.mp4',
+  MD64_7B: 'E:/Chế tác VCB VN/Dây chuyền/MD64_Dây chuyền cỏ 4 lá đá ghép đeo hai dáng S925_MDA02/7.Gắn đá/ST_06_0126_MD64_DC Cỏ 4 Lá_Gắn đá_APhi_MDA02.mp4',
+
+  // E: HuyK Workshop, Gold Melt & Showroom (distinct outfits & settings)
   DT_05: 'E:/Stock huyk/xem điện thoại/260826_ST_HK_HuyK-xem-dien-thoai_MDA04_05.mov',
-  DT_02: 'E:/Stock huyk/xem điện thoại/260826_ST_HK_HuyK-xem-dien-thoai_MDA04_02.mov',
   HK_3D_3: 'E:/Chế tác có Huyk/ONLY HUYK/1. Thiet ke 3D/261010_ST_HK_Thiet-ke-3D_DTA01_11.mp4',
   DOVANG_4: 'E:/Chế tác có Huyk/STOCK ALL/2. Do vang/261010_ST_Do-vang_DTA01_12.mp4',
   NUNG_4: 'E:/Chế tác có Huyk/STOCK ALL/3. Nung/261010_ST_Nung_DTA01_12.mp4',
   HK_NUNG_1: 'E:/Chế tác có Huyk/ONLY HUYK/5. Nung/261010_ST_HK_Nung_DTA01_1.mp4',
-  D400_4_KHO: 'E:/Chế tác VCB VN/Dây chuyền/D400544-V_Dây chuyền Bạc S925 đính Moissanite/260603_CT_D400544-V_Dây chuyền Bạc S925 đính Moissanite_DTA01/4. Khò đập/260603_CTX_D400544-V_Day-chuyen-bac-S925-Moissanite_Kho-dap_DTA01_1.mp4',
-  D400_5_UON: 'E:/Chế tác VCB VN/Dây chuyền/D400544-V_Dây chuyền Bạc S925 đính Moissanite/260603_CT_D400544-V_Dây chuyền Bạc S925 đính Moissanite_DTA01/5. Uốn hàn mặt đá/260603_CTX_D400544-V_Day-chuyen-bac-S925-Moissanite_Uon-han-mat-da_DTA01_1.mp4',
-  D400_6_VIEN: 'E:/Chế tác VCB VN/Dây chuyền/D400544-V_Dây chuyền Bạc S925 đính Moissanite/260603_CT_D400544-V_Dây chuyền Bạc S925 đính Moissanite_DTA01/6. Uốn viền/260603_CTX_D400544-V_Day-chuyen-bac-S925-Moissanite_Uon-vien_DTA01_1.mp4',
-  D400_7_CUA: 'E:/Chế tác VCB VN/Dây chuyền/D400544-V_Dây chuyền Bạc S925 đính Moissanite/260603_CT_D400544-V_Dây chuyền Bạc S925 đính Moissanite_DTA01/7. Cưa bạc thừa/260603_CTX_D400544-V_Day-chuyen-bac-S925-Moissanite_Cua-bac-thua_DTA01_1.mp4',
-  D400_8_HAN: 'E:/Chế tác VCB VN/Dây chuyền/D400544-V_Dây chuyền Bạc S925 đính Moissanite/260603_CT_D400544-V_Dây chuyền Bạc S925 đính Moissanite_DTA01/8. Định hình/260603_CTX_D400544-V_Day-chuyen-bac-S925-Moissanite_Han-dap-dinh-hinh_DTA01_1.mp4',
   HK_HAN_2: 'E:/Chế tác có Huyk/ONLY HUYK/33. Han/261030_ST_HK_Han_DTA01_2.mov',
-  LASER_1: 'E:/Chế tác có Huyk/STOCK ALL/35. May han laser/261010_ST_May-han-laser_DTA01_1.mov',
   HK_DUA_2: 'E:/Chế tác có Huyk/ONLY HUYK/18. Dua/261010_ST_HK_Dua_DTA01_10.mp4',
-  GAPDA_2: 'E:/Chế tác có Huyk/STOCK ALL/20. Gap da/261010_ST_Gap-da_DTA01_10.mp4',
-  GAPDA_4: 'E:/Chế tác có Huyk/STOCK ALL/20. Gap da/261010_ST_Gap-da_DTA01_12.mp4',
   HK_GANDA_2: 'E:/Chế tác có Huyk/ONLY HUYK/15. Gan da/261010_ST_HK_Gan-da_DTA01_10.mp4',
   HK_BONG_1: 'E:/Chế tác có Huyk/ONLY HUYK/10. Danh bong tay/261010_ST_HK_Danh-bong-tay_DTA01_1.mp4',
   ST_LAU_1: 'E:/Stock huyk/260826_ST_HK_HuyK-cam-khan-lau-trang-suc/260826_ST_HK_HuyK-cam-khan-lau-trang-suc_MDA04_01.mov',
   HK_NGAM_2: 'E:/Chế tác có Huyk/ONLY HUYK/4. Ngam san pham/261010_ST_HK_Ngam-san-pham_DTA01_10.mov',
-  HK_NGAM_1: 'E:/Chế tác có Huyk/ONLY HUYK/4. Ngam san pham/261010_ST_HK_Ngam-san-pham_DTA01_1.mov',
   ST_TV_1: 'E:/Stock huyk/260628_ST_HK_HuyK-cam-san-pham-tu-van-cho-khach-tai-quay/260628_ST_HK_HuyK-cam-san-pham-tu-van-cho-khach-tai-quay_MDA04_01.mp4',
 
   // Custom RGBA 1080x1920 Luxury Champagne-Gold Divider PNGs (Track 4)
@@ -115,49 +115,49 @@ const BEATS = [
     t1: { key: 'NUNG_4', srcStartUs: 15000000, scale: 1.04, ty: 0.0, flipH: false },
   },
   {
-    label: 'SPLIT3 Torch Duo',
+    label: 'SPLIT3 MD64+Torch',
     durUs: 2400000,
     layout: 'split45',
     t1: { key: 'HK_NUNG_1', srcStartUs: 2200000, scale: 1.04, ty: -0.36, flipH: false }, // Bottom: HuyK torching
-    t2: { key: 'D400_4_KHO', srcStartUs: 7000000, scale: 1.06, ty: 0.44, flipH: false, mask: { seamFrac: 0.45, feather: 0.006 } }, // Top: Annealing gold strips
+    t2: { key: 'MD64_1A', srcStartUs: 20000000, scale: 1.08, ty: 0.66, flipH: false, mask: { seamFrac: 0.45, feather: 0.006 } }, // Top: MD64 1.Mài chi tiết heart petal centered in top 45%
     t4: 'OV_GOLD_45',
   },
   {
-    label: 'Gold Bend Macro',
+    label: 'MD64 Grind Shellac',
     durUs: 2100000,
     layout: 'full',
-    t1: { key: 'D400_5_UON', srcStartUs: 2500000, scale: 1.06, ty: 0.0, flipH: false },
+    t1: { key: 'MD64_1B', srcStartUs: 25000000, scale: 1.04, ty: 0.0, flipH: false }, // MD64 1.Mài chi tiết ST_11 (2-in-1 flower in shellac)
   },
   {
-    label: 'Gold Bezel Shape',
+    label: 'MD64 Hand File',
     durUs: 2100000,
     layout: 'full',
-    t1: { key: 'D400_6_VIEN', srcStartUs: 6200000, scale: 1.06, ty: 0.0, flipH: true },
+    t1: { key: 'MD64_2', srcStartUs: 27000000, scale: 1.04, ty: 0.0, flipH: false }, // MD64 2.Dũa ST_02 (unobstructed crisp filing next to HUYK - VIENCHIBAO)
   },
   {
-    label: 'SPLIT4 Saw+HuyK',
+    label: 'SPLIT4 Smooth+HK',
     durUs: 2100000,
     layout: 'split50',
     t1: { key: 'HK_HAN_2', srcStartUs: 5000000, scale: 1.04, ty: -0.42, flipH: false }, // Bottom: 4K HuyK crafting side-profile
-    t2: { key: 'D400_7_CUA', srcStartUs: 2000000, scale: 1.06, ty: 0.46, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: Sawing gold mount
+    t2: { key: 'MD64_3A', srcStartUs: 22000000, scale: 1.06, ty: 0.62, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: MD64 3.Mài nhẵn mặt dây ST_02 centered in top 50%
     t4: 'OV_GOLD_50',
   },
   {
-    label: 'Gold Torch Solder',
+    label: 'MD64 Hinge Fold',
     durUs: 2300000,
     layout: 'full',
-    t1: { key: 'D400_8_HAN', srcStartUs: 3500000, scale: 1.05, ty: 0.0, flipH: false },
+    t1: { key: 'MD64_4B', srcStartUs: 19500000, scale: 1.04, ty: 0.0, flipH: false }, // MD64 4.Nối Khớp ST_03 (live folding/unfolding 2-in-1 hinge!)
   },
   {
-    label: 'SPLIT5 Laser+File',
+    label: 'SPLIT5 Clean+File',
     durUs: 2400000,
     layout: 'split45',
     t1: { key: 'HK_DUA_2', srcStartUs: 12000000, scale: 1.04, ty: -0.38, flipH: false }, // Bottom: 2K HuyK filing
-    t2: { key: 'LASER_1', srcStartUs: 12000000, scale: 1.05, ty: 0.50, flipH: false, mask: { seamFrac: 0.45, feather: 0.006 } }, // Top: 4K Laser microscope gold
+    t2: { key: 'MD64_6', srcStartUs: 5000000, scale: 1.04, ty: 0.58, flipH: false, mask: { seamFrac: 0.45, feather: 0.006 } }, // Top: MD64 6.Làm sạch ST_01 centered in top 45%
     t4: 'OV_GOLD_45',
   },
 
-  // ACT III — GIFT REVEAL & GEMSTONE SPARKLE CLIMAX (24.300s -> 44.600s) — 100% MODEL A!
+  // ACT III — GIFT REVEAL & MD64 STONE SETTING + SPARKLE CLIMAX (24.300s -> 44.600s) — 100% MODEL A + MD64!
   {
     label: 'Black Velvet 1080p',
     durUs: 2500000,
@@ -177,18 +177,18 @@ const BEATS = [
     t1: { key: 'MA09', srcStartUs: 2950000, scale: 1.05, ty: 0.0, flipH: true }, // 720p wrist -> cream linen collarbone -> macro
   },
   {
-    label: 'SPLIT6 Gem+Set',
+    label: 'SPLIT6 MD64 Set',
     durUs: 2100000,
     layout: 'split50',
     t1: { key: 'HK_GANDA_2', srcStartUs: 10000000, scale: 1.04, ty: -0.42, flipH: false }, // Bottom: 2K HuyK setting stones
-    t2: { key: 'GAPDA_2', srcStartUs: 17200000, scale: 1.04, ty: 0.54, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: 2K Tweezers pink faceted stone
+    t2: { key: 'MD64_7A', srcStartUs: 26000000, scale: 1.08, ty: 0.56, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: MD64 7.Gắn đá ST_04 (bright close-up graver micro-setting 2-in-1 flower!)
     t4: 'OV_GOLD_50',
   },
   {
-    label: 'White Pave Gem 2K',
+    label: 'MD64 Macro Set',
     durUs: 2000000,
     layout: 'full',
-    t1: { key: 'GAPDA_4', srcStartUs: 13500000, scale: 1.05, ty: 0.0, flipH: false },
+    t1: { key: 'MD64_7B', srcStartUs: 22000000, scale: 1.04, ty: 0.0, flipH: false }, // MD64 7.Gắn đá ST_06 (tight macro stone setting on 2-in-1 flower!)
   },
   {
     label: 'TRIPTYCH 3-Band',
@@ -230,35 +230,33 @@ const BEATS = [
   },
   {
     label: 'HuyK Admire 4K',
-    durUs: 2800000,
+    durUs: 2600000,
     layout: 'full',
     t1: { key: 'HK_NGAM_2', srcStartUs: 6000000, scale: 1.04, ty: 0.0, flipH: false },
   },
   {
-    label: 'Macro Fingers MA',
-    durUs: 1600000,
-    layout: 'full',
-    t1: { key: 'MA08', srcStartUs: 1300000, scale: 1.06, ty: 0.0, flipH: false }, // Crisp Model A flower on fingers
-  },
-  {
     label: 'VCB Showroom 4K',
-    durUs: 3000000,
+    durUs: 2700000,
     layout: 'full',
     t1: { key: 'ST_TV_1', srcStartUs: 5000000, scale: 1.04, ty: 0.0, flipH: false },
   },
   {
-    label: 'Light on Hand 2in1',
-    durUs: 2600000,
+    label: 'ModelA 2in1 Hand',
+    durUs: 2300000,
     layout: 'full',
-    t1: { key: 'MA14', srcStartUs: 5900000, scale: 1.06, ty: 0.0, flipH: false }, // 720p glowing Model A on palm -> 5 hearts on hand ("một ánh sáng trên tay")
+    t1: { key: 'MA08', srcStartUs: 100000, scale: 1.06, ty: 0.0, flipH: false }, // 5 hearts -> sakura flower on hand (pure product!)
   },
   {
-    label: 'SPLIT9 Finale CTA',
+    label: 'Light on Hand 2in1',
+    durUs: 2400000,
+    layout: 'full',
+    t1: { key: 'MA14', srcStartUs: 6400000, scale: 1.06, ty: 0.0, flipH: false }, // 720p crisp glowing Model A on palm -> 5 hearts ("một ánh sáng trên tay")
+  },
+  {
+    label: 'Finale Product Fold',
     durUs: 2700000,
-    layout: 'split50',
-    t1: { key: 'DT_02', srcStartUs: 3000000, scale: 1.04, ty: -0.44, flipH: false }, // Bottom: 4K HuyK black polo checking messages at VCB glass counter (distinct outfit & setting!)
-    t2: { key: 'HK_NGAM_1', srcStartUs: 4000000, scale: 1.06, ty: 0.56, flipH: false, mask: { seamFrac: 0.50, feather: 0.006 } }, // Top: 4K HuyK warm studio admire (hands cleanly raised above gold seam!)
-    t4: 'OV_GOLD_50',
+    layout: 'full',
+    t1: { key: 'MA02', srcStartUs: 600000, scale: 1.06, ty: 0.0, flipH: false }, // Pure Model A finale: 5 hearts folding live into 5-petal sakura (ZERO HuyK stacked!)
   },
 ];
 
