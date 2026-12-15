@@ -60,9 +60,9 @@ Each cloned style lives as a self-contained module under `./modules/<module-name
    - **Validation Scope:**
      - Run `validate_a4_capcut_draft.mjs` for **Mode A (`moissanite-craft-showcase`)** builds (`VALIDATION PASSED 100%`, `0` errors).
      - For **Mode B (Preserve-Voice Overlay)** drafts (`build_1204_overlay.mjs`), verify in script: `Track 0` untouched + `Track 1` contiguous `0..duration`, every `material_id` resolves in `materials.videos`, and `JSON.parse(chunks.join('\n'))` succeeds.
-   - **1-in-1 Safe AppData Transfer & Post-Write Line Audit:**
+   - **1-in-1 Safe AppData Transfer, CapCut v10.0.0 `Timelines/` Mirror Sync & Post-Write Audit:**
      - Overwrite `draft_meta_info.json` (`Overwrite: true`), write `dc_part_1.txt` (`Overwrite: true`), then append `dc_part_2..N` via `write_file(Append: true)` **strictly 1 chunk per turn — keeping only 1 chunk in flight at a time** (write `dc_part_k` and read `dc_part_{k+1}` in that same turn, verbatim, never re-typed).
-     - Immediately verify the written `AppData/.../draft_content.json` via `read_file`: confirm total line count equals `N` (`dc_part_1..N`), verify every line boundary joins cleanly, confirm closing `"fps":{"num":0,"den":1}}}` and all `tracks` (including original VO/audio/text) are intact, then sync `tm_duration` and `tm_draft_modified` in `root_meta_info.json`.
+     - **CapCut v10.0.0 (`new_version: 197.0.0`) Multi-Timeline Guard (15/12/2026):** Whenever `Timelines/project.json` exists inside the draft folder, CapCut v10.0.0 loads the active timeline from **`Timelines/<main_timeline_id>/draft_content.json`** (NOT root `draft_content.json`) and overwrites root `draft_content.json` with it on open. Always sync the verified `draft_content.json` identically across **all 6 mirrors** (root + `Timelines/<main_timeline_id>/`: `draft_content.json`, `draft_content.json.bak`, `template-2.tmp`), back up & delete stale `Timelines/<main_timeline_id>/attachment/patch/mini_draft.json`, update `draft_cover.jpg` in both folders, and sync `Timelines/project.json(.bak)`, `draft_meta_info.json`, `draft_virtual_store.json`, and `root_meta_info.json` (`tm_duration`, `tm_draft_modified`) after verifying `0` CapCut processes are running.
 
 ---
 
