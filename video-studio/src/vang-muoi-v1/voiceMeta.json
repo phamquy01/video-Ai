@@ -1,0 +1,151 @@
+{
+  "fps": 30,
+  "thumbFrames": 2,
+  "bodyEndSec": 114.2667,
+  "bodyFrames": 3428,
+  "outroFrames": 67,
+  "totalFrames": 3495,
+  "totalSec": 116.5,
+  "segments": [
+    {
+      "id": "s01",
+      "text": "Đừng có dại mà làm theo mấy cái trào lưu rửa vàng bằng muối với giấy bạc trên mạng!",
+      "startSec": 0.0667,
+      "endSec": 4.0455,
+      "durSec": 3.9788,
+      "startFrame": 2,
+      "endFrame": 121,
+      "gapAfter": 0.16
+    },
+    {
+      "id": "s02",
+      "text": "Rất nhiều người nghe theo, rửa xong vàng 24K thì mờ xước, còn vàng tây thì bay màu trắng bệch luôn.",
+      "startSec": 4.2055,
+      "endSec": 10.0937,
+      "durSec": 5.8883,
+      "startFrame": 126,
+      "endFrame": 303,
+      "gapAfter": 0.18
+    },
+    {
+      "id": "s03",
+      "text": "Trên Đâu In có những video hơn 120 nghìn tim, chỉ cách trộn muối, giấy bạc, thậm chí cả kem đánh răng để rửa vàng tại nhà.",
+      "startSec": 10.2737,
+      "endSec": 18.3824,
+      "durSec": 8.1087,
+      "startFrame": 308,
+      "endFrame": 551,
+      "gapAfter": 0.16
+    },
+    {
+      "id": "s04",
+      "text": "Nhưng mọi người kéo xuống bình luận mà xem. Hàng nghìn người làm theo xong kêu vàng bị mờ, bị bay màu, thậm chí tưởng mua phải vàng giả.",
+      "startSec": 18.5424,
+      "endSec": 26.5123,
+      "durSec": 7.9699,
+      "startFrame": 556,
+      "endFrame": 795,
+      "gapAfter": 0.18
+    },
+    {
+      "id": "s05",
+      "text": "Vậy thực chất rửa vàng bằng muối có bị ô xy hóa không? Với vàng 24K nguyên chất, vàng cực kỳ trơ nên muối ăn không thể làm ô xy hóa hay ăn mòn hóa học được.",
+      "startSec": 26.6923,
+      "endSec": 36.4218,
+      "durSec": 9.7295,
+      "startFrame": 801,
+      "endFrame": 1093,
+      "gapAfter": 0.18
+    },
+    {
+      "id": "s06",
+      "text": "Nhưng độ cứng của vàng 24K chỉ khoảng 2 phẩy 5 trên thang Mô, rất mềm. Hạt muối chưa tan, đặc biệt khi trộn thêm kem đánh răng có hạt mài độ cứng từ 3 đến 4, chà lên là tạo hàng loạt vết xước dăm, mất sạch độ bóng gương.",
+      "startSec": 36.6018,
+      "endSec": 51.2849,
+      "durSec": 14.6831,
+      "startFrame": 1098,
+      "endFrame": 1539,
+      "gapAfter": 0.18
+    },
+    {
+      "id": "s07",
+      "text": "Còn cái mẹo muối, giấy bạc với nước sôi thì sao? Nói thẳng để anh em khỏi bị nhầm.",
+      "startSec": 51.4649,
+      "endSec": 56.4424,
+      "durSec": 4.9775,
+      "startFrame": 1544,
+      "endFrame": 1693,
+      "gapAfter": 0.14
+    },
+    {
+      "id": "s08",
+      "text": "Đó là phản ứng điện hóa dùng nhôm và muối để khử lớp sun fua đen cho bạc, chứ không phải công thức làm sạch vàng.",
+      "startSec": 56.5824,
+      "endSec": 63.0265,
+      "durSec": 6.4442,
+      "startFrame": 1697,
+      "endFrame": 1891,
+      "gapAfter": 0.16
+    },
+    {
+      "id": "s09",
+      "text": "Mấy clip mẹo vặt cứ gộp chung rửa vàng bạc làm một, khiến bao nhiêu người thả đồ vàng vào ngâm oan.",
+      "startSec": 63.1865,
+      "endSec": 68.1074,
+      "durSec": 4.9208,
+      "startFrame": 1896,
+      "endFrame": 2043,
+      "gapAfter": 0.18
+    },
+    {
+      "id": "s10",
+      "text": "Nguy hiểm nhất là với vàng 18K, 14K, vàng hồng hay vàng trắng xi mạ.",
+      "startSec": 68.2874,
+      "endSec": 73.1204,
+      "durSec": 4.833,
+      "startFrame": 2049,
+      "endFrame": 2194,
+      "gapAfter": 0.16
+    },
+    {
+      "id": "s11",
+      "text": "Trong vàng 18K có tới 25 phần trăm kim loại pha như đồng, bạc, kẽm. Vàng 14K còn tới hơn 41 phần trăm. Gặp nước muối nóng, nhất là ai cho thêm giấm vào, chính phần kim loại pha và lớp xi mới bị ăn mòn, làm món đồ xỉn đục hoặc trắng bệch.",
+      "startSec": 73.2804,
+      "endSec": 90.2146,
+      "durSec": 16.9342,
+      "startFrame": 2198,
+      "endFrame": 2706,
+      "gapAfter": 0.18
+    },
+    {
+      "id": "s12",
+      "text": "Muốn rửa vàng an toàn tại nhà không tốn một đồng? Chỉ cần nước ấm pha vài giọt nước rửa chén trung tính.",
+      "startSec": 90.3946,
+      "endSec": 96.1028,
+      "durSec": 5.7081,
+      "startFrame": 2712,
+      "endFrame": 2883,
+      "gapAfter": 0.16
+    },
+    {
+      "id": "s13",
+      "text": "Ngâm 5 đến 10 phút cho tan dầu mỡ, chải cực nhẹ bằng bàn chải lông siêu mềm rồi rửa sạch, thấm khô. Vậy là sáng bóng như mới, không xước, không bay màu.",
+      "startSec": 96.2628,
+      "endSec": 106.314,
+      "durSec": 10.0512,
+      "startFrame": 2888,
+      "endFrame": 3189,
+      "gapAfter": 0.18
+    },
+    {
+      "id": "s14",
+      "text": "Mọi người đã từng thử rửa vàng bằng muối hay kem đánh răng ở nhà chưa? Kết quả ra sao, bình luận xuống bên dưới cho Huy Ca biết nhé!",
+      "startSec": 106.494,
+      "endSec": 114.0968,
+      "durSec": 7.6029,
+      "startFrame": 3195,
+      "endFrame": 3423,
+      "gapAfter": 0.18
+    }
+  ]
+}

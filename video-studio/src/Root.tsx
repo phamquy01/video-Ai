@@ -19,10 +19,32 @@ import { HuyKRubyA2Video } from './ruby-a2/HuyKRubyA2Video';
 import { RUBY_A2_FPS, RUBY_A2_TOTAL_FRAMES } from './ruby-a2/rubyA2Data';
 import { HuyKSwarovskiA2Video } from './swarovski-a2/HuyKSwarovskiA2Video';
 import { SWAROVSKI_A2_FPS, SWAROVSKI_A2_TOTAL_FRAMES } from './swarovski-a2/swarovskiA2Data';
+import {
+  HuyKVangMuoiV1,
+  HuyKVangMuoiV1Thumb,
+  VM_FPS,
+  VM_TOTAL_FRAMES,
+} from './vang-muoi-v1/HuyKVangMuoiV1';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="HuyKVangMuoiV1"
+        component={HuyKVangMuoiV1}
+        durationInFrames={VM_TOTAL_FRAMES}
+        fps={VM_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="HuyKVangMuoiV1Thumb"
+        component={HuyKVangMuoiV1Thumb}
+        durationInFrames={1}
+        fps={VM_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
       <Composition
         id="HuyKSwarovskiA2"
         component={HuyKSwarovskiA2Video}
