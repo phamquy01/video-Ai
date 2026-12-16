@@ -109,6 +109,14 @@ const ANIMS = {
     duration: 466666,
     path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7642258689478429970/b64b8f50e26f99fcc1d8a14e69855e36',
   },
+  popIn: {
+    name: 'Pop vào',
+    id: '7646374105163287828',
+    resource_id: '7646374105163287828',
+    third_resource_id: '0',
+    duration: 233333,
+    path: 'C:/Users/dochu/AppData/Local/CapCut/User Data/Cache/effect/7646374105163287828/623f1b5e6ad1ccf4d5b0cc963646986d',
+  },
 };
 
 const TRANS = {
@@ -225,8 +233,8 @@ const BODY_END_US = fToUs(BODY_END_FRAME); // 97566667
 
 // Track 0 main segments: exact [startFrame, endFrame)
 const TRACK0_PLAN = [
-  // HUYK #1 (f2..f144, 4.733s) — framed inside Warm Ivory Magazine Cover (hole y=560..1460, center 1010 -> ty=-0.052)
-  { kind: 'huyk', file: `${HUYK_DIR}/huyk_01.mp4`, f0: 2, f1: 144, scale: 0.855, ty: -0.052, transOut: ['quetBong', 333333], whoosh: 0.16 },
+  // HUYK #1 (f2..f144, 4.733s) — framed inside Warm Ivory Magazine Cover (hole 840x840 y=620..1460, center 1040 -> ty=-0.0833)
+  { kind: 'huyk', file: `${HUYK_DIR}/huyk_01.mp4`, f0: 2, f1: 144, scale: 0.80, ty: -0.0833, transOut: ['quetBong', 333333], whoosh: 0.16 },
 
   // GAP 1 (f144..f1125 = 32.700s, 15 unique cuts)
   { kind: 'broll', file: `${BROLL_DIR}/b01_vn_shop.mp4`,     f0: 144,  f1: 216 },  // 4.80..7.20
@@ -264,15 +272,15 @@ const TRACK0_PLAN = [
   { kind: 'broll', file: `${BROLL_DIR}/b23_chart_red.mp4`,    f0: 1839, f1: 1911 }, // 61.30..63.70
   { kind: 'broll', file: `${BROLL_DIR}/b24_pocket_watch.mp4`, f0: 1911, f1: 1981, transOut: ['ketHop', 300000] }, // 63.70..66.03
 
-  // HUYK #4 (f1981..f2094, 3.767s) — bottom half y=760..1480 (center 1120 -> ty=-0.14)
-  { kind: 'huyk', file: `${HUYK_DIR}/huyk_04.mp4`, f0: 1981, f1: 2094, scale: 1.0, ty: -0.140 },
+  // HUYK #4 (f1981..f2094, 3.767s) — bottom half y=780..1485 (center 1132 -> ty=-0.16)
+  { kind: 'huyk', file: `${HUYK_DIR}/huyk_04.mp4`, f0: 1981, f1: 2094, scale: 1.0, ty: -0.160 },
 
   // GAP 4 (f2094..f2238 = 4.800s, 2 unique cuts)
   { kind: 'broll', file: `${BROLL_DIR}/b25_gold_coins.mp4`,  f0: 2094, f1: 2166 }, // 69.80..72.20
   { kind: 'broll', file: `${BROLL_DIR}/b26_bank_towers.mp4`, f0: 2166, f1: 2238, transOut: ['quetBong', 333333], whoosh: 0.16 }, // 72.20..74.60
 
-  // HUYK #5 (f2238..f2394, 5.200s) — Ivory Verdict hole y=600..1365 (center 982.5 -> ty=-0.023)
-  { kind: 'huyk', file: `${HUYK_DIR}/huyk_05a.mp4`, f0: 2238, f1: 2394, scale: 0.96, ty: -0.023, transOut: ['ketHop', 300000] },
+  // HUYK #5 (f2238..f2394, 5.200s) — Ivory Verdict hole y=620..1385 (center 1002.5 -> ty=-0.0443)
+  { kind: 'huyk', file: `${HUYK_DIR}/huyk_05a.mp4`, f0: 2238, f1: 2394, scale: 0.96, ty: -0.0443, transOut: ['ketHop', 300000] },
 
   // GAP 5 (f2394..f2590 = 6.533s, 3 unique cuts)
   { kind: 'broll', file: `${BROLL_DIR}/b27_gold_rings.mp4`, f0: 2394, f1: 2460 }, // 79.80..82.00
@@ -293,8 +301,8 @@ const SPLIT_COMPANIONS = [
   { file: `${BROLL_DIR}/s01_h2_goldbar.mp4`,   f0: 1125, f1: 1273, ty:  0.583333, desc: 'split_h2_goldbar' },
   // HuyK #3 bottom half (1080x966 at y=954..1920, center 1437 -> ty=-0.496875)
   { file: `${BROLL_DIR}/s02_h3_hourglass.mp4`, f0: 1588, f1: 1629, ty: -0.496875, desc: 'split_h3_hourglass' },
-  // HuyK #4 top half (1080x760 at y=0..760, center 380 -> ty=+0.604167)
-  { file: `${BROLL_DIR}/s03_h4_skeleton.mp4`,  f0: 1981, f1: 2094, ty:  0.604167, desc: 'split_h4_skeleton' },
+  // HuyK #4 top half (1080x780 at y=0..780, center 390 -> ty=+0.593750)
+  { file: `${BROLL_DIR}/s03_h4_skeleton.mp4`,  f0: 1981, f1: 2094, ty:  0.593750, desc: 'split_h4_skeleton' },
   // HuyK #6a top strip (1080x560 at y=0..560, center 280 -> ty=+0.708333)
   { file: `${BROLL_DIR}/s04_h6a_coins.mp4`,    f0: 2590, f1: 2796, ty:  0.708333, desc: 'split_h6a_coins' },
   // HuyK #6b top strip (1080x500 at y=0..500, center 250 -> ty=+0.739583)
@@ -327,91 +335,128 @@ const TIMELINE_BARS = [
   { file: `${GFX_DIR}/bar_t4_golden.png`,  f0: 2394, f1: 2590 },  // 79.80..86.33s
 ];
 
-// Track 4: Editorial Left-Accent Card Backdrops + 4-Brand Ledger + Duo Divider
+// Track 5: Editorial Left-Accent Card Backdrops + Progressive 4-Brand SFX-Synced Ledger (s0..s5)
 const CARD_OVERLAYS = [
-  { file: `${GFX_DIR}/card_bg_ivory.png`,   s: 4.9,  e: 8.9 },    // Thói quen mở cửa
-  { file: `${GFX_DIR}/card_4brands.png`,    s: 11.4, e: 16.2 },   // 4 nhà vàng lớn VN
-  { file: `${GFX_DIR}/card_bg_ivory.png`,   s: 16.3, e: 18.8 },   // 09:00 - 09:30 cập nhật
-  { file: `${GFX_DIR}/card_bg_emerald.png`, s: 20.6, e: 24.5 },   // Đợi thế giới + ngân hàng
-  { file: `${GFX_DIR}/card_bg_amber.png`,   s: 24.7, e: 30.8 },   // Trước 09:00: giá đóng cửa / tự tính
-  { file: `${GFX_DIR}/card_bg_crimson.png`, s: 33.5, e: 37.3 },   // Chắc chắn bị mua đắt
-  { file: `${GFX_DIR}/card_bg_ivory.png`,   s: 37.6, e: 42.3 },   // 2 mốc giờ cần lưu ý (over HuyK #2 top!)
-  { file: `${GFX_DIR}/card_bg_emerald.png`, s: 44.0, e: 52.6 },   // Mốc 1: 10:00 - 11:00 sáng
-  { file: `${GFX_DIR}/card_bg_crimson.png`, s: 54.4, e: 65.8 },   // Mốc 2: 14:00 - 15:00 chiều
-  { file: `${GFX_DIR}/card_bg_crimson.png`, s: 66.2, e: 69.7 },   // Lưu ý không lướt sóng (over HuyK #4 top!)
-  { file: `${GFX_DIR}/card_bg_amber.png`,   s: 70.0, e: 74.4 },   // Rất dễ bị mua hớ!
-  { file: `${GFX_DIR}/card_bg_emerald.png`, s: 80.0, e: 86.1 },   // Chỉ mua khi giá đã tĩnh
+  { file: `${GFX_DIR}/card_bg_ivory.png`,   f0: 147,  f1: 267 },  // 4.90..8.90 Thói quen mở cửa
+  // Progressive 4-Brand Ledger synced to exact baked-in SFX pop frames (f366, f394, f422, f442)!
+  { file: `${GFX_DIR}/card_4b_s0.png`,      f0: 342,  f1: 364 },  // 11.40..12.13 Shell opens ("các tiệm vàng như...")
+  { file: `${GFX_DIR}/card_4b_s1.png`,      f0: 364,  f1: 392 },  // 12.13..13.07 POP #1 -> 01 Bảo Tín Minh Châu (SFX f366)
+  { file: `${GFX_DIR}/card_4b_s2.png`,      f0: 392,  f1: 420 },  // 13.07..14.00 POP #2 -> 02 Bảo Tín Mạnh Hải (SFX f394)
+  { file: `${GFX_DIR}/card_4b_s3.png`,      f0: 420,  f1: 440 },  // 14.00..14.67 POP #3 -> 03 Mi Hồng (SFX f422)
+  { file: `${GFX_DIR}/card_4b_s4.png`,      f0: 440,  f1: 476 },  // 14.67..15.87 POP #4 -> 04 Ngọc Thẩm (SFX f442)
+  { file: `${GFX_DIR}/card_4b_s5.png`,      f0: 476,  f1: 514 },  // 15.87..17.13 All 4 settled crisp Ivory + checkmarks
+  { file: `${GFX_DIR}/card_bg_ivory.png`,   f0: 516,  f1: 564 },  // 17.20..18.80 09:00 - 09:30 (snaps on original pop f517!)
+  { file: `${GFX_DIR}/card_bg_emerald.png`, f0: 620,  f1: 736 },  // 20.67..24.53 Vì sao phải đợi (2 progressive beats f652 & f698!)
+  { file: `${GFX_DIR}/card_bg_amber.png`,   f0: 741,  f1: 924 },  // 24.70..30.80 Trước 09:00: giá cũ / tự tính
+  { file: `${GFX_DIR}/card_bg_crimson.png`, f0: 1005, f1: 1120 }, // 33.50..37.33 Cảnh báo -> Dễ bị mua đắt (snap f1078!)
+  { file: `${GFX_DIR}/card_bg_ivory.png`,   f0: 1128, f1: 1270 }, // 37.60..42.33 2 mốc giờ quan trọng (over HuyK #2 top!)
+  { file: `${GFX_DIR}/card_bg_emerald.png`, f0: 1320, f1: 1580 }, // 44.00..52.67 Mốc 1: 10:00 - 11:00 (snap f1344!)
+  { file: `${GFX_DIR}/card_bg_crimson.png`, f0: 1630, f1: 1974 }, // 54.33..65.80 Mốc 2: 14:00 - 15:00 (snap f1631!)
+  { file: `${GFX_DIR}/card_bg_crimson.png`, f0: 1986, f1: 2091 }, // 66.20..69.70 Lưu ý không lướt sóng (over HuyK #4 top!)
+  { file: `${GFX_DIR}/card_bg_amber.png`,   f0: 2098, f1: 2232 }, // 69.93..74.40 Cú giật -> Rất dễ bị mua hớ (snap f2156!)
+  { file: `${GFX_DIR}/card_bg_emerald.png`, f0: 2400, f1: 2584 }, // 80.00..86.13 Chỉ mua khi giá đã tĩnh
 ];
 
-// Native Animated CapCut Editorial Headlines (2 staggered tracks: Kicker + Display Headline!)
-// New distinct typography: UTM AvoBold kicker + UTM AmericanaB serif / UTM Swiss 721 Black Condensed
-// Card center is px (513, 370) -> tx = -0.05, kicker py=314 (ty=+0.673), headline py=410 (ty=+0.573)
+// Progressive 4-Brand Native Animated Text Rows (centered tx=0 inside 1000px row, between left 01..04 badge & right check/diamond!)
+// Row centers inside card_4b (top 446 + border 3 + pad 22 + hdr 44 + gap 18 = 533):
+//   Row 1: 572 (ty=+0.40417), Row 2: 662 (ty=+0.31042), Row 3: 752 (ty=+0.21667), Row 4: 842 (ty=+0.12292)
+const BRAND_ROWS = [
+  { text: 'BẢO TÍN MINH CHÂU', fActive0: 364, fActive1: 392, fEnd: 514, ty: 0.40417 },
+  { text: 'BẢO TÍN MẠNH HẢI',  fActive0: 392, fActive1: 420, fEnd: 514, ty: 0.31042 },
+  { text: 'MI HỒNG',           fActive0: 420, fActive1: 440, fEnd: 514, ty: 0.21667 },
+  { text: 'NGỌC THẨM',         fActive0: 440, fActive1: 476, fEnd: 514, ty: 0.12292 },
+];
+
+// Native Animated CapCut Editorial Headlines (LARGER & TIKTOK-SAFE!)
+// Card backdrop is y=446..726, width=1000px centered (tx=0.0):
+//   Kicker py=524 (ty=+0.454, 5.2-5.4pt), Headline py=636 (ty=+0.338, 9.2-12.8pt)
+// HUYK #1 & #5 Ivory covers have masthead at y=240..294, hole starting y=620:
+//   Kicker py=388 (ty=+0.596, 5.0-5.2pt), Headline py=508 (ty=+0.471, 11.4-13.0pt)
 const HEADLINES = [
-  // HUYK #1 Ivory Front Page (centered tx=0, open space y=210..540)
-  { s: 0.12, e: 2.05, tx: 0.0, ky: 0.700, hy: 0.570,
-    kicker: 'CÂU HỎI TRIỆU NGƯỜI MUA VÀNG', kColor: '#8C6A22', kSize: 4.3, kAnim: 'slideLeft',
-    head: 'SÁNG HAY CHIỀU?', hColor: '#0F3D2E', hSize: 10.6, hFont: 'serif', hAnim: 'fadeRise' },
-  { s: 2.08, e: 4.72, tx: 0.0, ky: 0.700, hy: 0.570,
-    kicker: 'NHÀ VÀNG VIỆT NAM', kColor: '#9E2229', kSize: 4.3, kAnim: 'slideLeft',
-    head: 'CẬP NHẬT LÚC NÀO?', hColor: '#0F3D2E', hSize: 9.8, hFont: 'serif', hAnim: 'slideUp' },
+  // HUYK #1 Ivory Front Page
+  { f0: 4, f1: 62, tx: 0.0, ky: 0.596, hy: 0.471,
+    kicker: 'CÂU HỎI TRIỆU NGƯỜI MUA VÀNG', kColor: '#8C6A22', kSize: 4.9, kAnim: 'slideLeft',
+    head: 'SÁNG HAY CHIỀU?', hColor: '#0F3D2E', hSize: 12.2, hFont: 'serif', hAnim: 'fadeRise' },
+  { f0: 63, f1: 142, tx: 0.0, ky: 0.596, hy: 0.471,
+    kicker: 'NHÀ VÀNG VIỆT NAM', kColor: '#9E2229', kSize: 4.9, kAnim: 'slideLeft',
+    head: 'CẬP NHẬT LÚC NÀO?', hColor: '#0F3D2E', hSize: 11.2, hFont: 'serif', hAnim: 'slideUp' },
 
-  // Over card_bg_* (tx=-0.05)
-  { s: 4.95, e: 8.85, tx: -0.05, ky: 0.673, hy: 0.573,
-    kicker: 'THÓI QUEN PHỔ BIẾN', kColor: '#8C6A22', kSize: 4.1, kAnim: 'slideLeft',
-    head: 'MUA LÚC MỞ CỬA', hColor: '#0F3D2E', hSize: 8.8, hFont: 'serif', hAnim: 'fadeRise' },
+  // Over card_bg_* (tx=0.0, TikTok-safe y=446..726)
+  { f0: 148, f1: 266, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'THÓI QUEN PHỔ BIẾN', kColor: '#8C6A22', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'MUA LÚC MỞ CỬA', hColor: '#0F3D2E', hSize: 11.2, hFont: 'serif', hAnim: 'fadeRise' },
 
-  { s: 16.35, e: 18.75, tx: -0.05, ky: 0.673, hy: 0.570,
-    kicker: 'GIỜ NIÊM YẾT GIÁ MỚI', kColor: '#8C6A22', kSize: 4.1, kAnim: 'slideLeft',
-    head: '09:00 - 09:30 SÁNG', hColor: '#0F3D2E', hSize: 9.8, hFont: 'cond', hAnim: 'glowFlow' },
+  // Exact pop on f517 (17.23s)
+  { f0: 516, f1: 563, tx: 0.0, ky: 0.454, hy: 0.335, stagger: 0,
+    kicker: 'GIỜ NIÊM YẾT GIÁ MỚI', kColor: '#8C6A22', kSize: 5.2, kAnim: 'slideLeft',
+    head: '09:00 - 09:30 SÁNG', hColor: '#0F3D2E', hSize: 12.2, hFont: 'cond', hAnim: 'popIn' },
 
-  { s: 20.65, e: 24.45, tx: -0.05, ky: 0.673, hy: 0.573,
-    kicker: 'VÌ SAO PHẢI ĐỢI?', kColor: '#E8C15A', kSize: 4.1, kAnim: 'slideLeft',
-    head: 'GIÁ THẾ GIỚI & TỶ GIÁ', hColor: '#FAF7F0', hSize: 8.0, hFont: 'serif', hAnim: 'slideUp' },
+  // 2 progressive reason beats matching exact original SFX pops (f654 & f699)!
+  { f0: 621, f1: 652, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'LÝ DO THỰC SỰ', kColor: '#E8C15A', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'VÌ SAO PHẢI ĐỢI?', hColor: '#FAF7F0', hSize: 11.2, hFont: 'serif', hAnim: 'fadeRise' },
+  { f0: 653, f1: 697, tx: 0.0, ky: 0.454, hy: 0.338, stagger: 0,
+    kicker: 'YẾU TỐ 01  |  THẾ GIỚI', kColor: '#5EEAD4', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'GIÁ THẾ GIỚI ỔN ĐỊNH', hColor: '#FFFFFF', hSize: 8.8, hFont: 'serif', hAnim: 'popIn' },
+  { f0: 698, f1: 735, tx: 0.0, ky: 0.454, hy: 0.338, stagger: 0,
+    kicker: 'YẾU TỐ 02  |  NGÂN HÀNG', kColor: '#F3D37A', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'CÔNG BỐ TỶ GIÁ MỚI', hColor: '#FFFFFF', hSize: 9.0, hFont: 'serif', hAnim: 'popIn' },
 
-  { s: 24.75, e: 30.75, tx: -0.05, ky: 0.673, hy: 0.573,
-    kicker: 'TRƯỚC 09:00 SÁNG', kColor: '#F3B65B', kSize: 4.1, kAnim: 'slideLeft',
-    head: 'GIÁ CŨ HOẶC TỰ TÍNH', hColor: '#FFFFFF', hSize: 8.1, hFont: 'serif', hAnim: 'fadeRise' },
+  { f0: 742, f1: 923, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'TRƯỚC 09:00 SÁNG', kColor: '#F3B65B', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'GIÁ CŨ HOẶC TỰ TÍNH', hColor: '#FFFFFF', hSize: 9.0, hFont: 'serif', hAnim: 'fadeRise' },
 
-  { s: 33.55, e: 37.25, tx: -0.05, ky: 0.673, hy: 0.570,
-    kicker: 'CẢNH BÁO NGƯỜI MUA', kColor: '#F69A9A', kSize: 4.1, kAnim: 'slideLeft',
-    head: 'DỄ BỊ MUA ĐẮT!', hColor: '#FFFFFF', hSize: 9.8, hFont: 'cond', hAnim: 'slideUp' },
+  // Build-up + exact stamp pop "DỄ BỊ MUA ĐẮT!" on f1078
+  { f0: 1006, f1: 1077, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'MUA TRƯỚC 09:00 SÁNG', kColor: '#F69A9A', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'AN TOÀN CHO TIỆM', hColor: '#FFFFFF', hSize: 10.6, hFont: 'serif', hAnim: 'slideUp' },
+  { f0: 1078, f1: 1119, tx: 0.0, ky: 0.454, hy: 0.335, stagger: 0,
+    kicker: 'CẢNH BÁO NGƯỜI MUA', kColor: '#FDE68A', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'DỄ BỊ MUA ĐẮT!', hColor: '#FFFFFF', hSize: 12.8, hFont: 'cond', hAnim: 'popIn' },
 
   // Over HuyK #2 top half
-  { s: 37.65, e: 42.25, tx: -0.05, ky: 0.673, hy: 0.573,
-    kicker: 'GHI NHỚ CÙNG HUYK', kColor: '#0F6B46', kSize: 4.1, kAnim: 'slideLeft',
-    head: '2 MỐC GIỜ QUAN TRỌNG', hColor: '#0F3D2E', hSize: 7.7, hFont: 'serif', hAnim: 'fadeRise' },
+  { f0: 1129, f1: 1269, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'GHI NHỚ CÙNG HUYK', kColor: '#0F6B46', kSize: 5.2, kAnim: 'slideLeft',
+    head: '2 MỐC GIỜ QUAN TRỌNG', hColor: '#0F3D2E', hSize: 8.6, hFont: 'serif', hAnim: 'fadeRise' },
 
-  // MỐC 1: 10:00 - 11:00
-  { s: 44.05, e: 52.55, tx: -0.05, ky: 0.673, hy: 0.568,
-    kicker: 'MỐC 01  |  KHUYÊN MUA', kColor: '#5EEAD4', kSize: 4.1, kAnim: 'slideLeft',
-    head: '10:00 - 11:00 SÁNG', hColor: '#F3D37A', hSize: 10.0, hFont: 'cond', hAnim: 'glowFlow', bell: 0.14 },
+  // MỐC 1: 10:00 - 11:00 (exact snap on f1344)
+  { f0: 1321, f1: 1343, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'MỐC 01  |  BUỔI SÁNG', kColor: '#5EEAD4', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'KHUNG GIỜ KHUYÊN MUA', hColor: '#FAF7F0', hSize: 8.6, hFont: 'serif', hAnim: 'fadeRise' },
+  { f0: 1344, f1: 1579, tx: 0.0, ky: 0.454, hy: 0.334, stagger: 0,
+    kicker: 'MỐC 01  |  KHUYÊN MUA', kColor: '#5EEAD4', kSize: 5.2, kAnim: 'slideLeft',
+    head: '10:00 - 11:00 SÁNG', hColor: '#F3D37A', hSize: 12.4, hFont: 'cond', hAnim: 'popIn', bell: 0.14 },
 
-  // MỐC 2: 14:00 - 15:00
-  { s: 54.45, e: 60.60, tx: -0.05, ky: 0.673, hy: 0.568,
-    kicker: 'MỐC 02  |  PHIÊN CHÂU ÂU', kColor: '#F8A5A5', kSize: 4.1, kAnim: 'slideLeft',
-    head: '14:00 - 15:00 CHIỀU', hColor: '#FFFFFF', hSize: 10.0, hFont: 'cond', hAnim: 'slideLeft', bell: 0.14 },
-  { s: 60.65, e: 65.75, tx: -0.05, ky: 0.673, hy: 0.573,
-    kicker: 'THỊ TRƯỜNG NHẠY CẢM', kColor: '#F8A5A5', kSize: 4.1, kAnim: 'slideLeft',
-    head: 'GIÁ NHẢY MÚA LIÊN TỤC', hColor: '#FDE68A', hSize: 7.7, hFont: 'serif', hAnim: 'slideUp' },
+  // MỐC 2: 14:00 - 15:00 (exact snap on f1630)
+  { f0: 1630, f1: 1818, tx: 0.0, ky: 0.454, hy: 0.334, stagger: 0,
+    kicker: 'MỐC 02  |  PHIÊN CHÂU ÂU', kColor: '#F8A5A5', kSize: 5.2, kAnim: 'slideLeft',
+    head: '14:00 - 15:00 CHIỀU', hColor: '#FFFFFF', hSize: 12.4, hFont: 'cond', hAnim: 'popIn', bell: 0.14 },
+  { f0: 1820, f1: 1973, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'THỊ TRƯỜNG NHẠY CẢM', kColor: '#F8A5A5', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'GIÁ NHẢY MÚA LIÊN TỤC', hColor: '#FDE68A', hSize: 8.6, hFont: 'serif', hAnim: 'slideUp' },
 
   // Over HuyK #4 top half
-  { s: 66.25, e: 69.65, tx: -0.05, ky: 0.673, hy: 0.573,
-    kicker: 'LƯU Ý QUAN TRỌNG', kColor: '#F8A5A5', kSize: 4.1, kAnim: 'slideLeft',
-    head: 'KHÔNG NÊN LƯỚT SÓNG', hColor: '#FFFFFF', hSize: 7.6, hFont: 'serif', hAnim: 'fadeRise' },
+  { f0: 1987, f1: 2090, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'LƯU Ý QUAN TRỌNG', kColor: '#F8A5A5', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'KHÔNG NÊN LƯỚT SÓNG', hColor: '#FFFFFF', hSize: 8.6, hFont: 'serif', hAnim: 'fadeRise' },
 
-  { s: 70.05, e: 74.35, tx: -0.05, ky: 0.673, hy: 0.570,
-    kicker: 'CÚ GIẬT BẤT NGỜ', kColor: '#F3B65B', kSize: 4.1, kAnim: 'slideLeft',
-    head: 'RẤT DỄ BỊ MUA HỚ!', hColor: '#FFFFFF', hSize: 9.4, hFont: 'cond', hAnim: 'slideUp' },
+  // Build-up + exact stamp pop "RẤT DỄ BỊ MUA HỚ!" on f2156
+  { f0: 2099, f1: 2155, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'BIẾN ĐỘNG BẤT NGỜ', kColor: '#F3B65B', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'RỦI RO PHIÊN CHIỀU', hColor: '#FFFFFF', hSize: 10.2, hFont: 'serif', hAnim: 'fadeRise' },
+  { f0: 2156, f1: 2231, tx: 0.0, ky: 0.454, hy: 0.335, stagger: 0,
+    kicker: 'CẢNH BÁO NGƯỜI MUA', kColor: '#FDE68A', kSize: 5.2, kAnim: 'slideLeft',
+    head: 'RẤT DỄ BỊ MUA HỚ!', hColor: '#FFFFFF', hSize: 12.2, hFont: 'cond', hAnim: 'popIn' },
 
-  // HUYK #5 Ivory Verdict (centered tx=0, open space y=205..575)
-  { s: 74.68, e: 79.72, tx: 0.0, ky: 0.695, hy: 0.555,
-    kicker: 'KHUNG GIỜ ĐẸP NHẤT TRONG NGÀY', kColor: '#0F6B46', kSize: 4.1, kAnim: 'slideLeft',
-    head: '10:00 - 11:00 SÁNG', hColor: '#0F3D2E', hSize: 11.4, hFont: 'cond', hAnim: 'glowFlow', bell: 0.14 },
+  // HUYK #5 Ivory Verdict
+  { f0: 2240, f1: 2392, tx: 0.0, ky: 0.596, hy: 0.471,
+    kicker: 'KHUNG GIỜ ĐẸP NHẤT TRONG NGÀY', kColor: '#0F6B46', kSize: 4.8, kAnim: 'slideLeft',
+    head: '10:00 - 11:00 SÁNG', hColor: '#0F3D2E', hSize: 12.8, hFont: 'cond', hAnim: 'glowFlow', bell: 0.14 },
 
   // Gap 5 Principle
-  { s: 80.05, e: 86.05, tx: -0.05, ky: 0.673, hy: 0.573,
-    kicker: 'NGUYÊN TẮC BẢO VỆ TÚI TIỀN', kColor: '#5EEAD4', kSize: 4.0, kAnim: 'slideLeft',
-    head: 'MUA KHI GIÁ ĐÃ TĨNH', hColor: '#FAF7F0', hSize: 8.2, hFont: 'serif', hAnim: 'fadeRise' },
+  { f0: 2401, f1: 2583, tx: 0.0, ky: 0.454, hy: 0.338,
+    kicker: 'NGUYÊN TẮC BẢO VỆ TÚI TIỀN', kColor: '#5EEAD4', kSize: 5.0, kAnim: 'slideLeft',
+    head: 'MUA KHI GIÁ ĐÃ TĨNH', hColor: '#FAF7F0', hSize: 9.2, hFont: 'serif', hAnim: 'fadeRise' },
 ];
 
 // =========================================================================
@@ -907,11 +952,11 @@ trackIdx++;
   trackIdx++;
 }
 
-// --- TRACK 5 (Editorial Left-Accent Card Backdrops + 4-Brand Ledger) ---
+// --- TRACK 5 (Editorial Left-Accent Card Backdrops + Progressive 4-Brand Ledger) ---
 const t5Segs = [];
 for (const cd of CARD_OVERLAYS) {
   const { matId } = addMedia(cd.file, true);
-  const startUs = secToUs(cd.s), durUs = secToUs(cd.e) - startUs;
+  const startUs = fToUs(cd.f0), durUs = fToUs(cd.f1) - startUs;
   t5Segs.push(makeVideoSeg({
     materialId: matId, srcStartUs: 0, srcDurUs: durUs,
     tgtStartUs: startUs, tgtDurUs: durUs,
@@ -964,24 +1009,25 @@ const kickerSegs = [];
 const headSegs = [];
 for (let i = 0; i < HEADLINES.length; i++) {
   const h = HEADLINES[i];
-  const stUs = secToUs(h.s), enUs = secToUs(h.e), durUs = enUs - stUs;
+  const stUs = fToUs(h.f0), enUs = fToUs(h.f1), durUs = enUs - stUs;
   const k = addTextMat({
     kind: 'text', text: h.kicker, colorHex: h.kColor,
     fontSize: h.kSize, fontPath: FONT_AVO_BOLD, borderWidth: 0.0, hasShadow: false,
-    letterSpacing: 0.14, lineMaxWidth: 0.80, animKey: h.kAnim, durUs,
+    letterSpacing: 0.12, lineMaxWidth: 0.88, animKey: h.kAnim, durUs,
   });
   kickerSegs.push(makeTextSeg({
     matId: k.matId, animId: k.animId, startUs: stUs, durUs, tx: h.tx, ty: h.ky,
     renderIndex: 14002, trackRenderIndex: trackIdx, desc: `kicker_${i + 1}`,
   }));
 
-  const hStUs = stUs + fToUs(5); // crisp +0.167s editorial stagger!
+  const staggerFrames = h.stagger !== undefined ? h.stagger : 4;
+  const hStUs = stUs + fToUs(staggerFrames);
   const hDurUs = enUs - hStUs;
   const hd = addTextMat({
     kind: 'text', text: h.head, colorHex: h.hColor,
     fontSize: h.hSize, fontPath: h.hFont === 'cond' ? FONT_SWISS_BLACK : FONT_AMER_BOLD,
-    borderWidth: 0.0, hasShadow: h.hColor === '#FFFFFF' || h.hColor === '#F3D37A',
-    letterSpacing: h.hFont === 'cond' ? 0.04 : 0.01, lineMaxWidth: 0.80, animKey: h.hAnim, durUs: hDurUs,
+    borderWidth: 0.0, hasShadow: h.hColor === '#FFFFFF' || h.hColor === '#F3D37A' || h.hColor === '#FDE68A',
+    letterSpacing: h.hFont === 'cond' ? 0.04 : 0.01, lineMaxWidth: 0.90, animKey: h.hAnim, durUs: hDurUs,
   });
   headSegs.push(makeTextSeg({
     matId: hd.matId, animId: hd.animId, startUs: hStUs, durUs: hDurUs, tx: h.tx, ty: h.hy,
@@ -996,6 +1042,31 @@ tracks.push({ id: nextUuid(), type: 'text', segments: kickerSegs, flag: 0, attri
 trackIdx++;
 tracks.push({ id: nextUuid(), type: 'text', segments: headSegs, flag: 0, attribute: 0, name: '', is_default_name: true, track_color_tag: '' });
 trackIdx++;
+
+// --- TEXT TRACKS E1..E4: Progressive 4-Brand SFX-Synced Animated Rows ---
+for (let bi = 0; bi < BRAND_ROWS.length; bi++) {
+  const b = BRAND_ROWS[bi];
+  const aSt = fToUs(b.fActive0), aEn = fToUs(b.fActive1), endUs = fToUs(b.fEnd);
+  const activeMat = addTextMat({
+    kind: 'text', text: b.text, colorHex: '#FFFFFF',
+    fontSize: 7.4, fontPath: FONT_AMER_BOLD, borderWidth: 0.0, hasShadow: true,
+    letterSpacing: 0.02, lineMaxWidth: 0.72, animKey: 'popIn', durUs: aEn - aSt,
+  });
+  const settledMat = addTextMat({
+    kind: 'text', text: b.text, colorHex: '#0F3D2E',
+    fontSize: 7.4, fontPath: FONT_AMER_BOLD, borderWidth: 0.0, hasShadow: false,
+    letterSpacing: 0.02, lineMaxWidth: 0.72, animKey: null, durUs: endUs - aEn,
+  });
+  tracks.push({
+    id: nextUuid(), type: 'text',
+    segments: [
+      makeTextSeg({ matId: activeMat.matId, animId: activeMat.animId, startUs: aSt, durUs: aEn - aSt, tx: 0.0, ty: b.ty, renderIndex: 14004 + bi, trackRenderIndex: trackIdx, desc: `brand_${bi + 1}_active` }),
+      makeTextSeg({ matId: settledMat.matId, animId: settledMat.animId, startUs: aEn, durUs: endUs - aEn, tx: 0.0, ty: b.ty, renderIndex: 14004 + bi, trackRenderIndex: trackIdx, desc: `brand_${bi + 1}_settled` }),
+    ],
+    flag: 0, attribute: 0, name: '', is_default_name: true, track_color_tag: '',
+  });
+  trackIdx++;
+}
 
 // --- AUDIO TRACK 1: Continuous Original Voice+BGM (0.0667..97.5667s, volume 0.94 so max <= -0.5 dB, 0ms drift!) ---
 const bodyAudioDurUs = BODY_END_US - THUMB_DUR_US; // 97,500,000 us
