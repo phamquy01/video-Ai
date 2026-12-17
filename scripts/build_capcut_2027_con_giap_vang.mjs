@@ -236,25 +236,28 @@ const TRACK0_PLAN = [
   { kind: 'broll', file: `${BROLL_DIR}/b23_ring_box.mp4`,      f0: 1376, f1: 1462 },
   { kind: 'broll', file: `${BROLL_DIR}/b24_slip_ring.mp4`,     f0: 1462, f1: 1491 },
   { kind: 'broll', file: `${BROLL_DIR}/b25_white_lotus.mp4`,   f0: 1491, f1: 1547, transOut: ['ketHop', 266667] },
-  // NHẪN KIM TIỀN & CTA
-  { kind: 'broll', file: `${BROLL_DIR}/b26_kimtien_box.mp4`,   f0: 1547, f1: 1587 },
-  { kind: 'broll', file: `${BROLL_DIR}/b27_lantern_alley.mp4`, f0: 1587, f1: 1625 },
-  { kind: 'broll', file: `${BROLL_DIR}/b28_blossom_bloom.mp4`, f0: 1625, f1: 1660 },
-  { kind: 'broll', file: `${BROLL_DIR}/b29_kimtien_hand.mp4`,  f0: 1660, f1: 1745 },
-  { kind: 'broll', file: `${BROLL_DIR}/b30_gold_lanterns.mp4`, f0: 1745, f1: 1786 },
-  { kind: 'broll', file: `${BROLL_DIR}/b32_sapphire_ring.mp4`, f0: 1786, f1: 1827 },
+  // NHẪN KIM TIỀN THẬT (5 nguồn video thực tế từ D:\K4\T12\10\A4 - nhẫn kim tiền đính moissanite, <= 1 lần/nguồn) & CTA
+  // Cut 1 & 2 placed under card_gold (y=410..622) — ring sits low/centered 100% unobstructed;
+  // Cut 5 (F0 high hero macro) lands right on "chấm mẫu này mấy điểm?" with card_gold already gone!
+  { kind: 'broll', file: `${BROLL_DIR}/b30_kt_hero_f6.mp4`,    f0: 1547, f1: 1584 },
+  { kind: 'broll', file: `${BROLL_DIR}/b27_kt_tet_f7.mp4`,     f0: 1584, f1: 1640 },
+  { kind: 'broll', file: `${BROLL_DIR}/b28_kt_daily_f4.mp4`,   f0: 1640, f1: 1706 },
+  { kind: 'broll', file: `${BROLL_DIR}/b29_kt_sparkle_f3.mp4`, f0: 1706, f1: 1768 },
+  { kind: 'broll', file: `${BROLL_DIR}/b26_kt_macro_f0.mp4`,   f0: 1768, f1: 1827 },
   { kind: 'huyk',  file: `${HUYK_DIR}/huyk_04.mp4`,            f0: 1827, f1: 1921, scale: 0.937037, ty: -0.052083, frame: 'huyk_wide' },
   { kind: 'broll', file: `${BROLL_DIR}/b31_gold_bokeh.mp4`,    f0: 1921, f1: 1953, transOut: ['keoVao', 466666], whoosh: 0.22 },
 ];
 
-// Track 3: Celestial 3-Zodiac Constellation Tracker Bar (y=244..326, TikTok-safe!)
+// Track 3: Spoiler-Free Progressive Celestial Tracker Bar (y=244..326, TikTok-safe!)
+// Unrevealed zodiacs stay locked as "I ?", "II ?", "III ?" and unlock at the exact reveal frame!
 const TRACKERS = [
   { file: 'track_intro.png',      f0: 3,    f1: 270 },
   { file: 'track_intro_disc.png', f0: 270,  f1: 423 },
   { file: 'track_1_ngo.png',      f0: 423,  f1: 714 },
   { file: 'track_2_hoi.png',      f0: 714,  f1: 1024 },
-  { file: 'track_3_mao.png',      f0: 1024, f1: 1352 },
-  { file: 'track_intro_disc.png', f0: 1352, f1: 1547 },
+  { file: 'track_2_pre_mao.png',  f0: 1024, f1: 1043 }, // "Cuối cùng là..." — keeps III locked in suspense until f1043!
+  { file: 'track_3_mao.png',      f0: 1043, f1: 1352 },
+  { file: 'track_all_disc.png',   f0: 1352, f1: 1547 },
   { file: 'track_all.png',        f0: 1547, f1: 1953 },
 ];
 
@@ -280,7 +283,7 @@ const CARDS = [
   // CÁC TUỔI KHÁC
   { file: 'card_gold.png',           f0: 1378, f1: 1460 }, // Thiết kế tinh gọn - Đeo đúng ngón
   // NHẪN KIM TIỀN & CTA
-  { file: 'card_gold.png',           f0: 1548, f1: 1658 }, // Nhẫn Kim Tiền 24K - Cháy hàng gần Tết
+  { file: 'card_gold.png',           f0: 1548, f1: 1639 }, // Nhẫn Kim Tiền - Cháy hàng gần Tết (exits cleanly before F4 daily wear)
   { file: 'card_cta_h4.png',         f0: 1829, f1: 1951 }, // Above HUYK #4: Tư vấn tuổi mình!
 ];
 
@@ -325,9 +328,9 @@ const HEADLINES = [
   { f0: 1379, f1: 1459, tx: 0, ky: 0.504, hy: 0.425,
     kicker: 'CÒN CÁC TUỔI KHÁC', kColor: '#F4CF7B', kSize: 4.4, kAnim: 'fadeRise',
     head: 'TINH GỌN | ĐÚNG NGÓN', hColor: '#FFF0C2', hSize: 8.2, hFont: 'trajan', hAnim: 'fadeRise' },
-  { f0: 1549, f1: 1657, tx: 0, ky: 0.504, hy: 0.425,
+  { f0: 1549, f1: 1638, tx: 0, ky: 0.504, hy: 0.425,
     kicker: 'MẪU CHÁY HÀNG GẦN TẾT', kColor: '#F4CF7B', kSize: 4.4, kAnim: 'fadeRise',
-    head: 'NHẪN KIM TIỀN 24K', hColor: '#FFF0C2', hSize: 8.8, hFont: 'trajan', hAnim: 'glowFlow', bell: 0.12 },
+    head: 'NHẪN KIM TIỀN', hColor: '#FFF0C2', hSize: 10.4, hFont: 'trajan', hAnim: 'glowFlow', bell: 0.12 },
   // Above HUYK #4 CTA
   { f0: 1830, f1: 1950, tx: 0, ky: 0.531, hy: 0.452,
     kicker: 'CẦN HUYK TƯ VẤN THEO TUỔI?', kColor: '#67E8F9', kSize: 4.4, kAnim: 'fadeRise',
