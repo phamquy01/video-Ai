@@ -230,12 +230,12 @@ const TRACK0_PLAN = [
   { kind: 'broll', file: `${BROLL_DIR}/b19_bamboo_water.mp4`,  f0: 1081, f1: 1150, transOut: ['ketHop', 266667] },
   { kind: 'broll', file: `${BROLL_DIR}/b20_gold_waves.mp4`,    f0: 1150, f1: 1215 },
   { kind: 'broll', file: `${BROLL_DIR}/b21_zen_stones.mp4`,    f0: 1215, f1: 1274 },
-  { kind: 'broll', file: `${BROLL_DIR}/b22_diamond_ring.mp4`,  f0: 1274, f1: 1352 },
+  { kind: 'broll', file: `${BROLL_DIR}/b22_gold_bars.mp4`,     f0: 1274, f1: 1352 },
   // CÁC TUỔI KHÁC
   { kind: 'huyk',  file: `${HUYK_DIR}/huyk_03.mp4`,            f0: 1352, f1: 1376, scale: 0.937037, ty: -0.052083, frame: 'huyk_wide' },
-  { kind: 'broll', file: `${BROLL_DIR}/b23_ring_box.mp4`,      f0: 1376, f1: 1462 },
+  { kind: 'broll', file: `${BROLL_DIR}/b23_min_gold.mp4`,      f0: 1376, f1: 1462 },
   { kind: 'broll', file: `${BROLL_DIR}/b24_slip_ring.mp4`,     f0: 1462, f1: 1491 },
-  { kind: 'broll', file: `${BROLL_DIR}/b25_white_lotus.mp4`,   f0: 1491, f1: 1547, transOut: ['ketHop', 266667] },
+  { kind: 'broll', file: `${BROLL_DIR}/b25_gold_pendant.mp4`,  f0: 1491, f1: 1547, transOut: ['ketHop', 266667] },
   // NHẪN KIM TIỀN THẬT (5 nguồn video thực tế từ D:\K4\T12\10\A4 - nhẫn kim tiền đính moissanite, <= 1 lần/nguồn) & CTA
   // Cut 1 & 2 placed under card_gold (y=410..622) — ring sits low/centered 100% unobstructed;
   // Cut 5 (F0 high hero macro) lands right on "chấm mẫu này mấy điểm?" with card_gold already gone!
